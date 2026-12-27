@@ -67,33 +67,50 @@ This list will be extended as topics are covered.
 
 %## Wednesday, March 3rd
 
-%## Monday, March 1st
+## Monday, March 1st
 
-%## Wednesday, February 24th
+* [Quiz #6](quizzes#quiz-6.html) covering [NumPy](notes/numpy.html)
 
-%## Monday, February 22nd
+## Wednesday, February 24th
 
-%## Wednesday, February 17th
+* Cover [NumPy](notes/numpy.html)
 
-%## Monday, February 15th
+## Monday, February 22nd
 
-%## Wednesday, February 10th
+* [Quiz #5](quizzes#quiz-5.html) covering [NumPy](notes/numpy.html)
 
-%## Monday, February 8th
+## Wednesday, February 17th
 
-%## Wednesday, February 3rd
+* Cover [NumPy](notes/numpy.html)
+
+## Monday, February 15th
+
+* [Quiz #4](quizzes#quiz-4.html) covering [iteration](notes/iteration.html)
+
+## Wednesday, February 10th
+
+* Cover [iteration](notes/iteration.html)
+
+## Monday, February 8th
+
+* [Quiz #3](quizzes#quiz-3.html) covering [functions](notes/functions.html), [terms](terms.html), and [iteration](notes/iteration.html)
+
+## Wednesday, February 3rd
+
+* Cover [iteration](notes/iteration.html)
 
 ## Monday, February 1st
 
-* [Quiz #2](quizzes/q1.html) covering ... The 20-minute quiz will be at the start of class unless there are questions about the topics covered.
+* [Quiz #2](quizzes#quiz-2.html) covering [operators](notes/operators.html), [if](notes/if.html), and [lists](notes/lists.html). The 20-minute quiz will be at the start of class unless there are questions about the topics covered.
+* Cover [functions](notes/functions.html) and [terms](terms.html)
 
 ## Wednesday, January 27th
 
-* Cover [lists](lists.html), [functions](functions.html), and [terms](terms.html)
+* Cover [lists](notes/lists.html)
 
 ## Monday, January 25th
 
-* [Quiz #1](quizzes/q1.html) covering [print](notes/print.html) and [math](math/math.html). The 20-minute quiz will be at the start of class unless there are questions about the topics covered.
+* [Quiz #1](quizzes#quiz-1.html) covering [print](notes/print.html) and [math](math/math.html). The 20-minute quiz will be at the start of class unless there are questions about the topics covered.
 * Cover [operators](notes/operators.html) and [if](notes/if.html)
 
 ## Wednesday, January 20th
