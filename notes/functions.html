@@ -3,8 +3,9 @@
 
 <head>
   <meta charset="utf-8">
-  <title>logic</title>
+  <title>Functions</title>
   <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%220.9em%22 font-size=%22100%22&gt;📖&lt;/text&gt;&lt;/svg&gt;">
+  <link id="hljs-css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css">
   <style>
     #toc>ol ol {
       display: none
@@ -567,44 +568,81 @@
 </head>
 
 <body class="body">
-  <div id="toc" style="display: none;"></div>
+  <div id="toc" style="min-width: 5em;">
+    <ol>
+      <li>
+        <a href="#problems">
+          <span class="toctext">Problems</span>
+        </a>
+      </li>
+    </ol>
+  </div>
   <div id="display">
     <div class="section">
       <div class="block">
-        <table>
-          <thead>
-            <tr>
-              <th>Test</th>
-              <th>Meaning</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>x &lt; y</code></td>
-              <td>is <code>x</code> less than <code>y</code>?</td>
-            </tr>
-            <tr>
-              <td><code>x &gt; y</code></td>
-              <td>is <code>x</code> greater than <code>y</code>?</td>
-            </tr>
-            <tr>
-              <td><code>x == y</code></td>
-              <td>is <code>x</code> equal to <code>y</code>?</td>
-            </tr>
-            <tr>
-              <td><code>x &lt;= y</code></td>
-              <td>is <code>x</code> less than or equal to <code>y</code>?</td>
-            </tr>
-            <tr>
-              <td><code>x &gt;= y</code></td>
-              <td>is <code>x</code> greater than or equal to <code>y</code>?</td>
-            </tr>
-            <tr>
-              <td><code>x != y</code></td>
-              <td>is <code>x</code> not equal to <code>y</code>?</td>
-            </tr>
-          </tbody>
-        </table>
+        <p class="title">Functions</p>
+      </div>
+      <div class="block">
+        <p>A <strong>function</strong> in Python is similar to a function in mathematics. In general, it takes inputs and returns an output.</p>
+      </div>
+      <div class="block">
+        <p>In the following the input to the built-in function <code>sum()</code> is a list and the output is a numeric <strong>data type</strong> (integer, float, etc.)</p>
+      </div>
+      <div class="block">
+        <pre class="language-Python"><div class="block"><code>s = <span class="hljs-built_in">sum</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]) <span class="hljs-comment"># One input.</span></code></div><div class="block"><code>print(s)</code></div><div class="block"><code><span class="hljs-comment"># 3</span></code></div></pre>
+      </div>
+      <div class="block">
+        <p>Creating a function:</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">add_numbers</span>(<span class="hljs-params">a, b</span>):</span></code><div class="line-number">1</div></div><div class="block"><code>  <span class="hljs-comment"># Content must be indented by the same amount</span></code><div class="line-number">2</div></div><div class="block"><code>  <span class="hljs-keyword">return</span> a + b</code><div class="line-number">3</div></div><div class="block"><code></code><div class="line-number">4</div></div><div class="block"><code><span class="hljs-comment"># The function definiton ends at non-indented content (this line)</span></code><div class="line-number">5</div></div><div class="block"><code>print(add_numbers(<span class="hljs-number">3</span>, <span class="hljs-number">4</span>))</code><div class="line-number">6</div></div><div class="block"><code><span class="hljs-comment"># 7</span></code><div class="line-number">7</div></div></pre>
+      </div>
+      <div class="block">
+        <p>Functions can take optional <strong>keyword arguments</strong> (which have default values, in contrast to non-keyword arguments, e.g., <code>a</code> and <code>b</code> in the previous example).</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">add_numbers</span>(<span class="hljs-params">a, b, print_result=<span class="hljs-literal">False</span></span>):</span></code><div class="line-number">1</div></div><div class="block"><code>  c = a + b</code><div class="line-number">2</div></div><div class="block"><code>  <span class="hljs-keyword">if</span> print_result:</code><div class="line-number">3</div></div><div class="block"><code>    print(c)</code><div class="line-number">4</div></div><div class="block"><code>  <span class="hljs-keyword">return</span> c</code><div class="line-number">5</div></div><div class="block"><code></code><div class="line-number">6</div></div><div class="block"><code><span class="hljs-comment"># Does not print anything because default is `print_result=False`</span></code><div class="line-number">7</div></div><div class="block"><code>s = add_numbers(<span class="hljs-number">3</span>, <span class="hljs-number">4</span>)</code><div class="line-number">8</div></div><div class="block"><code></code><div class="line-number">9</div></div><div class="block"><code><span class="hljs-comment"># Does not print anything</span></code><div class="line-number">10</div></div><div class="block"><code>s = add_numbers(<span class="hljs-number">3</span>, <span class="hljs-number">4</span>, print_result=<span class="hljs-literal">False</span>)</code><div class="line-number">11</div></div><div class="block"><code></code><div class="line-number">12</div></div><div class="block"><code><span class="hljs-comment"># Prints the result</span></code><div class="line-number">13</div></div><div class="block"><code>s = print(add_numbers(<span class="hljs-number">3</span>, <span class="hljs-number">4</span>, print_result=<span class="hljs-literal">True</span>))</code><div class="line-number">14</div></div><div class="block"><code><span class="hljs-comment"># 7</span></code><div class="line-number">15</div></div></pre>
+      </div>
+      <div class="block">
+        <p>Functions are commonly used to simplify code. Whenever you see code that is repeated, consider creating a function to encapsulate the repeated calculation, statement, or action.</p>
+      </div>
+      <div class="block">
+        <p>In the following program, the call to <code>print()</code> is repeated three times and the arguments to print are similar.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>a = <span class="hljs-number">3</span></code><div class="line-number">1</div></div><div class="block"><code>b = <span class="hljs-number">4</span></code><div class="line-number">2</div></div><div class="block"><code>print(<span class="hljs-string">f"The sum of <span class="hljs-subst">{a}</span> and <span class="hljs-subst">{b}</span> is: <span class="hljs-subst">{a + b}</span>"</span>)</code><div class="line-number">3</div></div><div class="block"><code></code><div class="line-number">4</div></div><div class="block"><code>c = <span class="hljs-number">5</span></code><div class="line-number">5</div></div><div class="block"><code>d = <span class="hljs-number">6</span></code><div class="line-number">6</div></div><div class="block"><code>print(<span class="hljs-string">f"The sum of <span class="hljs-subst">{c}</span> and <span class="hljs-subst">{d}</span> is: <span class="hljs-subst">{c + d}</span>"</span>)</code><div class="line-number">7</div></div><div class="block"><code></code><div class="line-number">8</div></div><div class="block"><code>e = <span class="hljs-number">7</span></code><div class="line-number">9</div></div><div class="block"><code>f = <span class="hljs-number">8</span></code><div class="line-number">10</div></div><div class="block"><code>print(<span class="hljs-string">f"The sum of <span class="hljs-subst">{e}</span> and <span class="hljs-subst">{f}</span> is: <span class="hljs-subst">{e + f}</span>"</span>)</code><div class="line-number">11</div></div></pre>
+      </div>
+      <div class="block">
+        <p>This program can be simplified:</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">print_sum</span>(<span class="hljs-params">a, b</span>):</span></code><div class="line-number">1</div></div><div class="block"><code>  print(<span class="hljs-string">f"The sum of <span class="hljs-subst">{a}</span> and <span class="hljs-subst">{b}</span> is: <span class="hljs-subst">{a + b}</span>"</span>)</code><div class="line-number">2</div></div><div class="block"><code></code><div class="line-number">3</div></div><div class="block"><code>print_sum(<span class="hljs-number">3</span>, <span class="hljs-number">4</span>)</code><div class="line-number">4</div></div><div class="block"><code>print_sum(<span class="hljs-number">5</span>, <span class="hljs-number">6</span>)</code><div class="line-number">5</div></div><div class="block"><code>print_sum(<span class="hljs-number">7</span>, <span class="hljs-number">8</span>)</code><div class="line-number">6</div></div></pre>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">1</span>&nbsp;<span class="htext">Problems</span></a></h1>
+      </div>
+      <div class="block">
+        <ol class="compact">
+          <li>
+            <div class="block">
+              <p>Write a function named <code>multiply_numbers</code> that multiplies two numbers and optionally prints the result depending on the value of a keyword argument.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <ol start="2" class="loose">
+          <li>
+            <div class="block">
+              <p>What is printed when the following is executed?</p>
+            </div>
+            <div class="block">
+              <pre class="language-python"><div class="block"><code><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">print_sum</span>(<span class="hljs-params">a, b, sum_word=<span class="hljs-string">"sum"</span></span>):</span></code><div class="line-number">1</div></div><div class="block"><code>  print(<span class="hljs-string">f"The <span class="hljs-subst">{sum_word}</span> of <span class="hljs-subst">{a}</span> and <span class="hljs-subst">{b}</span> is: <span class="hljs-subst">{a + b}</span>"</span>)</code><div class="line-number">2</div></div><div class="block"><code></code><div class="line-number">3</div></div><div class="block"><code>print_sum(<span class="hljs-number">3</span>, <span class="hljs-number">4</span>)</code><div class="line-number">4</div></div><div class="block"><code>print_sum(<span class="hljs-number">3</span>, <span class="hljs-number">4</span>, sum_word=<span class="hljs-string">"sum"</span>)</code><div class="line-number">5</div></div><div class="block"><code>print_sum(<span class="hljs-number">3</span>, <span class="hljs-number">4</span>, sum_word=<span class="hljs-string">"total"</span>)</code><div class="line-number">6</div></div></pre>
+            </div>
+          </li>
+        </ol>
       </div>
     </div>
   </div>

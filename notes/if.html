@@ -591,6 +591,18 @@
         <a href="#if-else">
           <span class="toctext"><code>if/else</code></span>
         </a>
+        <ol class="toc" style="display: none;">
+          <li>
+            <a href="#examples">
+              <span class="toctext">Examples</span>
+            </a>
+          </li>
+          <li>
+            <a href="#problems">
+              <span class="toctext">Problems</span>
+            </a>
+          </li>
+        </ol>
       </li>
       <li>
         <a href="#if-elif-else">
@@ -625,11 +637,6 @@
             </a>
           </li>
         </ol>
-      </li>
-      <li>
-        <a href="#compound-tests">
-          <span class="toctext">Compound Tests</span>
-        </a>
       </li>
     </ol>
   </div>
@@ -667,13 +674,13 @@
         <pre class="language-Python"><div class="block"><code><span class="hljs-keyword">if</span> x:</code></div><div class="block"><code>  statement <span class="hljs-number">1</span></code></div><div class="block"><code>  statement <span class="hljs-number">2</span></code></div></pre>
       </div>
       <div class="block">
-        <p>Which reads “If the variable or statement <code>x</code> is true, evaluate the indented statements”. For example, using <code>x = 2 &gt; 1</code>.</p>
+        <p>Which reads “If the variable or statement <code>x</code> is true, evaluate the indented statements”. For example, using <code>x = 2 &gt; 1</code>,</p>
       </div>
       <div class="block">
-        <pre class="language-Python"><div class="block"><code>x = <span class="hljs-number">2</span> &gt; <span class="hljs-number">1</span> <span class="hljs-comment"># x takes on the value True</span></code></div><div class="block"><code><span class="hljs-keyword">if</span> x:</code></div><div class="block"><code>  print(<span class="hljs-string">"x is True"</span>)</code></div></pre>
+        <pre class="language-Python"><div class="block"><code>x = <span class="hljs-number">2</span> &gt; <span class="hljs-number">1</span> <span class="hljs-comment"># Variable x takes on the value True</span></code></div><div class="block"><code><span class="hljs-keyword">if</span> x:</code></div><div class="block"><code>  print(<span class="hljs-string">"x is True"</span>)</code></div><div class="block"><code><span class="hljs-comment"># x is True</span></code></div></pre>
       </div>
       <div class="block">
-        <pre class="language-Python"><div class="block"><code><span class="hljs-keyword">if</span> <span class="hljs-number">2</span> &gt; <span class="hljs-number">1</span>:</code></div><div class="block"><code>  print(<span class="hljs-string">"2 &gt; 1 is True"</span>)</code></div></pre>
+        <pre class="language-Python"><div class="block"><code><span class="hljs-keyword">if</span> <span class="hljs-number">2</span> &gt; <span class="hljs-number">1</span>: <span class="hljs-comment"># Statement 2 &gt; 1 is True</span></code></div><div class="block"><code>  print(<span class="hljs-string">"2 &gt; 1 is True"</span>)</code></div><div class="block"><code><span class="hljs-comment"># x is True</span></code></div></pre>
       </div>
     </div>
     <div class="section">
@@ -681,11 +688,11 @@
         <h2><a name="examples" class="anchor hanchor" href="#examples"><span class="hnumber">1.1</span>&nbsp;<span class="htext">Examples</span></a></h2>
       </div>
       <div class="block">
+        <p>What is printed when the following statements are executed?</p>
+      </div>
+      <div class="block">
         <ol class="loose">
           <li>
-            <div class="block">
-              <p>What is printed when the following statements are executed?</p>
-            </div>
             <div class="block">
               <pre class="language-python"><div class="block"><code>a = <span class="hljs-number">1</span></code></div><div class="block"><code>print(<span class="hljs-string">f"a = <span class="hljs-subst">{a}</span>"</span>)</code></div><div class="block"><code><span class="hljs-keyword">if</span> a &gt; <span class="hljs-number">0</span>:</code></div><div class="block"><code>   print(<span class="hljs-string">f"a = <span class="hljs-subst">{a}</span> &gt; 0"</span>)</code></div></pre>
             </div>
@@ -702,9 +709,6 @@
           </li>
           <li>
             <div class="block">
-              <p>What is printed when the following statements are executed?</p>
-            </div>
-            <div class="block">
               <pre class="language-python"><div class="block"><code>a = <span class="hljs-number">1</span></code><div class="line-number">1</div></div><div class="block"><code>b = <span class="hljs-number">0</span></code><div class="line-number">2</div></div><div class="block"><code>print(<span class="hljs-string">f"a = <span class="hljs-subst">{a}</span>; b = <span class="hljs-subst">{b}</span>"</span>)</code><div class="line-number">3</div></div><div class="block"><code><span class="hljs-keyword">if</span> a &gt; b:</code><div class="line-number">4</div></div><div class="block"><code>   print(<span class="hljs-string">f"a &gt; b"</span>)</code><div class="line-number">5</div></div></pre>
             </div>
             <div class="block">
@@ -720,9 +724,6 @@
           </li>
           <li>
             <div class="block">
-              <p>What is printed when the following statements are executed?</p>
-            </div>
-            <div class="block">
               <pre class="language-python"><div class="block"><code>a = <span class="hljs-number">1</span></code><div class="line-number">1</div></div><div class="block"><code>b = <span class="hljs-number">2</span></code><div class="line-number">2</div></div><div class="block"><code>c = b &lt; a</code><div class="line-number">3</div></div><div class="block"><code>print(<span class="hljs-string">f"a = <span class="hljs-subst">{a}</span>; b = <span class="hljs-subst">{b}</span>; c = <span class="hljs-subst">{c}</span>"</span>)</code><div class="line-number">4</div></div><div class="block"><code><span class="hljs-keyword">if</span> c == <span class="hljs-literal">True</span>: <span class="hljs-comment"># Omitting the `== True` is optional</span></code><div class="line-number">5</div></div><div class="block"><code>   print(<span class="hljs-string">f"b &lt; a"</span>)</code><div class="line-number">6</div></div></pre>
             </div>
             <div class="block">
@@ -737,9 +738,6 @@
             </div>
           </li>
           <li>
-            <div class="block">
-              <p>What is printed when the following statements are executed?</p>
-            </div>
             <div class="block">
               <pre class="language-python"><div class="block"><code>a = <span class="hljs-literal">True</span></code></div><div class="block"><code>b = <span class="hljs-literal">False</span></code></div><div class="block"><code><span class="hljs-keyword">if</span> a != b:</code></div><div class="block"><code>  print(<span class="hljs-string">f"<span class="hljs-subst">{a}</span> != <span class="hljs-subst">{b}</span>"</span>)</code></div></pre>
             </div>
@@ -762,11 +760,11 @@
         <h2><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">1.2</span>&nbsp;<span class="htext">Problems</span></a></h2>
       </div>
       <div class="block">
+        <p>What is printed when the following statements are executed?</p>
+      </div>
+      <div class="block">
         <ol class="loose">
           <li>
-            <div class="block">
-              <p>What is printed when the following statements are executed?</p>
-            </div>
             <div class="block">
               <pre class="language-python"><div class="block"><code>a = <span class="hljs-number">1</span></code></div><div class="block"><code>print(<span class="hljs-string">f"a = <span class="hljs-subst">{a}</span>"</span>)</code></div><div class="block"><code><span class="hljs-keyword">if</span> a &gt; <span class="hljs-number">0</span>:</code></div><div class="block"><code>   print(<span class="hljs-string">f"<span class="hljs-subst">{a}</span> &gt; 0"</span>)</code></div></pre>
             </div>
@@ -782,9 +780,6 @@
             </div>
           </li>
           <li>
-            <div class="block">
-              <p>What is printed when the following statements are executed?</p>
-            </div>
             <div class="block">
               <pre class="language-python"><div class="block"><code>a = <span class="hljs-number">1</span></code><div class="line-number">1</div></div><div class="block"><code>b = <span class="hljs-number">99</span></code><div class="line-number">2</div></div><div class="block"><code>c = b &gt; a</code><div class="line-number">3</div></div><div class="block"><code>print(<span class="hljs-string">f"a = <span class="hljs-subst">{a}</span>; b = <span class="hljs-subst">{b}</span>; c = <span class="hljs-subst">{c}</span>"</span>)</code><div class="line-number">4</div></div><div class="block"><code><span class="hljs-keyword">if</span> c == <span class="hljs-literal">True</span>:</code><div class="line-number">5</div></div><div class="block"><code>   print(<span class="hljs-string">f"c is True because <span class="hljs-subst">{b}</span> &gt; <span class="hljs-subst">{a}</span>"</span>)</code><div class="line-number">6</div></div></pre>
             </div>
@@ -813,7 +808,12 @@
         <pre class="language-Python"><div class="block"><code><span class="hljs-keyword">if</span> test:</code><div class="line-number">1</div></div><div class="block"><code>  statement T1</code><div class="line-number">2</div></div><div class="block"><code>  statement T2</code><div class="line-number">3</div></div><div class="block"><code>  ...</code><div class="line-number">4</div></div><div class="block"><code><span class="hljs-keyword">else</span>:</code><div class="line-number">5</div></div><div class="block"><code>  statement F1</code><div class="line-number">6</div></div><div class="block"><code>  statement F2</code><div class="line-number">7</div></div><div class="block"><code>  ...</code><div class="line-number">8</div></div></pre>
       </div>
       <div class="block">
-        <p>Which reads “If <code>test</code> is true, evaluate the indented statements immediately following; otherwise, evaluate the indented statements following <code>else</code>“. For example,</p>
+        <p>Which reads “If <code>test</code> is true, evaluate the indented statements immediately following; otherwise, evaluate the indented statements following <code>else</code>“.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="examples" class="anchor hanchor" href="#examples"><span class="hnumber">2.1</span>&nbsp;<span class="htext">Examples</span></a></h2>
       </div>
       <div class="block">
         <pre class="language-Python"><div class="block"><code><span class="hljs-keyword">if</span> <span class="hljs-number">2</span> &gt; <span class="hljs-number">1</span>:</code></div><div class="block"><code>  print(<span class="hljs-string">"2 is greater than 1"</span>)</code></div><div class="block"><code><span class="hljs-keyword">else</span>:</code></div><div class="block"><code>  print(<span class="hljs-string">"2 is not greater than 1"</span>)</code></div></pre>
@@ -826,6 +826,11 @@
       </div>
       <div class="block">
         <p>Results in <code>2 is not less than 1</code> being displayed.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">2.2</span>&nbsp;<span class="htext">Problems</span></a></h2>
       </div>
     </div>
     <div class="section">
@@ -964,39 +969,7 @@
     </div>
     <div class="section">
       <div class="block">
-        <h2><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">4.2</span>&nbsp;<span class="htext">Problems</span></a></h2>
-      </div>
-    </div>
-    <div class="section">
-      <div class="block">
-        <h1><a name="compound-tests" class="anchor hanchor" href="#compound-tests"><span class="hnumber">5</span>&nbsp;<span class="htext">Compound Tests</span></a></h1>
-      </div>
-      <div class="block">
-        <p>The test in an <code>if</code> statement can be a logical statement involving several test conditions, for example,</p>
-      </div>
-      <div class="block">
-        <pre class="language-Python"><div class="block"><code><span class="hljs-keyword">if</span> (<span class="hljs-number">2</span> &gt; <span class="hljs-number">1</span>) <span class="hljs-keyword">and</span> (<span class="hljs-number">3</span> &gt; <span class="hljs-number">1</span>):</code></div><div class="block"><code>  print(<span class="hljs-string">"Both test conditions true"</span>)</code></div></pre>
-      </div>
-      <div class="block">
-        <pre class="language-Python"><div class="block"><code><span class="hljs-keyword">if</span> (<span class="hljs-number">2</span> &gt; <span class="hljs-number">1</span>) <span class="hljs-keyword">or</span> (<span class="hljs-number">3</span> &gt; <span class="hljs-number">1</span>):</code></div><div class="block"><code>  print(<span class="hljs-string">"At least one test condition true"</span>)</code></div></pre>
-      </div>
-      <div class="block">
-        <p>Parentheses can be used to group multiple tests:</p>
-      </div>
-      <div class="block">
-        <pre class="language-Python"><div class="block"><code><span class="hljs-keyword">if</span> (<span class="hljs-number">2</span> &gt; <span class="hljs-number">1</span> <span class="hljs-keyword">and</span> <span class="hljs-number">3</span> &gt; <span class="hljs-number">1</span>) <span class="hljs-keyword">or</span> (<span class="hljs-number">10</span> == <span class="hljs-number">11</span>):</code></div><div class="block"><code>  print(<span class="hljs-string">"Compound condition is True"</span>)</code></div></pre>
-      </div>
-      <div class="block">
-        <p>As before, the result of a logical test can be assigned to a variable:</p>
-      </div>
-      <div class="block">
-        <pre class="language-Python"><div class="block"><code>a = (<span class="hljs-number">2</span> &gt; <span class="hljs-number">1</span> <span class="hljs-keyword">and</span> <span class="hljs-number">3</span> &gt; <span class="hljs-number">1</span>) <span class="hljs-keyword">or</span> (<span class="hljs-number">10</span> == <span class="hljs-number">11</span>)</code></div><div class="block"><code><span class="hljs-keyword">if</span> a:</code></div><div class="block"><code>  print(<span class="hljs-string">"Compound condition is True"</span>)</code></div></pre>
-      </div>
-      <div class="block">
-        <p>Sometimes it is clearer to break the compound test into parts:</p>
-      </div>
-      <div class="block">
-        <pre class="language-Python"><div class="block"><code>a = <span class="hljs-number">2</span> &gt; <span class="hljs-number">1</span> <span class="hljs-keyword">and</span> <span class="hljs-number">3</span> &gt; <span class="hljs-number">1</span></code></div><div class="block"><code>b = <span class="hljs-number">10</span> == <span class="hljs-number">11</span></code></div><div class="block"><code><span class="hljs-keyword">if</span> a <span class="hljs-keyword">or</span> b:</code></div><div class="block"><code>  print(<span class="hljs-string">"Compound condition is True"</span>)</code></div></pre>
+        <h2><a name="problems" class="anchor hanchor active" href="#problems"><span class="hnumber">4.2</span>&nbsp;<span class="htext">Problems</span></a></h2>
       </div>
     </div>
   </div>

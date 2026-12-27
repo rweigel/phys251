@@ -9,16 +9,7 @@ In the following code blocks,
 * comments about the print statement are shown in parentheses after a `#`
 * what is printed to the screen is shown after `#` at the start of a line
 
-# Terminology
-
-* Function
-* Function argument
-* Console/Terminal
-* Standard Out
-* Comment
-* List
-* Assignment
-* String
+In Python, everything after a `#` is ignored. The `#` is called a "comment character". (There are exceptions -- for example, when a `#` is in a string.)
 
 # Basic Usage
 
@@ -71,6 +62,12 @@ b = 345
 c = [6, 7]
 print(a, b, c) # print() can take more than one argument
 # 123 345 [6, 7]
+```
+
+Printing a string with a `#`
+```python
+print("A # in a string")
+# A # in a string
 ```
 
 ## Problems

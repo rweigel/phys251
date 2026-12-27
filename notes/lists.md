@@ -4,7 +4,7 @@ Title: lists
 
 Overview
 
-A fundamental data structure (a structure that holds data) in Python is the **list**. A list can store heterogeneous elements (elements with different data types).
+A fundamental data structure (a structure that holds data) in Python is the **list**. A list can store heterogeneous elements (elements with different [data types](notes/data-types.md)).
 
 The syntax is
 
@@ -21,7 +21,7 @@ To determine how many elements are in a list, use the `len()` function, which re
 len(a) # 3
 ```
 
-A related data structure is the **tuple**. Think of it as a list that can't be changed. Instead of being specified with square braces, e.g., `a = [1, 2, 3]`, it is specified with parentheses, e.g., `a = (1, 2, 3)`.
+A related data structure is the **tuple**. Think of it as a list that can't be changed. Instead of being specified with square braces, e.g., `a = [1, 2, 3]`, it is specified with parentheses, e.g., `a = (1, 2, 3)`. A notational nuisance of a tuple is that a single-element tuple must include a trailing comma. That is, `a = (1, )` defines a single-element tuple. Without the comma, `a = (1)` is equivalent to `a = 1`.
 
 # Accessing and Modifying List Elements
 
@@ -33,7 +33,7 @@ Python indices are **zero-based** - the first element's address is `0`.
 
 ```python
 a = [0, 11, 22]
-a[0] # 0 (1st element in a)
+a[0] # 0  (1st element in a)
 a[1] # 11 (2nd element in a)
 a[2] # 22 (3rd element in a)
 a[3] # Error
@@ -44,10 +44,10 @@ a[len(a)-1] # 22 (same as a[2])
 Python allows **index-wrapping** (negative indexing) - The last element has an index of `-1`.  Larger negative numbers correspond to elements near the start of the array.
 
 ```python
-a = [0, 11, 22]
-# Python's view of a
+x = [0, 11, 22]
+# Python's view of x:
 #    [   0    11,    22,    0,    11,  22]
-#    a[-3]  a[-2]  a[-1]  a[0]   a[1]  a[2]
+#    x[-3]  x[-2]  x[-1]  x[0]   x[1]  x[2]
 ```
 
 ```python
@@ -62,9 +62,11 @@ a[len(a)-4] # Error
 a[-4]       # Error
 ```
 
+### Problems
+
 ## Modifying a Single Element
 
-A list element can be modified in the way that you would expect.
+A list element can be modified in the way that you expect.
 
 ```python
 a = [0, 11, 22]
@@ -80,14 +82,16 @@ a = (0, 11, 22)
 a[0] = 99 # Error
 ```
 
+### Problems
+
 ## Accessing Multiple Contiguous Elements (slicing)
 
-To access multiple elements in a list, the **colon** notation can be used. In Python, use of the colon operator on a list is referred to as "slicing a list". 
+To access multiple elements in a list, the **colon** notation can be used. In Python, use of the colon operator on a list is referred to as "slicing a list".
 
 The main way of extracting a slice from an array is with the syntax
 
 ```python
-listvar[start:stop] # start is inclusive; stop is inclusive!
+listvar[start:stop] # start is inclusive; stop is exclusive!
 ```
 
 This returns elements `start`, `start + 1`, ..., `stop - 1`.
@@ -100,20 +104,23 @@ b = a[3:len(a)]         # b = [33, 44]
 b = a[1:1]              # same as b = a[1]
 ```
 
+### Problems
+
 ## Modifying Multiple Contiguous Elements
 
-There is not a simple syntax for doing an operation using native Python. That is, setting 
+There is not a simple syntax for doing an operation using native Python. That is, setting
 
 ```python
-# Does not work
+# Does not work for lists
 a = [0, 11, 22, 33, 44]
 a[0:2] = -99 # Set first and second elements to -99
 ```
+
 The NumPy library allows these types of operations.
 
 ## Accessing Multiple Non-Contiguous Elements
 
-A list can be subsetted with gaps between selected elements using the syntax
+A list can be subsetted with gaps between selected elements using two colons:
 
 ```python
 # Extract every step element from start through stop-1
@@ -134,7 +141,9 @@ b = a[0:4:-1] # b = [33, 22, 11, 0]
 b = a[0:4:-2] # b = [33, 11]
 ```
 
-## Syntactic Sugar for Accessing Elements
+### Problems
+
+## Syntactic Sugar for Accessing Elements$^*$
 
 Syntactic sugar is a term used for shorthand notation for common operations. Like sugar, use sparingly (code that is too terse and clever can be difficult to read).
 
@@ -151,7 +160,7 @@ a[2::1] # [13, 14]
 a[::2]  # [11, 13]
 ```
 
-# Copy by Value vs. Copy by Reference
+# Copy by Value vs. Copy by Reference$^*$
 
 When a new list variable is defined based on an existing list, changes to the existing list variable will result in changes to the new list. For example,
 
@@ -177,11 +186,11 @@ a[0] = 99
 print(b[0])  # b[0] is 88
 ```
 
-# List Methods
+# Appending to a List
 
 ## `append`
 
-`listvar.append(val)` appends `val` to the array.
+The `append()` method adds an element to the end of a list.
 
 ```python
 a = [1, 2, 3]
@@ -198,7 +207,7 @@ print(b) # None
 print(a) # [1, 2, 3, 99]
 ```
 
-and expect `b = [1, 2, 3, 99]`. 
+and expect `b = [1, 2, 3, 99]`.
 
 `append` can be used to create multi-dimensional lists
 
@@ -212,9 +221,11 @@ a[1][0] # 33
 a[1][1] # 44
 ```
 
+# Other List Methods$^*$
+
 ## `insert`
 
-`listvar.insert(i, val)` inserts value `val` before element `i` in `listvar`.
+The `insert` method inserts a value at a specified position in a list. `listvar.insert(i, val)` inserts value `val` before element `i` in `listvar`.
 
 ```python
 a = [0, 11, 22, 33]
@@ -223,7 +234,7 @@ a.insert(1,55) # a = [0, 55, 11, 22, 33]
 
 Caution: if the value of `i` is larger than `len(listvar)`, Python assumes you meant `i = len(listvar)`. This can lead to code that runs without error that produces unexpected results.
 
-In the following, 
+In the following,
 
 ```python
 a = [0, 11, 22, 33]
@@ -234,7 +245,7 @@ a.insert(99, -7) # a = [0, 11, 22, 33, -7]
 
 ## `reverse`
 
-`listvar.reverse()` reverses the elements in `listvar`
+The `reverse` method reverses the order of elements in a list.
 
 ```python
 a = [0, 11, 22, 33]
@@ -243,10 +254,56 @@ a.reverse() # a = [33, 22, 11 ,0]
 
 ## ```index```
 
+The `index` method returns the index of the first occurrence of a value in a list.
+
+```python
+a = [0, 11, 22, 33]
+a.index(22) # 2
+```
+
 ## ```count```
+
+The `count` method returns the number of occurrences of a value in a list.
+
+```python
+a = [0, 11, 22, 33]
+a.count(22) # 1
+```
 
 ## ```sort```
 
+The `sort` method sorts the elements of a list in ascending order.
+
+```python
+x = [0, 11, 22, 33]
+x.sort() # x = [0, 11, 22, 33]
+# Alternative (does not modify x):
+#   y = sorted(x)
+```
+
 ## ```reverse```
 
+The `reverse` method reverses the order of elements in a list.
+
+```python
+a = [0, 11, 22, 33]
+a.reverse() # a = [33, 22, 11, 0]
+```
+
 ## ```copy```
+
+The `copy` method creates a shallow copy of a list.
+
+```python
+a = [0, 11, 22, 33]
+b = a # Copy by reference
+a[0] = 99
+print(b[0])  # b[0] is 99
+```
+
+```python
+a = [0, 11, 22, 33]
+b = a.copy() # Copy by value
+a[0] = 99
+print(b[0])  # b[0] is 0
+```

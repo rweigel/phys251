@@ -24,41 +24,79 @@ M, W 10:30 Enterprise 274; First class W Jan 20 last Mon May 3rd
 %[3](quizzes/q3.html) |
 %[4](quizzes/q4.html) |
 
-
 # Notes
 
 This list will be extended as topics are covered.
 
 * [print](notes/print.html)
-* [math](math/math.html) 
+* [math](math/math.html)
 
-# Class Log
+# Class Schedule and Log
 
-## Wednesday, May 5th
+* Monday, March 8th through Wednesday, March 10th: Spring Break
+* Wednesday, May 5th: Final Exam from  10:30 am - 1:15 pm in regular classroom. ([Full final exam schedule](https://registrar.gmu.edu/spring-2027-final-exam-schedule/))
+* Last class: Monday, May 3rd
 
-Final Exam from 10:30 am - 1:15 pm in regular classroom. ([Full final exam schedule](https://registrar.gmu.edu/spring-2027-final-exam-schedule/))
+%## Wednesday, April 28th
 
-## Monday, May 3rd
+%## Monday, April 26th
 
-Last class
+%## Wednesday, April 21st
+
+%## Monday, April 19th
+
+%## Wednesday, April 14th
+
+%## Monday, April 12th
+
+%## Wednesday, April 7th
+
+%## Monday, April 5th
+
+%## Wednesday, March 31st
+
+%## Monday, March 29th
+
+%## Wednesday, March 24th
+
+%## Monday, March 22nd
+
+%## Wednesday, March 17th
+
+%## Monday, March 15th
+
+%## Wednesday, March 3rd
+
+%## Monday, March 1st
+
+%## Wednesday, February 24th
+
+%## Monday, February 22nd
+
+%## Wednesday, February 17th
+
+%## Monday, February 15th
+
+%## Wednesday, February 10th
+
+%## Monday, February 8th
+
+%## Wednesday, February 3rd
+
+## Monday, February 1st
+
+* [Quiz #2](quizzes/q1.html) covering ... The 20-minute quiz will be at the start of class unless there are questions about the topics covered.
+
+## Wednesday, January 27th
+
+* Cover [lists](lists.html), [functions](functions.html), and [terms](terms.html)
 
 ## Monday, January 25th
 
 * [Quiz #1](quizzes/q1.html) covering [print](notes/print.html) and [math](math/math.html). The 20-minute quiz will be at the start of class unless there are questions about the topics covered.
-* Cover
-  * [logic](notes/logic.html)
-  * [if](notes/if.html)
-  * [lists](notes.lists.html)
-  * [data-types]
-  * [functions]
-  * [methods]
-  * [modules]
-  * [objects]
-  * [attributes]
+* Cover [operators](notes/operators.html) and [if](notes/if.html)
 
 ## Wednesday, January 20th
-
-First class
 
 * Introductions
 * Course logistics
@@ -72,13 +110,25 @@ First class
 % 2. I don't know the future
 % 3. Programers use compilers but don't know how they work
 % 4. When I manage students, I have to review their code. With AI, it is if I have 10 students. I don't have time to understand everything they did. 
-% 5. If I give two people a programming task, the ones with programming experience write better prompts and get better results. They know what can be done and how to ask for it. 
+% 5. If I give two people a programming task, the ones with programming experience write better prompts and get better results. They know what can be done and how to ask for it.
 
-% In summary, I don't know.
+% In summary, I don't know. I do know this:
+% * If I give traditional homeworks, the majority of students will use AI and not learn much. 80% of them will claim the used AI "a little".
+% * I don't know how having only quizzes and no homeworks will affect learning.
 
-* Cover
-  * [print](notes/print.html)
-  * [math](math/math.html) 
+* Study notes --
+  Humans tend to study inefficiently:
+  * Cramming
+  * Reading instead of active problem-solving
+  * Assuming that understanding the solution to a problems means that you can solve the problem.
+  * Not using spaced repetition
+  Better:
+  * Solve problems in test format
+  * Schedule isolated time from distractions
+  * Use spaced repetition
+  * Work on problems with other students when unmotivated.
+
+* Cover [print](notes/print.html) and [math](math/math.html)
 
 # Draft Schedule
 

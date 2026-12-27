@@ -16,24 +16,27 @@ if x:
   statement 2
 ```
 
-Which reads "If the variable or statement `x` is true, evaluate the indented statements". For example, using `x = 2 > 1`.
+Which reads "If the variable or statement `x` is true, evaluate the indented statements". For example, using `x = 2 > 1`,
 
 ```Python
-x = 2 > 1 # x takes on the value True
+x = 2 > 1 # Variable x takes on the value True
 if x:
   print("x is True")
+# x is True
 ```
 
 ```Python
-if 2 > 1:
+if 2 > 1: # Statement 2 > 1 is True
   print("2 > 1 is True")
+# x is True
 ```
 
 
 ## Examples
 
-1. What is printed when the following statements are executed?
+What is printed when the following statements are executed?
 
+1. 
    ```python
    a = 1
    print(f"a = {a}")
@@ -48,8 +51,7 @@ if 2 > 1:
    ```
    </details>
 
-2. What is printed when the following statements are executed?
-
+2. 
    ```python
    a = 1
    b = 0
@@ -65,8 +67,7 @@ if 2 > 1:
    ```
    </details>
 
-3. What is printed when the following statements are executed?
-
+3. 
    ```python
    a = 1
    b = 2
@@ -82,8 +83,7 @@ if 2 > 1:
    ```
    </details>
 
-4. What is printed when the following statements are executed?
-
+4. 
    ```python
    a = True
    b = False
@@ -99,8 +99,9 @@ if 2 > 1:
 
 ## Problems
 
-1. What is printed when the following statements are executed?
+What is printed when the following statements are executed?
 
+1. 
    ```python
    a = 1
    print(f"a = {a}")
@@ -115,8 +116,7 @@ if 2 > 1:
    ```
    </details>
 
-2. What is printed when the following statements are executed?
-
+2. 
    ```python
    a = 1
    b = 99
@@ -148,7 +148,9 @@ else:
   ...
 ```
 
-Which reads "If `test` is true, evaluate the indented statements immediately following; otherwise, evaluate the indented statements following `else`". For example,
+Which reads "If `test` is true, evaluate the indented statements immediately following; otherwise, evaluate the indented statements following `else`".
+
+## Examples
 
 ```Python
 if 2 > 1:
@@ -167,6 +169,9 @@ else:
 ```
 
 Results in `2 is not less than 1` being displayed.
+
+## Problems
+
 
 # `if/elif/else`
 
@@ -284,41 +289,3 @@ else:
 ## Examples
 
 ## Problems
-
-# Compound Tests
-
-The test in an `if` statement can be a logical statement involving several test conditions, for example,
-
-```Python
-if (2 > 1) and (3 > 1):
-  print("Both test conditions true")
-```
-
-```Python
-if (2 > 1) or (3 > 1):
-  print("At least one test condition true")
-```
-
-Parentheses can be used to group multiple tests:
-
-```Python
-if (2 > 1 and 3 > 1) or (10 == 11):
-  print("Compound condition is True")
-```
-
-As before, the result of a logical test can be assigned to a variable:
-
-```Python
-a = (2 > 1 and 3 > 1) or (10 == 11)
-if a:
-  print("Compound condition is True")
-```
-
-Sometimes it is clearer to break the compound test into parts:
-
-```Python
-a = 2 > 1 and 3 > 1
-b = 10 == 11
-if a or b:
-  print("Compound condition is True")
-```
