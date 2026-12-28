@@ -9,9 +9,9 @@ In the following code blocks,
 * comments about the print statement are shown in parentheses after a `#`
 * what is printed to the screen is shown after a `#` at the start of a line
 
-In Python, the `#` is called a "comment character"; everything after a `#` is ignored. (There are exceptions -- for example, when a `#` is in a string.)
+In Python, the `#` is called a "comment character"; everything after a `#` is ignored by the Python interpreter. (There are exceptions -- for example, when a `#` is in a string; see examples.)
 
-On this page, clicking the play button will exceute the code in a Python interpreter and stdandard out will appear below the code. To modify code, click anywhere in the code.
+Clicking the play button will execute the code in a Python interpreter and standard out will appear below the code. To modify code, click anywhere in the code.
 
 # Basic Usage
 
@@ -23,12 +23,12 @@ Printing a number
 print(1.0)
 # 1.0
 
-z = 2.0 # (Assign the value of 2.0 to a variable named z)
+z = 2.0
 print(z)
 # 2.0
 ```
 
-Printing a list
+Printing a [list](notes/notes.html)
 
 ```python-run
 print([1, 2]) # (The values 1 and 2 are stored in a list)
@@ -113,12 +113,12 @@ print("A # in a string")
 
    ```text
    [2, 4]
-   She said "Hello"
+   You say goodbye and I say hello
    ```
 
    \vspace{1in}
 
-5. This program contains a syntax error. Rewrite it so that it displays `Hello, world`.
+5. This program has a syntax error. Rewrite it so that it displays `Hello, world`.
 
    ```python-run
    message = "Hello, world
@@ -144,28 +144,29 @@ print("A # in a string")
 
 # f-strings
 
-A [f-string](https://docs.python.org/3/tutorial/inputoutput.html) is a formatted string. It allows you to create a string with values stored in variables.
+A f-string is a formatted string. It allows you to create a string with values that are given by a previously defined variable.
 
-Reference: [Real Python](https://realpython.com/python-f-strings/)
-
+References:
+* [Real Python](https://realpython.com/python-f-strings/)
+* [python.org](https://docs.python.org/3/tutorial/inputoutput.html)
 ## Examples
 
-Works, but no reason to use:
-
-```python-run
-print(f"Here is a value: {1.0}")
-# Here is a value: 1.0
-
-print(f'Here is a value: {1.0}') # (Use ' instead of ")
-# Here is a value: 1.0
-```
-
-More common usage: print the value of a previously assigned variable
+Print the value of a previously assigned variable
 
 ```python-run
 z = 2.0
 print(f"The value of z is {z}")
 # The value of z is 2.0
+```
+
+If you change the value of `z` and re-run the program, you will get a different result without needed to change the print statement.
+
+Other data types such as lists can be used:
+
+```python-run
+z = [1, 2]
+print(f"The value of z is {z}")
+# The value of z is [1, 2]
 ```
 
 f-strings support "format specifiers". In the following, the `:.2f` means print the number associated with `z` rounded to two decimal places.
@@ -176,11 +177,6 @@ print(f"The value of z is {z:.2f}")
 # The value of z is 3.14
 ```
 
-```python-run
-z = [1, 2]
-print(f"The value of z is {z}")
-# The value of z is [1, 2]
-```
 
 ## Problems
 
@@ -193,24 +189,9 @@ print(f"The value of z is {z}")
 
    \vspace{2em}
 
-   If you modify the first line to be `q = 456` and execute, you should see `q = 456` printed.
+   If you modify the first line to be `q = 456` and execute, you should see `q = 456` printed without needing to modify your added print statement.
 
-2. Add a print statement so that
-
-   `z = 2; z^3 = 2*2*2 = 8`
-
-   is printed. If the line `z = 2` is changed to `z = 3`, it should print
-
-   `z = 3; z^3 = 3*3*3 = 27`
-
-   without needing to modify your print statement.
-
-   ```python-run
-   z = 2
-   # Add print statement here
-   ```
-
-3. Syntax error: Fix this program so that it prints `The value of z is [1, 2]`
+2. Syntax error: Fix this program so that it prints `The value of z is [1, 2]`
 
    ```python-run
    z = [1, 2]
@@ -236,7 +217,7 @@ print(f"The value of z is {z}")
 
    \vspace{1in}
 
-6. Add one print statement using an f-string so that the program displays `The measurements are [3, 6]`. Your statement must use `measurements`.
+6. Add a print statement using an f-string so that the program displays `The measurements are [3, 6]`. Your statement must use `measurements`.
 
    ```python-run
    measurements = [3, 6]
@@ -256,7 +237,7 @@ print(f"The value of z is {z}")
 
 8. In the following program, identify the function name, the function argument, the variable receiving an assignment, and the comment.
 
-   ```python-run
+   ```python
    message = "Ready"
    print(message) # Display the message
    ```

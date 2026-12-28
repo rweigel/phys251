@@ -243,6 +243,93 @@
     #display code~.line-number {
       margin-top: 3px;
       margin-right: 3px;
+      user-select: none;
+    }
+
+    .python-run-pre {
+      position: relative;
+      width: 100%;
+    }
+
+    #display .python-run-pre.active,
+    #display .python-run-pre .active {
+      background: transparent;
+    }
+
+    .python-run-static {
+      width: 100%;
+      cursor: text;
+      text-indent: 0.75em;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      border-left: 3px solid black;
+      background-color: rgba(0, 0, 0, 0.03);
+      font-family: monospace;
+      line-height: 1.25;
+      overflow-x: clip;
+    }
+
+    .python-run-code {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0.5em 0px;
+      padding: 0.25em 2em 0.25em 0.5em;
+      border-width: medium medium medium 3px;
+      border-style: none none none solid;
+      border-color: currentcolor currentcolor currentcolor black;
+      border-image: none;
+      background-color: rgba(0, 0, 0, 0.03);
+      font-family: monospace;
+      font-size: 1em;
+      line-height: 1.25;
+      white-space: pre;
+      overflow-x: auto;
+      resize: none;
+      outline: none;
+    }
+
+    .python-run-code:focus {
+      outline: rgb(45, 122, 45) solid 2px;
+      outline-offset: -1px;
+      background-color: rgba(0, 0, 0, 0.07);
+    }
+
+    .python-run-block {
+      flex-wrap: wrap;
+    }
+
+    .python-run-button {
+      position: absolute;
+      right: 0.2em;
+      bottom: 0.2em;
+      background-color: green;
+      opacity: 0.85;
+      color: white;
+      border-width: medium;
+      border-style: none;
+      border-color: currentcolor;
+      border-image: none;
+      border-radius: 3px;
+      padding: 0.15em 0.6em;
+      cursor: pointer;
+    }
+
+    .python-run-button:disabled {
+      cursor: default;
+      opacity: 0.6;
+    }
+
+    .python-run-output {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 0.25em;
+      font-family: monospace;
+      white-space: pre;
+      min-height: 3em;
+      max-height: 12em;
+      overflow-y: auto;
     }
 
     #display pre {
@@ -566,6 +653,136 @@
       document.addEventListener("DOMContentLoaded", tocClickListen);
     }
   </script>
+  <script>
+    // Lazily loads a single shared Pyodide instance from a CDN (on first Run
+    // click), then executes ```python-run blocks in an isolated namespace.
+    //
+    // Self-contained: no jQuery/util dependency, so this file also works when
+    // embedded verbatim into standalone exported HTML (see html.js).
+    // util.log relies on its own `this` binding (this.log.currentTime = ...),
+    // so it must be bound here rather than referenced as a bare function.
+    let _pyodideLog = (typeof util !== 'undefined')
+      ? util.log.bind(util)
+      : function () {};
+    
+    let _pyodidePromise = null;
+    
+    function loadPyodideOnce() {
+      if (_pyodidePromise) {
+        return _pyodidePromise;
+      }
+      _pyodideLog('Loading Pyodide from CDN.', 'pyodideRun', 1);
+      _pyodidePromise = new Promise((resolve, reject) => {
+        let script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js';
+        script.onload = () => {
+          loadPyodide().then(pyodide => {
+            _pyodideLog('Pyodide loaded.', 'pyodideRun', 1);
+            resolve(pyodide);
+          }).catch(reject);
+        };
+        script.onerror = () => reject(new Error('Failed to load Pyodide from CDN.'));
+        document.head.appendChild(script);
+      });
+      return _pyodidePromise;
+    }
+    
+    async function runIsolatedPython(code, outputEl, button) {
+    
+      outputEl.style.display = 'block';
+      outputEl.value = 'Preparing Python interpreter ...';
+      button.disabled = true;
+    
+      try {
+        let pyodide = await loadPyodideOnce();
+        outputEl.value = '';
+    
+        let chunks = [];
+        let appendChunk = (s) => {
+          chunks.push(s);
+          outputEl.value = chunks.join('\n');
+        };
+        pyodide.setStdout({batched: appendChunk});
+        pyodide.setStderr({batched: appendChunk});
+    
+        // Isolated namespace: a fresh globals dict per run, discarded afterward,
+        // so blocks do not share state and do not accumulate memory over time.
+        let namespace = pyodide.globals.get('dict')();
+        try {
+          await pyodide.runPythonAsync(code, {globals: namespace});
+        } finally {
+          namespace.destroy();
+        }
+    
+        if (chunks.length === 0) {
+          outputEl.value = '(No output.)';
+        }
+      } catch (err) {
+        _pyodideLog(err, 'pyodideRun', 1);
+        outputEl.style.display = 'block';
+        outputEl.value = (outputEl.value ? outputEl.value + '\n' : '')
+          + trimToExecFrame(String(err));
+      } finally {
+        button.disabled = false;
+      }
+    }
+    
+    // Pyodide tracebacks start with internal eval_code_async/run_async frames
+    // before the user's own code, which always appears as `File "<exec>"`.
+    // Drop everything before that line so only the relevant part is shown.
+    function trimToExecFrame(message) {
+      let idx = message.indexOf('File "<exec>"');
+      if (idx === -1) {
+        return message;
+      }
+      let lineStart = message.lastIndexOf('\n', idx) + 1;
+      return message.slice(lineStart);
+    }
+    
+    // Capture phase so this runs before #display's generic click handler
+    // (which syncs the Ace cursor to the clicked line) -- clicking into a
+    // python-run scratch block should not move focus back to the main editor.
+    document.addEventListener('click', function (e) {
+      let staticEl = e.target.closest('.python-run-static');
+      if (!staticEl) {
+        return;
+      }
+      e.stopPropagation();
+      let codeEl = staticEl.closest('.python-run-pre').querySelector('.python-run-code');
+      staticEl.style.display = 'none';
+      codeEl.style.display = 'block';
+      codeEl.focus();
+    }, true);
+    
+    document.addEventListener('click', function (e) {
+      let button = e.target.closest('.python-run-button');
+      if (!button) {
+        return;
+      }
+      runFromButton(button);
+    });
+    
+    // Shift+Enter executes whichever python-run code block is currently
+    // focused (i.e. the last one clicked into).
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || !e.shiftKey) {
+        return;
+      }
+      let codeEl = e.target.closest('.python-run-code');
+      if (!codeEl) {
+        return;
+      }
+      e.preventDefault();
+      let button = codeEl.closest('.python-run-pre').querySelector('.python-run-button');
+      runFromButton(button);
+    });
+    
+    function runFromButton(button) {
+      let codeEl = button.parentElement.querySelector('.python-run-code');
+      let outputEl = document.getElementById(button.getAttribute('data-target'));
+      runIsolatedPython(codeEl.value, outputEl, button);
+    }
+  </script>
 </head>
 
 <body class="body">
@@ -611,13 +828,13 @@
         <h1><a name="built-in-operators" class="anchor hanchor" href="#built-in-operators"><span class="hnumber">1</span>&nbsp;<span class="htext">Built-In Operators</span></a></h1>
       </div>
       <div class="block">
-        <p>The following list of basic operators apply to numbers or variables assigned to a number (e.g., <code>a</code>, <code>b</code>) that have been assigned a number. (Some operators apply to other data types, which will be covered lated.)</p>
+        <p>The following list of basic operators applies to numbers or variables assigned to a number (e.g., <code>a</code>, <code>b</code>) that have been assigned a number. (Some operators apply to other data types, which will be covered later.)</p>
       </div>
       <div class="block">
-        <pre><div class="block"><code>a+b     addition</code><div class="line-number">1</div></div><div class="block"><code>a−b     subtraction</code><div class="line-number">2</div></div><div class="block"><code>a*b     multiplication</code><div class="line-number">3</div></div><div class="block"><code>a/b     division</code><div class="line-number">4</div></div><div class="block"><code>a//b    floor division (round towards -∞); Math symbol: ⌊a/b⌋</code><div class="line-number">5</div></div><div class="block"><code>a % b   modulo (remainder after division)</code><div class="line-number">6</div></div><div class="block"><code>−a      Unary minus (negation)</code><div class="line-number">7</div></div><div class="block"><code>a**b    exponent (not a^b!)</code><div class="line-number">8</div></div></pre>
+        <pre class="language-text"><div class="block"><code>a+b     addition</code><div class="line-number">1</div></div><div class="block"><code>a−b     subtraction</code><div class="line-number">2</div></div><div class="block"><code>a*b     multiplication</code><div class="line-number">3</div></div><div class="block"><code>a/b     division</code><div class="line-number">4</div></div><div class="block"><code>a//b    floor division (round towards -∞); Math symbol: ⌊a/b⌋</code><div class="line-number">5</div></div><div class="block"><code>a % b   modulo (remainder after division)</code><div class="line-number">6</div></div><div class="block"><code>−a      unary minus (negation)</code><div class="line-number">7</div></div><div class="block"><code>a**b    exponentiation (not a^b!)</code><div class="line-number">8</div></div></pre>
       </div>
       <div class="block">
-        <p>Order of operation (operator precedence): </p>
+        <p>Order of operations (operator precedence):</p>
       </div>
       <div class="block">
         <p>PEMDAS applies:</p>
@@ -631,7 +848,7 @@
           </li>
           <li>
             <div class="block">
-              <p>E - Exponents, then</p>
+              <p>E - Exponentiation, then</p>
             </div>
           </li>
           <li>
@@ -647,13 +864,13 @@
         </ul>
       </div>
       <div class="block">
-        <p>with the addition of “<code>//</code> and <code>%</code>, left to right” following MD.</p>
+        <p><code>//</code> and <code>%</code> have the same precedence MD and are also evaluated left to right.</p>
       </div>
       <div class="block">
-        <p>Not all programmers remember the order of operations. Even if they do, parentheses allow for faster interpretation of code. Always use parentheses to disambiguate. I won’t give problems where anything other than PEMDAS is needed.</p>
+        <p>Not all programmers remember the order of operations. Even if they do, parentheses allow for faster interpretation of code by humans. Always use parentheses to disambiguate. I won’t give problems where anything other than PEMDAS is needed.</p>
       </div>
       <div class="block">
-        <p>See also</p>
+        <p>References</p>
       </div>
       <div class="block">
         <ul class="compact">
@@ -686,7 +903,7 @@
               <p>Basic arithmetic</p>
             </div>
             <div class="block">
-              <pre class="language-Python"><div class="block"><code>a = <span class="hljs-number">1</span></code><div class="line-number">1</div></div><div class="block"><code>b = <span class="hljs-number">2</span></code><div class="line-number">2</div></div><div class="block"><code>z = a*b + b</code><div class="line-number">3</div></div><div class="block"><code></code><div class="line-number">4</div></div><div class="block"><code>print(z)</code><div class="line-number">5</div></div><div class="block"><code><span class="hljs-comment"># 4</span></code><div class="line-number">6</div></div><div class="block"><code></code><div class="line-number">7</div></div><div class="block"><code>print(<span class="hljs-string">f"The value of z is <span class="hljs-subst">{z}</span>"</span>)</code><div class="line-number">8</div></div><div class="block"><code><span class="hljs-comment"># The value of z is 4</span></code><div class="line-number">9</div></div><div class="block"><code></code><div class="line-number">10</div></div><div class="block"><code>print(<span class="hljs-string">f"z = <span class="hljs-subst">{a}</span>*<span class="hljs-subst">{b}</span> + <span class="hljs-subst">{b}</span> = <span class="hljs-subst">{z}</span>"</span>)</code><div class="line-number">11</div></div><div class="block"><code><span class="hljs-comment"># z = 1*2 + 2 = 4</span></code><div class="line-number">12</div></div></pre>
+              <pre class="language-py"><div class="block"><code>a = <span class="hljs-number">1</span></code><div class="line-number">1</div></div><div class="block"><code>b = <span class="hljs-number">2</span></code><div class="line-number">2</div></div><div class="block"><code>z = a*b + b</code><div class="line-number">3</div></div><div class="block"><code></code><div class="line-number">4</div></div><div class="block"><code>print(z)</code><div class="line-number">5</div></div><div class="block"><code><span class="hljs-comment"># 4</span></code><div class="line-number">6</div></div><div class="block"><code></code><div class="line-number">7</div></div><div class="block"><code>print(<span class="hljs-string">f"The value of z is <span class="hljs-subst">{z}</span>"</span>)</code><div class="line-number">8</div></div><div class="block"><code><span class="hljs-comment"># The value of z is 4</span></code><div class="line-number">9</div></div><div class="block"><code></code><div class="line-number">10</div></div><div class="block"><code>print(<span class="hljs-string">f"z = <span class="hljs-subst">{a}</span>*<span class="hljs-subst">{b}</span> + <span class="hljs-subst">{b}</span> = <span class="hljs-subst">{z}</span>"</span>)</code><div class="line-number">11</div></div><div class="block"><code><span class="hljs-comment"># z = 1*2 + 2 = 4</span></code><div class="line-number">12</div></div></pre>
             </div>
           </li>
           <li>
@@ -700,7 +917,7 @@
               <p>so that it prints</p>
             </div>
             <div class="block">
-              <pre class="language-python">x = <span class="hljs-number">10</span>; ⌊x/<span class="hljs-number">2</span>⌋ = <span class="hljs-number">0</span></pre>
+              <pre class="language-python">x = <span class="hljs-number">10</span>; <span class="hljs-number">10</span> mod <span class="hljs-number">2</span> = <span class="hljs-number">0</span></pre>
             </div>
             <div class="block">
               <p><em marker="_">Answer</em></p>
@@ -709,13 +926,13 @@
               <p>Non-general solution: Our print command will only be correct when <code>x = 10</code>.</p>
             </div>
             <div class="block">
-              <pre class="language-python"><div class="block"><code>x = <span class="hljs-number">10</span></code></div><div class="block"><code>print(<span class="hljs-string">f"x = 10; ⌊10/2⌋ = <span class="hljs-subst">{<span class="hljs-number">10</span> % <span class="hljs-number">2</span>}</span>"</span>)</code></div><div class="block"><code><span class="hljs-comment"># x = 10; ⌊10/2⌋ = 0</span></code></div></pre>
+              <pre class="language-python"><div class="block"><code>x = <span class="hljs-number">10</span></code></div><div class="block"><code>print(<span class="hljs-string">f"x = 10; 10 mod 2 = <span class="hljs-subst">{<span class="hljs-number">10</span> % <span class="hljs-number">2</span>}</span>"</span>)</code></div><div class="block"><code><span class="hljs-comment"># x = 10; 10 mod 2 = 0</span></code></div></pre>
             </div>
             <div class="block">
               <p>General solution: Works for any <code>x</code></p>
             </div>
             <div class="block">
-              <pre class="language-python"><div class="block"><code>x = <span class="hljs-number">8</span></code></div><div class="block"><code>print(<span class="hljs-string">f"x = <span class="hljs-subst">{x}</span>; ⌊<span class="hljs-subst">{x}</span>/2⌋ = <span class="hljs-subst">{x % <span class="hljs-number">2</span>}</span>"</span>)</code></div><div class="block"><code><span class="hljs-comment"># x = 8; ⌊x/2⌋ = 0</span></code></div></pre>
+              <pre class="language-python"><div class="block"><code>x = <span class="hljs-number">8</span></code></div><div class="block"><code>print(<span class="hljs-string">f"x = <span class="hljs-subst">{x}</span>; <span class="hljs-subst">{x}</span> mod 2 = <span class="hljs-subst">{x % <span class="hljs-number">2</span>}</span>"</span>)</code></div><div class="block"><code><span class="hljs-comment"># x = 8; 8 mod 2 = 0</span></code></div></pre>
             </div>
           </li>
         </ol>
@@ -734,7 +951,36 @@
           </li>
           <li>
             <div class="block">
-              <p>An approximation for <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span></span></span></span> is <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.3</span></span></span></span></span></span></span></span></span></span></span></span>. Add code to the following</p>
+              <p>Add a print statement</p>
+            </div>
+            <div class="block python-run-block">
+              <div class="python-run-pre">
+                <div class="python-run-static">
+                  <div class="block"><code>z = <span class="hljs-number">2</span></code></div>
+                  <div class="block"><code><span class="hljs-comment"># Add print statement here</span></code></div>
+                </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">z = 2
+# Add print statement here</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-94">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-94" readonly="" rows="3" style="display:none"></textarea>
+            </div>
+            <div class="block">
+              <p>so that</p>
+            </div>
+            <div class="block">
+              <p><code>z = 2; z^3 = 2*2*2 = 8</code></p>
+            </div>
+            <div class="block">
+              <p>is printed. If the line <code>z = 2</code> is changed to <code>z = 3</code>, it should print</p>
+            </div>
+            <div class="block">
+              <p><code>z = 3; z^3 = 3*3*3 = 27</code></p>
+            </div>
+            <div class="block">
+              <p>without needing to modify your print statement.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>An approximation for <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span></span></span></span> is <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.3</span><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span></span></span></span></span>. Add code to the following</p>
             </div>
             <div class="block">
               <pre class="language-python"><div class="block"><code>x = <span class="hljs-number">20</span></code></div><div class="block"><code><span class="hljs-comment"># Your code here</span></code></div></pre>
@@ -751,7 +997,7 @@
               <p>If I only change the first line of your answer to part 2. from <code>x = 20</code> to <code>x = 10</code>, it should print</p>
             </div>
             <div class="block">
-              <pre class="language-text"><div class="block"><code>2^20        = 1048576</code></div><div class="block"><code>10^{0.3*20} = 1000000.0</code></div></pre>
+              <pre class="language-text"><div class="block"><code>2^10        = 1024</code></div><div class="block"><code>10^{0.3*10} = 1000.0</code></div></pre>
             </div>
             <div class="block">
               <p>If your solution to part 2. does not do this, modify your code so that it does.</p>
@@ -768,7 +1014,7 @@
         <p>These are functions that can be used without needing a package.</p>
       </div>
       <div class="block">
-        <pre><div class="block"><code>abs(a)    absolute value of a</code></div><div class="block"><code>min(a)    minimum value of a</code></div><div class="block"><code>max(a)    maximum value of a</code></div><div class="block"><code>round(a)  round a to nearest integer</code></div></pre>
+        <pre class="language-text"><div class="block"><code>abs(a)    absolute value of a</code></div><div class="block"><code>min(a)    minimum value of a</code></div><div class="block"><code>max(a)    maximum value of a</code></div><div class="block"><code>round(a)  round a to nearest integer</code></div></pre>
       </div>
     </div>
     <div class="section">
@@ -779,7 +1025,7 @@
         <p>There are many other <a href="https://docs.python.org/3/library/math.html">math functions</a> that can be used. To use these functions, you need to <code>import</code> them, e.g.,</p>
       </div>
       <div class="block">
-        <pre class="language-Python"><div class="block"><code><span class="hljs-keyword">import</span> math                     <span class="hljs-comment"># Import the math module</span></code></div><div class="block"><code>b = math.log10(<span class="hljs-number">100</span>)</code></div><div class="block"><code>print(b)                        <span class="hljs-comment"># prints '2.0'</span></code></div><div class="block"><code>print(<span class="hljs-string">f"The value of b is <span class="hljs-subst">{b}</span>"</span>) <span class="hljs-comment"># prints 'The value of b is 2.0'</span></code></div></pre>
+        <pre class="language-py"><div class="block"><code><span class="hljs-keyword">import</span> math                     <span class="hljs-comment"># Import the math module</span></code></div><div class="block"><code>b = math.log10(<span class="hljs-number">100</span>)</code></div><div class="block"><code>print(b)                        <span class="hljs-comment"># prints '2.0'</span></code></div><div class="block"><code>print(<span class="hljs-string">f"The value of b is <span class="hljs-subst">{b}</span>"</span>) <span class="hljs-comment"># prints 'The value of b is 2.0'</span></code></div></pre>
       </div>
       <div class="block">
         <p>The meaning of <code>import</code> will be covered later. For now, think of it as a way of telling Python to add new capabilities.</p>

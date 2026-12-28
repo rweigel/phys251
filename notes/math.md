@@ -26,11 +26,11 @@ PEMDAS applies:
 * MD - Multiplication and division, left to right, then
 * AS - Addition and subtraction, left to right
 
-`//` and `%` share MD's precedence and are also evaluated left to right.
+`//` and `%` have the same precedence  MD and are also evaluated left to right.
 
-Not all programmers remember the order of operations. Even if they do, parentheses allow for faster interpretation of code. Always use parentheses to disambiguate. I won't give problems where anything other than PEMDAS is needed.
+Not all programmers remember the order of operations. Even if they do, parentheses allow for faster interpretation of code by humans. Always use parentheses to disambiguate. I won't give problems where anything other than PEMDAS is needed.
 
-See also
+References
 * [Full list of operator precedence](https://docs.python.org/3/reference/expressions.html#operator-precedence)
 * [Real Python](https://realpython.com/python-operators-expressions/)
 * [W3 Schools](https://www.w3schools.com/python/python_operators_arithmetic.asp)
@@ -89,7 +89,24 @@ See also
 
 1. Write a program that prints the value of $2^{10}$
 
-2. An approximation for $2^x$ is $10^{0.3x}$. Add code to the following
+2. Add a print statement
+
+   ```python-run
+   z = 2
+   # Add print statement here
+   ```
+
+   so that
+   
+   `z = 2; z^3 = 2*2*2 = 8`
+
+   is printed. If the line `z = 2` is changed to `z = 3`, it should print
+
+   `z = 3; z^3 = 3*3*3 = 27`
+
+   without needing to modify your print statement.
+
+3. An approximation for $2^x$ is $10^{0.3x}$. Add code to the following
 
    ```python
    x = 20
@@ -103,7 +120,7 @@ See also
    10^{0.3*20} = 1000000.0
    ```
 
-3. If I only change the first line of your answer to part 2. from `x = 20` to `x = 10`, it should print
+4. If I only change the first line of your answer to part 2. from `x = 20` to `x = 10`, it should print
 
    ```text
    2^10        = 1024

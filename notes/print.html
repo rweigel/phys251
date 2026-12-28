@@ -250,9 +250,22 @@
       width: 100%;
     }
 
+    #display .python-run-pre.active,
+    #display .python-run-pre .active {
+      background: transparent;
+    }
+
     .python-run-static {
       width: 100%;
       cursor: text;
+      text-indent: 0.75em;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      border-left: 3px solid black;
+      background-color: rgba(0, 0, 0, 0.03);
+      font-family: monospace;
+      line-height: 1.25;
+      overflow-x: clip;
     }
 
     .python-run-code {
@@ -639,6 +652,136 @@
       document.addEventListener("DOMContentLoaded", tocClickListen);
     }
   </script>
+  <script>
+    // Lazily loads a single shared Pyodide instance from a CDN (on first Run
+    // click), then executes ```python-run blocks in an isolated namespace.
+    //
+    // Self-contained: no jQuery/util dependency, so this file also works when
+    // embedded verbatim into standalone exported HTML (see html.js).
+    // util.log relies on its own `this` binding (this.log.currentTime = ...),
+    // so it must be bound here rather than referenced as a bare function.
+    let _pyodideLog = (typeof util !== 'undefined')
+      ? util.log.bind(util)
+      : function () {};
+    
+    let _pyodidePromise = null;
+    
+    function loadPyodideOnce() {
+      if (_pyodidePromise) {
+        return _pyodidePromise;
+      }
+      _pyodideLog('Loading Pyodide from CDN.', 'pyodideRun', 1);
+      _pyodidePromise = new Promise((resolve, reject) => {
+        let script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js';
+        script.onload = () => {
+          loadPyodide().then(pyodide => {
+            _pyodideLog('Pyodide loaded.', 'pyodideRun', 1);
+            resolve(pyodide);
+          }).catch(reject);
+        };
+        script.onerror = () => reject(new Error('Failed to load Pyodide from CDN.'));
+        document.head.appendChild(script);
+      });
+      return _pyodidePromise;
+    }
+    
+    async function runIsolatedPython(code, outputEl, button) {
+    
+      outputEl.style.display = 'block';
+      outputEl.value = 'Preparing Python interpreter ...';
+      button.disabled = true;
+    
+      try {
+        let pyodide = await loadPyodideOnce();
+        outputEl.value = '';
+    
+        let chunks = [];
+        let appendChunk = (s) => {
+          chunks.push(s);
+          outputEl.value = chunks.join('\n');
+        };
+        pyodide.setStdout({batched: appendChunk});
+        pyodide.setStderr({batched: appendChunk});
+    
+        // Isolated namespace: a fresh globals dict per run, discarded afterward,
+        // so blocks do not share state and do not accumulate memory over time.
+        let namespace = pyodide.globals.get('dict')();
+        try {
+          await pyodide.runPythonAsync(code, {globals: namespace});
+        } finally {
+          namespace.destroy();
+        }
+    
+        if (chunks.length === 0) {
+          outputEl.value = '(No output.)';
+        }
+      } catch (err) {
+        _pyodideLog(err, 'pyodideRun', 1);
+        outputEl.style.display = 'block';
+        outputEl.value = (outputEl.value ? outputEl.value + '\n' : '')
+          + trimToExecFrame(String(err));
+      } finally {
+        button.disabled = false;
+      }
+    }
+    
+    // Pyodide tracebacks start with internal eval_code_async/run_async frames
+    // before the user's own code, which always appears as `File "<exec>"`.
+    // Drop everything before that line so only the relevant part is shown.
+    function trimToExecFrame(message) {
+      let idx = message.indexOf('File "<exec>"');
+      if (idx === -1) {
+        return message;
+      }
+      let lineStart = message.lastIndexOf('\n', idx) + 1;
+      return message.slice(lineStart);
+    }
+    
+    // Capture phase so this runs before #display's generic click handler
+    // (which syncs the Ace cursor to the clicked line) -- clicking into a
+    // python-run scratch block should not move focus back to the main editor.
+    document.addEventListener('click', function (e) {
+      let staticEl = e.target.closest('.python-run-static');
+      if (!staticEl) {
+        return;
+      }
+      e.stopPropagation();
+      let codeEl = staticEl.closest('.python-run-pre').querySelector('.python-run-code');
+      staticEl.style.display = 'none';
+      codeEl.style.display = 'block';
+      codeEl.focus();
+    }, true);
+    
+    document.addEventListener('click', function (e) {
+      let button = e.target.closest('.python-run-button');
+      if (!button) {
+        return;
+      }
+      runFromButton(button);
+    });
+    
+    // Shift+Enter executes whichever python-run code block is currently
+    // focused (i.e. the last one clicked into).
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || !e.shiftKey) {
+        return;
+      }
+      let codeEl = e.target.closest('.python-run-code');
+      if (!codeEl) {
+        return;
+      }
+      e.preventDefault();
+      let button = codeEl.closest('.python-run-pre').querySelector('.python-run-button');
+      runFromButton(button);
+    });
+    
+    function runFromButton(button) {
+      let codeEl = button.parentElement.querySelector('.python-run-code');
+      let outputEl = document.getElementById(button.getAttribute('data-target'));
+      runIsolatedPython(codeEl.value, outputEl, button);
+    }
+  </script>
 </head>
 
 <body class="body">
@@ -706,10 +849,10 @@
         </ul>
       </div>
       <div class="block">
-        <p>In Python, the <code>#</code> is called a “comment character”; everything after a <code>#</code> is ignored. (There are exceptions – for example, when a <code>#</code> is in a string.)</p>
+        <p>In Python, the <code>#</code> is called a “comment character”; everything after a <code>#</code> is ignored by the Python interpreter. (There are exceptions – for example, when a <code>#</code> is in a string; see examples.)</p>
       </div>
       <div class="block">
-        <p>On this page, clicking the play button will exceute the code in a Python interpreter and stdandard out will appear below the code. To modify code, click anywhere in the code.</p>
+        <p>Clicking the play button will execute the code in a Python interpreter and standard out will appear below the code. To modify code, click anywhere in the code.</p>
       </div>
     </div>
     <div class="section">
@@ -736,7 +879,7 @@
             <div class="block"><code></code>
               <div class="line-number">3</div>
             </div>
-            <div class="block"><code>z = <span class="hljs-number">2.0</span> <span class="hljs-comment"># (Assign the value of 2.0 to a variable named z)</span></code>
+            <div class="block"><code>z = <span class="hljs-number">2.0</span></code>
               <div class="line-number">4</div>
             </div>
             <div class="block"><code>print(z)</code>
@@ -748,13 +891,13 @@
           </div><textarea class="python-run-code" rows="6" spellcheck="false" style="display:none">print(1.0)
 # 1.0
 
-z = 2.0 # (Assign the value of 2.0 to a variable named z)
+z = 2.0
 print(z)
-# 2.0</textarea><button class="python-run-button" data-target="python-run-output-20">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-20" readonly="" rows="3" style="display:none"></textarea>
+# 2.0</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-22">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-22" readonly="" rows="3" style="display:none"></textarea>
       </div>
       <div class="block">
-        <p>Printing a list</p>
+        <p>Printing a <a href="notes/notes.html">list</a></p>
       </div>
       <div class="block python-run-block">
         <div class="python-run-pre">
@@ -782,8 +925,8 @@ print(z)
 
 z = [1, 2] # (Assign the list [1, 2] to a variable named z)
 print(z)
-# [1, 2]</textarea><button class="python-run-button" data-target="python-run-output-31">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-31" readonly="" rows="3" style="display:none"></textarea>
+# [1, 2]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-33">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-33" readonly="" rows="3" style="display:none"></textarea>
       </div>
       <div class="block">
         <p>Printing a string using double quotes</p>
@@ -814,8 +957,8 @@ print(z)
 
 z = "I said 'Hello'"
 print(z)
-# I said 'Hello'</textarea><button class="python-run-button" data-target="python-run-output-42">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-42" readonly="" rows="3" style="display:none"></textarea>
+# I said 'Hello'</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-44">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-44" readonly="" rows="3" style="display:none"></textarea>
       </div>
       <div class="block">
         <div class="inline-html">
@@ -854,8 +997,8 @@ print(z)
 
 z = 'I said "Hello"'
 print(z)
-# I said "Hello"</textarea><button class="python-run-button" data-target="python-run-output-55">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-55" readonly="" rows="3" style="display:none"></textarea>
+# I said "Hello"</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-57">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-57" readonly="" rows="3" style="display:none"></textarea>
       </div>
       <div class="block">
         <p>Printing multiple variables</p>
@@ -882,8 +1025,8 @@ print(z)
 b = 345
 c = [6, 7]
 print(a, b, c) # print() can take more than one argument
-# 123 345 [6, 7]</textarea><button class="python-run-button" data-target="python-run-output-66">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-66" readonly="" rows="3" style="display:none"></textarea>
+# 123 345 [6, 7]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-68">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-68" readonly="" rows="3" style="display:none"></textarea>
       </div>
       <div class="block">
         <p>Printing a string with a <code>#</code></p>
@@ -894,8 +1037,8 @@ print(a, b, c) # print() can take more than one argument
             <div class="block"><code>print(<span class="hljs-string">"A # in a string"</span>)</code></div>
             <div class="block"><code><span class="hljs-comment"># A # in a string</span></code></div>
           </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">print("A # in a string")
-# A # in a string</textarea><button class="python-run-button" data-target="python-run-output-76">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-76" readonly="" rows="3" style="display:none"></textarea>
+# A # in a string</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-78">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-78" readonly="" rows="3" style="display:none"></textarea>
       </div>
     </div>
     <div class="section">
@@ -957,8 +1100,8 @@ print(a, b, c) # print() can take more than one argument
 z = [4, 5]
 print(z)
 print("z")
-# print("Finished")</textarea><button class="python-run-button" data-target="python-run-output-100">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-100" readonly="" rows="3" style="display:none"></textarea>
+# print("Finished")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-102">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-102" readonly="" rows="3" style="display:none"></textarea>
             </div>
             <div class="block">
               <div style="width:100%">
@@ -971,7 +1114,7 @@ print("z")
               <p>Write one or more commands that display the following exactly. Use a variable to store the list before printing it.</p>
             </div>
             <div class="block">
-              <pre class="language-text"><div class="block"><code>[2, 4]</code></div><div class="block"><code>She said "Hello"</code></div></pre>
+              <pre class="language-text"><div class="block"><code>[2, 4]</code></div><div class="block"><code>You say goodbye and I say hello</code></div></pre>
             </div>
             <div class="block">
               <div style="width:100%">
@@ -981,7 +1124,7 @@ print("z")
           </li>
           <li>
             <div class="block">
-              <p>This program contains a syntax error. Rewrite it so that it displays <code>Hello, world</code>.</p>
+              <p>This program has a syntax error. Rewrite it so that it displays <code>Hello, world</code>.</p>
             </div>
             <div class="block python-run-block">
               <div class="python-run-pre">
@@ -989,8 +1132,8 @@ print("z")
                   <div class="block"><code>message = "Hello, world</code></div>
                   <div class="block"><code>print(message)</code></div>
                 </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">message = "Hello, world
-print(message)</textarea><button class="python-run-button" data-target="python-run-output-121">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-121" readonly="" rows="3" style="display:none"></textarea>
+print(message)</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-123">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-123" readonly="" rows="3" style="display:none"></textarea>
             </div>
             <div class="block">
               <div style="width:100%">
@@ -1028,8 +1171,8 @@ print(message)</textarea><button class="python-run-button" data-target="python-r
 v = "is"
 w = "a"
 x = "meme"
-print(u, v, w, x)</textarea><button class="python-run-button" data-target="python-run-output-131">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-131" readonly="" rows="3" style="display:none"></textarea>
+print(u, v, w, x)</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-133">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-133" readonly="" rows="3" style="display:none"></textarea>
             </div>
             <div class="block">
               <div style="width:100%">
@@ -1048,10 +1191,24 @@ print(u, v, w, x)</textarea><button class="python-run-button" data-target="pytho
         <h1><a name="f-strings" class="anchor hanchor" href="#f-strings"><span class="hnumber">2</span>&nbsp;<span class="htext">f-strings</span></a></h1>
       </div>
       <div class="block">
-        <p>A <a href="https://docs.python.org/3/tutorial/inputoutput.html">f-string</a> is a formatted string. It allows you to create a string with values stored in variables.</p>
+        <p>A f-string is a formatted string. It allows you to create a string with values that are given by a previously defined variable.</p>
       </div>
       <div class="block">
-        <p>Reference: <a href="https://realpython.com/python-f-strings/">Real Python</a></p>
+        <p>References:</p>
+      </div>
+      <div class="block">
+        <ul class="compact">
+          <li>
+            <div class="block">
+              <p><a href="https://realpython.com/python-f-strings/">Real Python</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><a href="https://docs.python.org/3/tutorial/inputoutput.html">python.org</a></p>
+            </div>
+          </li>
+        </ul>
       </div>
     </div>
     <div class="section">
@@ -1059,35 +1216,7 @@ print(u, v, w, x)</textarea><button class="python-run-button" data-target="pytho
         <h2><a name="examples" class="anchor hanchor" href="#examples"><span class="hnumber">2.1</span>&nbsp;<span class="htext">Examples</span></a></h2>
       </div>
       <div class="block">
-        <p>Works, but no reason to use:</p>
-      </div>
-      <div class="block python-run-block">
-        <div class="python-run-pre">
-          <div class="python-run-static">
-            <div class="block"><code>print(<span class="hljs-string">f"Here is a value: <span class="hljs-subst">{<span class="hljs-number">1.0</span>}</span>"</span>)</code>
-              <div class="line-number">1</div>
-            </div>
-            <div class="block"><code><span class="hljs-comment"># Here is a value: 1.0</span></code>
-              <div class="line-number">2</div>
-            </div>
-            <div class="block"><code></code>
-              <div class="line-number">3</div>
-            </div>
-            <div class="block"><code>print(<span class="hljs-string">f'Here is a value: <span class="hljs-subst">{<span class="hljs-number">1.0</span>}</span>'</span>) <span class="hljs-comment"># (Use ' instead of ")</span></code>
-              <div class="line-number">4</div>
-            </div>
-            <div class="block"><code><span class="hljs-comment"># Here is a value: 1.0</span></code>
-              <div class="line-number">5</div>
-            </div>
-          </div><textarea class="python-run-code" rows="5" spellcheck="false" style="display:none">print(f"Here is a value: {1.0}")
-# Here is a value: 1.0
-
-print(f'Here is a value: {1.0}') # (Use ' instead of ")
-# Here is a value: 1.0</textarea><button class="python-run-button" data-target="python-run-output-153">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-153" readonly="" rows="3" style="display:none"></textarea>
-      </div>
-      <div class="block">
-        <p>More common usage: print the value of a previously assigned variable</p>
+        <p>Print the value of a previously assigned variable</p>
       </div>
       <div class="block python-run-block">
         <div class="python-run-pre">
@@ -1097,22 +1226,14 @@ print(f'Here is a value: {1.0}') # (Use ' instead of ")
             <div class="block"><code><span class="hljs-comment"># The value of z is 2.0</span></code></div>
           </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">z = 2.0
 print(f"The value of z is {z}")
-# The value of z is 2.0</textarea><button class="python-run-button" data-target="python-run-output-163">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-163" readonly="" rows="3" style="display:none"></textarea>
+# The value of z is 2.0</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-156">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-156" readonly="" rows="3" style="display:none"></textarea>
       </div>
       <div class="block">
-        <p>f-strings support “format specifiers”. In the following, the <code>:.2f</code> means print the number associated with <code>z</code> rounded to two decimal places.</p>
+        <p>If you change the value of <code>z</code> and re-run the program, you will get a different result without needed to change the print statement.</p>
       </div>
-      <div class="block python-run-block">
-        <div class="python-run-pre">
-          <div class="python-run-static">
-            <div class="block"><code>z = <span class="hljs-number">3.1415926</span></code></div>
-            <div class="block"><code>print(<span class="hljs-string">f"The value of z is <span class="hljs-subst">{z:<span class="hljs-number">.2</span>f}</span>"</span>)</code></div>
-            <div class="block"><code><span class="hljs-comment"># The value of z is 3.14</span></code></div>
-          </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">z = 3.1415926
-print(f"The value of z is {z:.2f}")
-# The value of z is 3.14</textarea><button class="python-run-button" data-target="python-run-output-171">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-171" readonly="" rows="3" style="display:none"></textarea>
+      <div class="block">
+        <p>Other data types such as lists can be used:</p>
       </div>
       <div class="block python-run-block">
         <div class="python-run-pre">
@@ -1122,8 +1243,22 @@ print(f"The value of z is {z:.2f}")
             <div class="block"><code><span class="hljs-comment"># The value of z is [1, 2]</span></code></div>
           </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">z = [1, 2]
 print(f"The value of z is {z}")
-# The value of z is [1, 2]</textarea><button class="python-run-button" data-target="python-run-output-177">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-177" readonly="" rows="3" style="display:none"></textarea>
+# The value of z is [1, 2]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-166">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-166" readonly="" rows="3" style="display:none"></textarea>
+      </div>
+      <div class="block">
+        <p>f-strings support “format specifiers”. In the following, the <code>:.2f</code> means print the number associated with <code>z</code> rounded to two decimal places.</p>
+      </div>
+      <div class="block python-run-block">
+        <div class="python-run-pre">
+          <div class="python-run-static" style="display: none;">
+            <div class="block"><code>z = <span class="hljs-number">3.1415926</span></code></div>
+            <div class="block"><code>print(<span class="hljs-string">f"The value of z is <span class="hljs-subst">{z:<span class="hljs-number">.2</span>f}</span>"</span>)</code></div>
+            <div class="block"><code><span class="hljs-comment"># The value of z is 3.14</span></code></div>
+          </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display: block;">z = 3.1415926
+print(f"The value of z is {z:.2f}")
+# The value of z is 3.14</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-174">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-174" readonly="" rows="3" style="display: block;"></textarea>
       </div>
     </div>
     <div class="section">
@@ -1142,8 +1277,8 @@ print(f"The value of z is {z}")
                   <div class="block"><code>q = <span class="hljs-number">123</span></code></div>
                   <div class="block"><code><span class="hljs-comment"># Add your print statement here</span></code></div>
                 </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">q = 123
-# Add your print statement here</textarea><button class="python-run-button" data-target="python-run-output-187">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-187" readonly="" rows="3" style="display:none"></textarea>
+# Add your print statement here</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-185">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-185" readonly="" rows="3" style="display:none"></textarea>
             </div>
             <div class="block">
               <div style="width:100%">
@@ -1151,33 +1286,7 @@ print(f"The value of z is {z}")
               </div>
             </div>
             <div class="block">
-              <p>If you modify the first line to be <code>q = 456</code> and execute, you should see <code>q = 456</code> printed.</p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p>Add a print statement so that</p>
-            </div>
-            <div class="block">
-              <p><code>z = 2; z^3 = 2*2*2 = 8</code></p>
-            </div>
-            <div class="block">
-              <p>is printed. If the line <code>z = 2</code> is changed to <code>z = 3</code>, it should print</p>
-            </div>
-            <div class="block">
-              <p><code>z = 3; z^3 = 3*3*3 = 27</code></p>
-            </div>
-            <div class="block">
-              <p>without needing to modify your print statement.</p>
-            </div>
-            <div class="block python-run-block">
-              <div class="python-run-pre">
-                <div class="python-run-static">
-                  <div class="block"><code>z = <span class="hljs-number">2</span></code></div>
-                  <div class="block"><code><span class="hljs-comment"># Add print statement here</span></code></div>
-                </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">z = 2
-# Add print statement here</textarea><button class="python-run-button" data-target="python-run-output-206">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-206" readonly="" rows="3" style="display:none"></textarea>
+              <p>If you modify the first line to be <code>q = 456</code> and execute, you should see <code>q = 456</code> printed without needing to modify your added print statement.</p>
             </div>
           </li>
           <li>
@@ -1190,8 +1299,8 @@ print(f"The value of z is {z}")
                   <div class="block"><code>z = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]</code></div>
                   <div class="block"><code>print(<span class="hljs-string">f"The value of z is z"</span>)</code></div>
                 </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">z = [1, 2]
-print(f"The value of z is z")</textarea><button class="python-run-button" data-target="python-run-output-213">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-213" readonly="" rows="3" style="display:none"></textarea>
+print(f"The value of z is z")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-196">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-196" readonly="" rows="3" style="display:none"></textarea>
             </div>
           </li>
           <li>
@@ -1204,8 +1313,8 @@ print(f"The value of z is z")</textarea><button class="python-run-button" data-t
                   <div class="block"><code>z = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]</code></div>
                   <div class="block"><code>print(<span class="hljs-string">"The value of z is {z}"</span>)</code></div>
                 </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">z = [1, 2]
-print("The value of z is {z}")</textarea><button class="python-run-button" data-target="python-run-output-220">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-220" readonly="" rows="3" style="display:none"></textarea>
+print("The value of z is {z}")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-203">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-203" readonly="" rows="3" style="display:none"></textarea>
             </div>
           </li>
           <li>
@@ -1234,8 +1343,8 @@ print("The value of z is {z}")</textarea><button class="python-run-button" data-
 print(f"q = {q}")
 print("q = {q}")
 q = 7
-print(f"q = {q}")</textarea><button class="python-run-button" data-target="python-run-output-227">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-227" readonly="" rows="3" style="display:none"></textarea>
+print(f"q = {q}")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-210">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-210" readonly="" rows="3" style="display:none"></textarea>
             </div>
             <div class="block">
               <div style="width:100%">
@@ -1245,7 +1354,7 @@ print(f"q = {q}")</textarea><button class="python-run-button" data-target="pytho
           </li>
           <li>
             <div class="block">
-              <p>Add one print statement using an f-string so that the program displays <code>The measurements are [3, 6]</code>. Your statement must use <code>measurements</code>.</p>
+              <p>Add a print statement using an f-string so that the program displays <code>The measurements are [3, 6]</code>. Your statement must use <code>measurements</code>.</p>
             </div>
             <div class="block python-run-block">
               <div class="python-run-pre">
@@ -1253,8 +1362,8 @@ print(f"q = {q}")</textarea><button class="python-run-button" data-target="pytho
                   <div class="block"><code>measurements = [<span class="hljs-number">3</span>, <span class="hljs-number">6</span>]</code></div>
                   <div class="block"><code><span class="hljs-comment"># Add your print statement here</span></code></div>
                 </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">measurements = [3, 6]
-# Add your print statement here</textarea><button class="python-run-button" data-target="python-run-output-239">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-239" readonly="" rows="3" style="display:none"></textarea>
+# Add your print statement here</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-222">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-222" readonly="" rows="3" style="display:none"></textarea>
             </div>
             <div class="block">
               <div style="width:100%">
@@ -1272,8 +1381,8 @@ print(f"q = {q}")</textarea><button class="python-run-button" data-target="pytho
                   <div class="block"><code>z = <span class="hljs-number">8.0</span></code></div>
                   <div class="block"><code>print(<span class="hljs-string">"The value of z is z"</span>)</code></div>
                 </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">z = 8.0
-print("The value of z is z")</textarea><button class="python-run-button" data-target="python-run-output-248">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-248" readonly="" rows="3" style="display:none"></textarea>
+print("The value of z is z")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-231">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-231" readonly="" rows="3" style="display:none"></textarea>
             </div>
             <div class="block">
               <div style="width:100%">
@@ -1285,14 +1394,8 @@ print("The value of z is z")</textarea><button class="python-run-button" data-ta
             <div class="block">
               <p>In the following program, identify the function name, the function argument, the variable receiving an assignment, and the comment.</p>
             </div>
-            <div class="block python-run-block">
-              <div class="python-run-pre">
-                <div class="python-run-static">
-                  <div class="block"><code>message = <span class="hljs-string">"Ready"</span></code></div>
-                  <div class="block"><code>print(message) <span class="hljs-comment"># Display the message</span></code></div>
-                </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">message = "Ready"
-print(message) # Display the message</textarea><button class="python-run-button" data-target="python-run-output-257">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-257" readonly="" rows="3" style="display:none"></textarea>
+            <div class="block">
+              <pre class="language-python"><div class="block"><code>message = <span class="hljs-string">"Ready"</span></code></div><div class="block"><code>print(message) <span class="hljs-comment"># Display the message</span></code></div></pre>
             </div>
             <div class="block">
               <div style="width:100%">
