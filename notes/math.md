@@ -2,9 +2,16 @@
 Title: Basic Math
 ```
 
+References
+* Section 1.4 of [Think Python](http://greenteapress.com/thinkpython2/thinkpython2.pdf)
+* [Real Python](https://realpython.com/python-operators-expressions/)
+* [Python 3 Math module documentation](https://docs.python.org/3/library/math.html)
+
 # Built-In Operators
 
-The following list of basic operators applies to numbers or variables assigned to a number (e.g., `a`, `b`) that have been assigned a number. (Some operators apply to other data types, which will be covered later.)
+A built-in operator is an operator that does not require importing a package. (Python packages add functionality - an example is the `math` package described later in this section.)
+
+The following list of basic operators applies to numbers or variables assigned to a number (labeled as `a` and `b` below) that have been assigned a number. Some operators apply to other data types, which will be covered later.
 
 ```text
 a+b     addition
@@ -21,12 +28,12 @@ Order of operations (operator precedence):
 
 PEMDAS applies:
 
-* P - Parentheses, then
-* E - Exponentiation, then
-* MD - Multiplication and division, left to right, then
+* P - Parentheses
+* E - Exponentiation
+* MD - Multiplication and division, left to right
 * AS - Addition and subtraction, left to right
 
-`//` and `%` have the same precedence  MD and are also evaluated left to right.
+Negation, `//`, and `%` have the same precedence as MD and are also evaluated left to right.
 
 Not all programmers remember the order of operations. Even if they do, parentheses allow for faster interpretation of code by humans. Always use parentheses to disambiguate. I won't give problems where anything other than PEMDAS is needed.
 
@@ -39,7 +46,7 @@ References
 
 1. Basic arithmetic
 
-   ```py
+   ```python-run
    a = 1
    b = 2
    z = a*b + b
@@ -71,7 +78,7 @@ References
 
    Non-general solution: Our print command will only be correct when `x = 10`.
 
-   ```python
+   ```python-run
    x = 10
    print(f"x = 10; 10 mod 2 = {10 % 2}")
    # x = 10; 10 mod 2 = 0
@@ -79,7 +86,7 @@ References
 
    General solution: Works for any `x`
 
-   ```python
+   ```python-run
    x = 8
    print(f"x = {x}; {x} mod 2 = {x % 2}")
    # x = 8; 8 mod 2 = 0
@@ -89,7 +96,7 @@ References
 
 1. Write a program that prints the value of $2^{10}$
 
-2. Add a print statement
+2. Add a print statement to
 
    ```python-run
    z = 2
@@ -106,7 +113,9 @@ References
 
    without needing to modify your print statement.
 
-3. An approximation for $2^x$ is $10^{0.3x}$. Add code to the following
+3. A right triangle has sides of length 1 and 2. Write a program to print the length of the hypotenuse.
+
+4. An approximation of $2^x$ is $10^{0.3x}$. Add code to the following
 
    ```python
    x = 20
@@ -120,40 +129,172 @@ References
    10^{0.3*20} = 1000000.0
    ```
 
-4. If I only change the first line of your answer to part 2. from `x = 20` to `x = 10`, it should print
+   If I only change the first line of your answer to the previous problem from `x = 20` to `x = 10`, it should print
 
    ```text
    2^10        = 1024
    10^{0.3*10} = 1000.0
    ```
 
-   If your solution to part 2. does not do this, modify your code so that it does.
-
 # Built-In Math Functions
 
-These are functions that can be used without needing a package.
+Functions that can be used without needing to import a package.
 
 ```text
 abs(a)    absolute value of a
-min(a)    minimum value of a
-max(a)    maximum value of a
 round(a)  round a to nearest integer
 ```
 
+## Examples
+
+1. Round the number `-1.1` and then compute its absolute value. Print the result.
+
+   <details><summary>Answer</summary>
+   ```python-run
+   a = 1.1
+   print(f"{abs(round(-1.1))}")
+   # 1.0
+   ```
+   </details>
+
+2. Modify the line with `???` so that
+
+   $$
+   y = \begin{cases}
+   0 & \text{if } x < 0, \\
+   x & \text{otherwise.}
+   \end{cases}
+   $$
+
+   ```python-run
+   x = 1
+   y = ???
+   print(f"x = {x}; y = {y}")
+   ```
+
+   <details><summary>Answer</summary>
+   ```python-run
+   x = 1
+   y = (x + abs(x))/2
+   print(f"x = {x}; y = {y}")
+
+   # Check negative case:
+   x = -1
+   y = (x + abs(x))/2
+   print(f"x = {x}; y = {y}")
+   ```
+   </details>
+
+## Problems
+
+1. What will be printed when the following is executed?
+
+   ```python-run
+   x = 1.9
+   y = x - round(x)
+   print(f"x = {x}; x - round(x) = {y}")
+   ```
+
 # `math` Package Functions
 
-There are many other [math functions](https://docs.python.org/3/library/math.html) that can be used. To use these functions, you need to `import` them, e.g.,
+There are many other [math functions](https://docs.python.org/3/library/math.html) available in the `math` package. A partial list is
 
-```py
+```text
+math.log10(x)
+math.log2(x)
+math.sqrt(x)
+math.cos(x)
+math.sin(x)
+math.tan(x)
+math.acos(x)
+math.asin(x)
+math.atan(x)
+math.atan2(y, x)
+```
+
+The math package also provides constants
+
+```
+math.e     2.718281828459045
+math.pi    3.141592653589793
+math.tau   2*3.141592653589793
+```
+To use these functions, you need to `import math` first:
+
+```python-run
 import math                     # Import the math module
 b = math.log10(100)
 print(b)                        # prints '2.0'
-print(f"The value of b is {b}") # prints 'The value of b is 2.0'
+print(f"The value of b is {b}")
+# The value of b is 2.0
 ```
 
 The meaning of `import` will be covered later. For now, think of it as a way of telling Python to add new capabilities.
 
-See also
-* Section 1.4 of [Think Python](http://greenteapress.com/thinkpython2/thinkpython2.pdf)
-* [Real Python](https://realpython.com/python-operators-expressions/)
-* [Python 3 Math module documentation](https://docs.python.org/3/library/math.html)
+## Examples
+
+1. Print $e$, $\pi$, and $\tau$ to three decimal places using Python.
+
+   <details><summary>Answer</summary>
+   ```python-run
+   import math
+   print(f"e = {math.e:.3f}")
+   print(f"π = {math.pi:.3f}")
+   print(f"τ = {math.tau:.3f}")
+   ```
+   </details>
+
+2. Compute $\cos(45^\circ)$
+
+   <details><summary>Answer</summary>
+
+   ```python-run
+   import math
+
+   # The cos() function uses radians, so we must convert 45° to radians.
+   pi = math.pi
+   print(f"π = {pi}")
+
+   d2r = math.pi/180 # Degree to radian conversion
+   print(f"π/180 = {d2r}")
+
+   y = math.cos(d2r*45)
+   print(f"cos(45°) = {y}")
+   print(f"Expected answer: {1/math.sqrt(2)}")
+   ```
+
+   </details>
+
+2. A right triangle has sides 3, 4, and 5. Write a Python program to compute the non-90$^\circ$ angles. Print the angles to two decimal places.
+
+   <details><summary>Answer</summary>
+
+   ```python-run
+   import math
+
+   pi = math.pi
+   print(f"π = {pi}")
+
+   r2d = 180/math.pi # Radian to degree conversion
+   print(f"180/π = {r2d}")
+
+   a1 = math.atan(3/5)
+   a2 = math.atan(4/5)
+   print(f"Angles are {a1:.2f} and {a2:.2f} radians")
+   print(f"Angles are {r2d*a1:.2f} and {r2d*a2:.2f} degrees")
+   ```
+
+   </details>
+
+## Problems
+
+1. Compute $e^\pi$ and print the result.
+
+2. Convert $10^\circ$ to radians and print the result.
+
+3. Convert $1.571$ to degrees and print the result.
+
+4. Compute $\cos^2(10^\circ) + \sin^2(10^\circ)$ using Python.
+
+5. Use the quadratic equation, $\left(-b\pm \sqrt{b^2-4ac}\right)/2a$, to print the roots of $x^2 + 4x + 1=0$.
+

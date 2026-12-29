@@ -510,6 +510,10 @@
         overflow: visible !important;
       }
 
+      .python-run-button {
+        display: none;
+      }
+
       @page {
         size: auto;
         margin: 0.5in 0.75in 0.75in;
@@ -804,10 +808,13 @@
     }
 
     @media print {
+      .pagedjs_page {
+        /* Overflow from Paged.js fragments makes Chromium shrink the entire print job. */
+        overflow: clip !important;
+      }
+
       @page {
-        marks: crop;
-        bleed: 0.125in;
-        size: 8.25in 10.75in;
+        size: 8.5in 11in;
         margin-top: 0.5in;
         margin-right: 0.5in;
         margin-bottom: 0.5in;
