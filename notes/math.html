@@ -180,6 +180,32 @@
 
     details>summary {
       font-weight: bold;
+      position: relative;
+    }
+
+    details>summary::marker {
+      color: transparent;
+    }
+
+    details>summary::-webkit-details-marker {
+      color: transparent;
+    }
+
+    details>summary::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -0.2em;
+      top: 0.5lh;
+      border: solid transparent;
+      border-block-width: 0.3em;
+      border-inline-width: 0.6em 0px;
+      border-inline-start-color: currentcolor;
+      transform: translateY(-50%);
+    }
+
+    details[open]>summary::before {
+      border-width: 0.6em 0.3em 0px;
+      border-color: currentcolor transparent transparent;
     }
 
     details {
@@ -240,7 +266,8 @@
       white-space: pre-wrap;
     }
 
-    #display code~.line-number {
+    #display code~.line-number,
+    .python-run-static>.block>.line-number {
       margin-top: 3px;
       margin-right: 3px;
       user-select: none;
@@ -258,8 +285,9 @@
 
     .python-run-static {
       width: 100%;
+      box-sizing: border-box;
       cursor: text;
-      text-indent: 0.75em;
+      padding-left: 0.75em;
       margin-top: 0.5em;
       margin-bottom: 0.5em;
       border-left: 3px solid black;
@@ -267,6 +295,15 @@
       font-family: monospace;
       line-height: 1.25;
       overflow-x: clip;
+    }
+
+    .python-run-static>.block>code {
+      flex: 1 1 0%;
+      min-width: 0px;
+    }
+
+    .python-run-static>.block>.line-number {
+      margin-inline-start: auto;
     }
 
     .python-run-code {
@@ -342,6 +379,11 @@
     .python-run-output::-webkit-scrollbar-thumb:vertical {
       background-color: rgb(136, 136, 136);
       border-radius: 5px;
+    }
+
+    .block>pre,
+    .python-run-static {
+      min-height: 1lh;
     }
 
     #display pre {
@@ -521,6 +563,10 @@
     @media print {
       * {
         overflow: visible !important;
+      }
+
+      details:not([open]) {
+        display: none;
       }
 
       .python-run-button {
@@ -855,8 +901,8 @@
         </ol>
       </li>
       <li>
-        <a href="#math-package-functions">
-          <span class="toctext"><code>math</code> Package Functions</span>
+        <a href="#math-module-functions">
+          <span class="toctext"><code>math</code> Module Functions</span>
         </a>
         <ol class="toc" style="display: none;">
           <li>
@@ -878,47 +924,22 @@
       <div class="block">
         <p class="title">Basic Math</p>
       </div>
-      <div class="block">
-        <p>References</p>
-      </div>
-      <div class="block">
-        <ul class="compact">
-          <li>
-            <div class="block">
-              <p>Section 1.4 of <a href="http://greenteapress.com/thinkpython2/thinkpython2.pdf">Think Python</a></p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p><a href="https://realpython.com/python-operators-expressions/">Real Python</a></p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p><a href="https://docs.python.org/3/library/math.html">Python 3 Math module documentation</a></p>
-            </div>
-          </li>
-        </ul>
-      </div>
     </div>
     <div class="section">
       <div class="block">
         <h1><a name="built-in-operators" class="anchor hanchor" href="#built-in-operators"><span class="hnumber">1</span>&nbsp;<span class="htext">Built-In Operators</span></a></h1>
       </div>
       <div class="block">
-        <p>A built-in operator is an operator that does not require importing a package. (Python packages add functionality - an example is the <code>math</code> package described later in this section.)</p>
+        <p>A built-in operator is an operator that does not require importing a module. (Python modules add functionality - an example is the <code>math</code> package described later in this section.)</p>
       </div>
       <div class="block">
         <p>The following list of basic operators applies to numbers or variables assigned to a number (labeled as <code>a</code> and <code>b</code> below) that have been assigned a number. Some operators apply to other data types, which will be covered later.</p>
       </div>
       <div class="block">
-        <pre class="language-text"><div class="block"><code>a+b     addition</code><div class="line-number">1</div></div><div class="block"><code>a−b     subtraction</code><div class="line-number">2</div></div><div class="block"><code>a*b     multiplication</code><div class="line-number">3</div></div><div class="block"><code>a/b     division</code><div class="line-number">4</div></div><div class="block"><code>a//b    floor division (round towards -∞); Math symbol: ⌊a/b⌋</code><div class="line-number">5</div></div><div class="block"><code>a % b   modulo (remainder after division)</code><div class="line-number">6</div></div><div class="block"><code>−a      unary minus (negation)</code><div class="line-number">7</div></div><div class="block"><code>a**b    exponentiation (not a^b!)</code><div class="line-number">8</div></div></pre>
+        <pre class="language-text"><div class="block"><code>a+b     Addition</code><div class="line-number">1</div></div><div class="block"><code>a−b     Subtraction</code><div class="line-number">2</div></div><div class="block"><code>a*b     Multiplication</code><div class="line-number">3</div></div><div class="block"><code>a/b     Division</code><div class="line-number">4</div></div><div class="block"><code>a//b    Floor division (round towards -∞; math symbol: ⌊a/b⌋)</code><div class="line-number">5</div></div><div class="block"><code>a % b   Modulo (remainder after division)</code><div class="line-number">6</div></div><div class="block"><code>−a      Unary minus (negation)</code><div class="line-number">7</div></div><div class="block"><code>a**b    Exponentiation (not a^b, which we often write in text!)</code><div class="line-number">8</div></div></pre>
       </div>
       <div class="block">
-        <p>Order of operations (operator precedence):</p>
-      </div>
-      <div class="block">
-        <p>PEMDAS applies:</p>
+        <p>The order of operations (operator precedence) follows PEMDAS:</p>
       </div>
       <div class="block">
         <ul class="compact">
@@ -948,29 +969,10 @@
         <p>Negation, <code>//</code>, and <code>%</code> have the same precedence as MD and are also evaluated left to right.</p>
       </div>
       <div class="block">
-        <p>Not all programmers remember the order of operations. Even if they do, parentheses allow for faster interpretation of code by humans. Always use parentheses to disambiguate. I won’t give problems where anything other than PEMDAS is needed.</p>
+        <p>Not all programmers remember the order of operations. Even if they do, parentheses allow for faster interpretation of code when reading. Always use parentheses to disambiguate. I won’t give problems where anything other than PEMDAS is needed.</p>
       </div>
       <div class="block">
-        <p>References</p>
-      </div>
-      <div class="block">
-        <ul class="compact">
-          <li>
-            <div class="block">
-              <p><a href="https://docs.python.org/3/reference/expressions.html#operator-precedence">Full list of operator precedence</a></p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p><a href="https://realpython.com/python-operators-expressions/">Real Python</a></p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p><a href="https://www.w3schools.com/python/python_operators_arithmetic.asp">W3 Schools</a></p>
-            </div>
-          </li>
-        </ul>
+        <p>References: <a href="https://docs.python.org/3/reference/expressions.html#operator-precedence">Full list of operator precedence</a>; <a href="https://realpython.com/python-operators-expressions/">Real Python</a>; <a href="https://www.w3schools.com/python/python_operators_arithmetic.asp">W3 Schools</a></p>
       </div>
     </div>
     <div class="section">
@@ -1033,16 +1035,22 @@ print(f"The value of z is {z}")
 # The value of z is 4
 
 print(f"z = {a}*{b} + {b} = {z}")
-# z = 1*2 + 2 = 4</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-49">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-49" readonly="" rows="1" style="display:none"></textarea>
+# z = 1*2 + 2 = 4</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-39">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-39" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
           <li>
             <div class="block">
               <p>Modify the <code>Your code here</code> line in</p>
             </div>
-            <div class="block">
-              <pre class="language-python"><div class="block"><code>x = <span class="hljs-number">10</span></code></div><div class="block"><code><span class="hljs-comment"># Your code here</span></code></div></pre>
+            <div class="block python-run-block">
+              <div class="python-run-pre">
+                <div class="python-run-static">
+                  <div class="block"><code>x = <span class="hljs-number">10</span></code></div>
+                  <div class="block"><code><span class="hljs-comment"># Your code here</span></code></div>
+                </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">x = 10
+# Your code here</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-56">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-56" readonly="" rows="1" style="display:none"></textarea>
             </div>
             <div class="block">
               <p>so that it prints</p>
@@ -1051,35 +1059,39 @@ print(f"z = {a}*{b} + {b} = {z}")
               <pre class="language-python">x = <span class="hljs-number">10</span>; <span class="hljs-number">10</span> mod <span class="hljs-number">2</span> = <span class="hljs-number">0</span></pre>
             </div>
             <div class="block">
-              <p><em marker="_">Answer</em></p>
-            </div>
-            <div class="block">
-              <p>Non-general solution: Our print command will only be correct when <code>x = 10</code>.</p>
-            </div>
-            <div class="block python-run-block">
-              <div class="python-run-pre">
-                <div class="python-run-static">
-                  <div class="block"><code>x = <span class="hljs-number">10</span></code></div>
-                  <div class="block"><code>print(<span class="hljs-string">f"x = 10; 10 mod 2 = <span class="hljs-subst">{<span class="hljs-number">10</span> % <span class="hljs-number">2</span>}</span>"</span>)</code></div>
-                  <div class="block"><code><span class="hljs-comment"># x = 10; 10 mod 2 = 0</span></code></div>
-                </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">x = 10
+              <div class="inline-html">
+                <details closed="">
+                  <summary>Answer</summary>
+                  <div class="block">
+                    <p>Non-general solution: Our print command will only be correct when <code>x = 10</code>.</p>
+                  </div>
+                  <div class="block python-run-block">
+                    <div class="python-run-pre">
+                      <div class="python-run-static">
+                        <div class="block"><code>x = <span class="hljs-number">10</span></code></div>
+                        <div class="block"><code>print(<span class="hljs-string">f"x = 10; 10 mod 2 = <span class="hljs-subst">{<span class="hljs-number">10</span> % <span class="hljs-number">2</span>}</span>"</span>)</code></div>
+                        <div class="block"><code><span class="hljs-comment"># x = 10; 10 mod 2 = 0</span></code></div>
+                      </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">x = 10
 print(f"x = 10; 10 mod 2 = {10 % 2}")
-# x = 10; 10 mod 2 = 0</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-81">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-81" readonly="" rows="1" style="display:none"></textarea>
-            </div>
-            <div class="block">
-              <p>General solution: Works for any <code>x</code></p>
-            </div>
-            <div class="block python-run-block">
-              <div class="python-run-pre">
-                <div class="python-run-static">
-                  <div class="block"><code>x = <span class="hljs-number">8</span></code></div>
-                  <div class="block"><code>print(<span class="hljs-string">f"x = <span class="hljs-subst">{x}</span>; <span class="hljs-subst">{x}</span> mod 2 = <span class="hljs-subst">{x % <span class="hljs-number">2</span>}</span>"</span>)</code></div>
-                  <div class="block"><code><span class="hljs-comment"># x = 8; 8 mod 2 = 0</span></code></div>
-                </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">x = 8
+# x = 10; 10 mod 2 = 0</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-71">▶</button>
+                    </div><textarea class="python-run-output" id="python-run-output-71" readonly="" rows="1" style="display:none"></textarea>
+                  </div>
+                  <div class="block">
+                    <p>General solution: Works for any <code>x</code></p>
+                  </div>
+                  <div class="block python-run-block">
+                    <div class="python-run-pre">
+                      <div class="python-run-static">
+                        <div class="block"><code>x = <span class="hljs-number">8</span></code></div>
+                        <div class="block"><code>print(<span class="hljs-string">f"x = <span class="hljs-subst">{x}</span>; <span class="hljs-subst">{x}</span> mod 2 = <span class="hljs-subst">{x % <span class="hljs-number">2</span>}</span>"</span>)</code></div>
+                        <div class="block"><code><span class="hljs-comment"># x = 8; 8 mod 2 = 0</span></code></div>
+                      </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">x = 8
 print(f"x = {x}; {x} mod 2 = {x % 2}")
-# x = 8; 8 mod 2 = 0</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-89">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-89" readonly="" rows="1" style="display:none"></textarea>
+# x = 8; 8 mod 2 = 0</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-79">▶</button>
+                    </div><textarea class="python-run-output" id="python-run-output-79" readonly="" rows="1" style="display:none"></textarea>
+                  </div>
+                </details>
+              </div>
             </div>
           </li>
         </ol>
@@ -1095,10 +1107,15 @@ print(f"x = {x}; {x} mod 2 = {x % 2}")
             <div class="block">
               <p>Write a program that prints the value of <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span></span></span></span></span></span></span></span></p>
             </div>
+            <div class="block python-run-block">
+              <div class="python-run-pre">
+                <div class="python-run-static"><span class="hljs-comment"># Enter code here</span></div><textarea class="python-run-code" rows="1" spellcheck="false" style="display:none"># Enter code here</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-91">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-91" readonly="" rows="1" style="display:none"></textarea>
+            </div>
           </li>
           <li>
             <div class="block">
-              <p>Add a print statement to</p>
+              <p>Add a <code>print()</code> statement to</p>
             </div>
             <div class="block python-run-block">
               <div class="python-run-pre">
@@ -1106,8 +1123,8 @@ print(f"x = {x}; {x} mod 2 = {x % 2}")
                   <div class="block"><code>z = <span class="hljs-number">2</span></code></div>
                   <div class="block"><code><span class="hljs-comment"># Add print statement here</span></code></div>
                 </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">z = 2
-# Add print statement here</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-101">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-101" readonly="" rows="1" style="display:none"></textarea>
+# Add print statement here</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-97">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-97" readonly="" rows="1" style="display:none"></textarea>
             </div>
             <div class="block">
               <p>so that</p>
@@ -1129,13 +1146,24 @@ print(f"x = {x}; {x} mod 2 = {x % 2}")
             <div class="block">
               <p>A right triangle has sides of length 1 and 2. Write a program to print the length of the hypotenuse.</p>
             </div>
+            <div class="block python-run-block">
+              <div class="python-run-pre">
+                <div class="python-run-static"><span class="hljs-comment"># Enter code here</span></div><textarea class="python-run-code" rows="1" spellcheck="false" style="display:none"># Enter code here</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-114">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-114" readonly="" rows="1" style="display:none"></textarea>
+            </div>
           </li>
           <li>
             <div class="block">
               <p>An approximation of <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span></span></span></span> is <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.3</span><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span></span></span></span></span>. Add code to the following</p>
             </div>
-            <div class="block">
-              <pre class="language-python"><div class="block"><code>x = <span class="hljs-number">20</span></code></div><div class="block"><code><span class="hljs-comment"># Your code here</span></code></div></pre>
+            <div class="block python-run-block">
+              <div class="python-run-pre">
+                <div class="python-run-static">
+                  <div class="block"><code>x = <span class="hljs-number">20</span></code></div>
+                  <div class="block"><code><span class="hljs-comment"># Your code here</span></code></div>
+                </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">x = 20
+# Your code here</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-120">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-120" readonly="" rows="1" style="display:none"></textarea>
             </div>
             <div class="block">
               <p>so that it prints</p>
@@ -1158,7 +1186,7 @@ print(f"x = {x}; {x} mod 2 = {x % 2}")
         <h1><a name="built-in-math-functions" class="anchor hanchor" href="#built-in-math-functions"><span class="hnumber">2</span>&nbsp;<span class="htext">Built-In Math Functions</span></a></h1>
       </div>
       <div class="block">
-        <p>Functions that can be used without needing to import a package.</p>
+        <p>Buit-in functions are functions that can be used without needing to import a module.</p>
       </div>
       <div class="block">
         <pre class="language-text"><div class="block"><code>abs(a)    absolute value of a</code></div><div class="block"><code>round(a)  round a to nearest integer</code></div></pre>
@@ -1174,9 +1202,14 @@ print(f"x = {x}; {x} mod 2 = {x % 2}")
             <div class="block">
               <p>Round the number <code>-1.1</code> and then compute its absolute value. Print the result.</p>
             </div>
+            <div class="block python-run-block">
+              <div class="python-run-pre">
+                <div class="python-run-static"><span class="hljs-comment"># Enter code here</span></div><textarea class="python-run-code" rows="1" spellcheck="false" style="display:none"># Enter code here</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-152">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-152" readonly="" rows="1" style="display:none"></textarea>
+            </div>
             <div class="block">
               <div class="inline-html">
-                <details open="">
+                <details closed="">
                   <summary>Answer</summary>
                   <div class="block python-run-block">
                     <div class="python-run-pre">
@@ -1186,8 +1219,8 @@ print(f"x = {x}; {x} mod 2 = {x % 2}")
                         <div class="block"><code><span class="hljs-comment"># 1.0</span></code></div>
                       </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">a = 1.1
 print(f"{abs(round(-1.1))}")
-# 1.0</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-153">▶</button>
-                    </div><textarea class="python-run-output" id="python-run-output-153" readonly="" rows="1" style="display:none"></textarea>
+# 1.0</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-157">▶</button>
+                    </div><textarea class="python-run-output" id="python-run-output-157" readonly="" rows="1" style="display:none"></textarea>
                   </div>
                 </details>
               </div>
@@ -1195,7 +1228,7 @@ print(f"{abs(round(-1.1))}")
           </li>
           <li>
             <div class="block">
-              <p>Modify the line with <code>???</code> so that</p>
+              <p>Modify the <code>???</code> so that</p>
             </div>
             <div class="block">
               <p><span class="katex-display fleqn"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">0</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">if&nbsp;</span></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span><span class="mpunct">,</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">otherwise.</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
@@ -1208,12 +1241,12 @@ print(f"{abs(round(-1.1))}")
                   <div class="block"><code>print(f"x = {x}; y = {y}")</code></div>
                 </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">x = 1
 y = ???
-print(f"x = {x}; y = {y}")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-169">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-169" readonly="" rows="1" style="display:none"></textarea>
+print(f"x = {x}; y = {y}")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-173">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-173" readonly="" rows="1" style="display:none"></textarea>
             </div>
             <div class="block">
               <div class="inline-html">
-                <details open="">
+                <details closed="">
                   <summary>Answer</summary>
                   <div class="block python-run-block">
                     <div class="python-run-pre">
@@ -1249,8 +1282,8 @@ print(f"x = {x}; y = {y}")
 # Check negative case:
 x = -1
 y = (x + abs(x))/2
-print(f"x = {x}; y = {y}")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-176">▶</button>
-                    </div><textarea class="python-run-output" id="python-run-output-176" readonly="" rows="1" style="display:none"></textarea>
+print(f"x = {x}; y = {y}")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-180">▶</button>
+                    </div><textarea class="python-run-output" id="python-run-output-180" readonly="" rows="1" style="display:none"></textarea>
                   </div>
                 </details>
               </div>
@@ -1277,8 +1310,8 @@ print(f"x = {x}; y = {y}")</textarea><button class="python-run-button" title="Sh
                   <div class="block"><code>print(<span class="hljs-string">f"x = <span class="hljs-subst">{x}</span>; x - round(x) = <span class="hljs-subst">{y}</span>"</span>)</code></div>
                 </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">x = 1.9
 y = x - round(x)
-print(f"x = {x}; x - round(x) = {y}")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-192">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-192" readonly="" rows="1" style="display:none"></textarea>
+print(f"x = {x}; x - round(x) = {y}")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-195">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-195" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
         </ol>
@@ -1286,47 +1319,38 @@ print(f"x = {x}; x - round(x) = {y}")</textarea><button class="python-run-button
     </div>
     <div class="section">
       <div class="block">
-        <h1><a name="math-package-functions" class="anchor hanchor" href="#math-package-functions"><span class="hnumber">3</span>&nbsp;<span class="htext"><code>math</code> Package Functions</span></a></h1>
+        <h1><a name="math-module-functions" class="anchor hanchor" href="#math-module-functions"><span class="hnumber">3</span>&nbsp;<span class="htext"><code>math</code> Module Functions</span></a></h1>
       </div>
       <div class="block">
-        <p>There are many other <a href="https://docs.python.org/3/library/math.html">math functions</a> available in the <code>math</code> package. A partial list is</p>
+        <p>See also the <a href="https://docs.python.org/3/library/math.html">Python 3 Math module documentation</a>.</p>
+      </div>
+      <div class="block">
+        <p>There are many other <a href="https://docs.python.org/3/library/math.html">math functions</a> available in the <code>math</code> module. A partial list is</p>
       </div>
       <div class="block">
         <pre class="language-text"><div class="block"><code>math.log10(x)</code><div class="line-number">1</div></div><div class="block"><code>math.log2(x)</code><div class="line-number">2</div></div><div class="block"><code>math.sqrt(x)</code><div class="line-number">3</div></div><div class="block"><code>math.cos(x)</code><div class="line-number">4</div></div><div class="block"><code>math.sin(x)</code><div class="line-number">5</div></div><div class="block"><code>math.tan(x)</code><div class="line-number">6</div></div><div class="block"><code>math.acos(x)</code><div class="line-number">7</div></div><div class="block"><code>math.asin(x)</code><div class="line-number">8</div></div><div class="block"><code>math.atan(x)</code><div class="line-number">9</div></div><div class="block"><code>math.atan2(y, x)</code><div class="line-number">10</div></div></pre>
       </div>
       <div class="block">
-        <p>The math package also provides constants</p>
+        <p>The math module also provides constants (these are also called “attributes” of the <code>math</code> module):</p>
       </div>
       <div class="block">
         <pre><div class="block"><code>math.e     2.718281828459045</code></div><div class="block"><code>math.pi    3.141592653589793</code></div><div class="block"><code>math.tau   2*3.141592653589793</code></div></pre>
       </div>
       <div class="block">
-        <p>To use these functions, you need to <code>import math</code> first:</p>
+        <p>To use these functions and attributes, you need to <code>import math</code> first:</p>
       </div>
       <div class="block python-run-block">
         <div class="python-run-pre">
           <div class="python-run-static">
-            <div class="block"><code><span class="hljs-keyword">import</span> math <span class="hljs-comment"># Import the math module</span></code>
-              <div class="line-number">1</div>
-            </div>
-            <div class="block"><code>b = math.log10(<span class="hljs-number">100</span>)</code>
-              <div class="line-number">2</div>
-            </div>
-            <div class="block"><code>print(b) <span class="hljs-comment"># prints '2.0'</span></code>
-              <div class="line-number">3</div>
-            </div>
-            <div class="block"><code>print(<span class="hljs-string">f"The value of b is <span class="hljs-subst">{b}</span>"</span>)</code>
-              <div class="line-number">4</div>
-            </div>
-            <div class="block"><code><span class="hljs-comment"># The value of b is 2.0</span></code>
-              <div class="line-number">5</div>
-            </div>
-          </div><textarea class="python-run-code" rows="5" spellcheck="false" style="display:none">import math                     # Import the math module
+            <div class="block"><code><span class="hljs-keyword">import</span> math <span class="hljs-comment"># Import the math module</span></code></div>
+            <div class="block"><code>b = math.log10(<span class="hljs-number">100</span>)</code></div>
+            <div class="block"><code>print(<span class="hljs-string">f"The value of b is <span class="hljs-subst">{b}</span>"</span>)</code></div>
+            <div class="block"><code><span class="hljs-comment"># The value of b is 2.0</span></code></div>
+          </div><textarea class="python-run-code" rows="4" spellcheck="false" style="display:none">import math                     # Import the math module
 b = math.log10(100)
-print(b)                        # prints '2.0'
 print(f"The value of b is {b}")
-# The value of b is 2.0</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-224">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-224" readonly="" rows="1" style="display:none"></textarea>
+# The value of b is 2.0</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-229">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-229" readonly="" rows="1" style="display:none"></textarea>
       </div>
       <div class="block">
         <p>The meaning of <code>import</code> will be covered later. For now, think of it as a way of telling Python to add new capabilities.</p>
@@ -1344,20 +1368,40 @@ print(f"The value of b is {b}")
             </div>
             <div class="block">
               <div class="inline-html">
-                <details open="">
+                <details closed="">
                   <summary>Answer</summary>
                   <div class="block python-run-block">
                     <div class="python-run-pre">
                       <div class="python-run-static">
-                        <div class="block"><code><span class="hljs-keyword">import</span> math</code></div>
-                        <div class="block"><code>print(<span class="hljs-string">f"e = <span class="hljs-subst">{math.e:<span class="hljs-number">.3</span>f}</span>"</span>)</code></div>
-                        <div class="block"><code>print(<span class="hljs-string">f"π = <span class="hljs-subst">{math.pi:<span class="hljs-number">.3</span>f}</span>"</span>)</code></div>
-                        <div class="block"><code>print(<span class="hljs-string">f"τ = <span class="hljs-subst">{math.tau:<span class="hljs-number">.3</span>f}</span>"</span>)</code></div>
-                      </div><textarea class="python-run-code" rows="4" spellcheck="false" style="display:none">import math
+                        <div class="block"><code><span class="hljs-keyword">import</span> math</code>
+                          <div class="line-number">1</div>
+                        </div>
+                        <div class="block"><code>print(<span class="hljs-string">f"e = <span class="hljs-subst">{math.e:<span class="hljs-number">.3</span>f}</span>"</span>)</code>
+                          <div class="line-number">2</div>
+                        </div>
+                        <div class="block"><code><span class="hljs-comment"># e = 2.718</span></code>
+                          <div class="line-number">3</div>
+                        </div>
+                        <div class="block"><code>print(<span class="hljs-string">f"π = <span class="hljs-subst">{math.pi:<span class="hljs-number">.3</span>f}</span>"</span>)</code>
+                          <div class="line-number">4</div>
+                        </div>
+                        <div class="block"><code><span class="hljs-comment"># π = 3.142</span></code>
+                          <div class="line-number">5</div>
+                        </div>
+                        <div class="block"><code>print(<span class="hljs-string">f"τ = <span class="hljs-subst">{math.tau:<span class="hljs-number">.3</span>f}</span>"</span>)</code>
+                          <div class="line-number">6</div>
+                        </div>
+                        <div class="block"><code><span class="hljs-comment"># τ = 6.283</span></code>
+                          <div class="line-number">7</div>
+                        </div>
+                      </div><textarea class="python-run-code" rows="7" spellcheck="false" style="display:none">import math
 print(f"e = {math.e:.3f}")
+# e = 2.718
 print(f"π = {math.pi:.3f}")
-print(f"τ = {math.tau:.3f}")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-239">▶</button>
-                    </div><textarea class="python-run-output" id="python-run-output-239" readonly="" rows="1" style="display:none"></textarea>
+# π = 3.142
+print(f"τ = {math.tau:.3f}")
+# τ = 6.283</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-243">▶</button>
+                    </div><textarea class="python-run-output" id="python-run-output-243" readonly="" rows="1" style="display:none"></textarea>
                   </div>
                 </details>
               </div>
@@ -1369,7 +1413,7 @@ print(f"τ = {math.tau:.3f}")</textarea><button class="python-run-button" title=
             </div>
             <div class="block">
               <div class="inline-html">
-                <details open="">
+                <details closed="">
                   <summary>Answer</summary>
                   <div class="block python-run-block">
                     <div class="python-run-pre">
@@ -1380,16 +1424,16 @@ print(f"τ = {math.tau:.3f}")</textarea><button class="python-run-button" title=
                         <div class="block"><code></code>
                           <div class="line-number">2</div>
                         </div>
-                        <div class="block"><code><span class="hljs-comment"># The cos() function uses radians, so we must convert 45° to radians.</span></code>
+                        <div class="block"><code>pi = math.pi</code>
                           <div class="line-number">3</div>
                         </div>
-                        <div class="block"><code>pi = math.pi</code>
+                        <div class="block"><code>print(<span class="hljs-string">f"π = <span class="hljs-subst">{pi}</span>"</span>)</code>
                           <div class="line-number">4</div>
                         </div>
-                        <div class="block"><code>print(<span class="hljs-string">f"π = <span class="hljs-subst">{pi}</span>"</span>)</code>
+                        <div class="block"><code></code>
                           <div class="line-number">5</div>
                         </div>
-                        <div class="block"><code></code>
+                        <div class="block"><code><span class="hljs-comment"># The cos() function uses radians, so convert 45° to radians.</span></code>
                           <div class="line-number">6</div>
                         </div>
                         <div class="block"><code>d2r = math.pi/<span class="hljs-number">180</span> <span class="hljs-comment"># Degree to radian conversion</span></code>
@@ -1412,17 +1456,17 @@ print(f"τ = {math.tau:.3f}")</textarea><button class="python-run-button" title=
                         </div>
                       </div><textarea class="python-run-code" rows="12" spellcheck="false" style="display:none">import math
 
-# The cos() function uses radians, so we must convert 45° to radians.
 pi = math.pi
 print(f"π = {pi}")
 
+# The cos() function uses radians, so convert 45° to radians.
 d2r = math.pi/180 # Degree to radian conversion
 print(f"π/180 = {d2r}")
 
 y = math.cos(d2r*45)
 print(f"cos(45°) = {y}")
-print(f"Expected answer: {1/math.sqrt(2)}")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-251">▶</button>
-                    </div><textarea class="python-run-output" id="python-run-output-251" readonly="" rows="1" style="display:none"></textarea>
+print(f"Expected answer: {1/math.sqrt(2)}")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-258">▶</button>
+                    </div><textarea class="python-run-output" id="python-run-output-258" readonly="" rows="1" style="display:none"></textarea>
                   </div>
                 </details>
               </div>
@@ -1434,11 +1478,11 @@ print(f"Expected answer: {1/math.sqrt(2)}")</textarea><button class="python-run-
             </div>
             <div class="block">
               <div class="inline-html">
-                <details open="">
+                <details closed="">
                   <summary>Answer</summary>
                   <div class="block python-run-block">
                     <div class="python-run-pre">
-                      <div class="python-run-static" style="display: none;">
+                      <div class="python-run-static">
                         <div class="block"><code><span class="hljs-keyword">import</span> math</code>
                           <div class="line-number">1</div>
                         </div>
@@ -1451,43 +1495,67 @@ print(f"Expected answer: {1/math.sqrt(2)}")</textarea><button class="python-run-
                         <div class="block"><code>print(<span class="hljs-string">f"π = <span class="hljs-subst">{pi}</span>"</span>)</code>
                           <div class="line-number">4</div>
                         </div>
-                        <div class="block"><code></code>
+                        <div class="block"><code><span class="hljs-comment"># π = 3.141592653589793</span></code>
                           <div class="line-number">5</div>
                         </div>
-                        <div class="block"><code>r2d = <span class="hljs-number">180</span>/math.pi <span class="hljs-comment"># Radian to degree conversion</span></code>
+                        <div class="block"><code></code>
                           <div class="line-number">6</div>
                         </div>
-                        <div class="block"><code>print(<span class="hljs-string">f"180/π = <span class="hljs-subst">{r2d}</span>"</span>)</code>
+                        <div class="block"><code>r2d = <span class="hljs-number">180</span>/math.pi <span class="hljs-comment"># Radian to degree conversion</span></code>
                           <div class="line-number">7</div>
                         </div>
-                        <div class="block"><code></code>
+                        <div class="block"><code>print(<span class="hljs-string">f"180/π = <span class="hljs-subst">{r2d}</span>"</span>)</code>
                           <div class="line-number">8</div>
                         </div>
-                        <div class="block"><code>a1 = math.atan(<span class="hljs-number">3</span>/<span class="hljs-number">5</span>)</code>
+                        <div class="block"><code><span class="hljs-comment"># 180/π = 57.29577951308232</span></code>
                           <div class="line-number">9</div>
                         </div>
-                        <div class="block"><code>a2 = math.atan(<span class="hljs-number">4</span>/<span class="hljs-number">5</span>)</code>
+                        <div class="block"><code></code>
                           <div class="line-number">10</div>
                         </div>
-                        <div class="block"><code>print(<span class="hljs-string">f"Angles are <span class="hljs-subst">{a1:<span class="hljs-number">.2</span>f}</span> and <span class="hljs-subst">{a2:<span class="hljs-number">.2</span>f}</span> radians"</span>)</code>
+                        <div class="block"><code>a1 = math.atan(<span class="hljs-number">3</span>/<span class="hljs-number">5</span>)</code>
                           <div class="line-number">11</div>
                         </div>
-                        <div class="block"><code>print(<span class="hljs-string">f"Angles are <span class="hljs-subst">{r2d*a1:<span class="hljs-number">.2</span>f}</span> and <span class="hljs-subst">{r2d*a2:<span class="hljs-number">.2</span>f}</span> degrees"</span>)</code>
+                        <div class="block"><code>a2 = math.atan(<span class="hljs-number">4</span>/<span class="hljs-number">5</span>)</code>
                           <div class="line-number">12</div>
                         </div>
-                      </div><textarea class="python-run-code" rows="12" spellcheck="false" style="display: block;">import math
+                        <div class="block"><code></code>
+                          <div class="line-number">13</div>
+                        </div>
+                        <div class="block"><code>print(<span class="hljs-string">f"Angles are <span class="hljs-subst">{a1:<span class="hljs-number">.2</span>f}</span> and <span class="hljs-subst">{a2:<span class="hljs-number">.2</span>f}</span> radians"</span>)</code>
+                          <div class="line-number">14</div>
+                        </div>
+                        <div class="block"><code><span class="hljs-comment"># Angles are 0.54 and 0.67 radians</span></code>
+                          <div class="line-number">15</div>
+                        </div>
+                        <div class="block"><code></code>
+                          <div class="line-number">16</div>
+                        </div>
+                        <div class="block"><code>print(<span class="hljs-string">f"Angles are <span class="hljs-subst">{r2d*a1:<span class="hljs-number">.2</span>f}</span> and <span class="hljs-subst">{r2d*a2:<span class="hljs-number">.2</span>f}</span> degrees"</span>)</code>
+                          <div class="line-number">17</div>
+                        </div>
+                        <div class="block"><code><span class="hljs-comment"># Angles are 30.96 and 38.66 degrees</span></code>
+                          <div class="line-number">18</div>
+                        </div>
+                      </div><textarea class="python-run-code" rows="18" spellcheck="false" style="display:none">import math
 
 pi = math.pi
 print(f"π = {pi}")
+# π = 3.141592653589793
 
 r2d = 180/math.pi # Radian to degree conversion
 print(f"180/π = {r2d}")
+# 180/π = 57.29577951308232
 
 a1 = math.atan(3/5)
 a2 = math.atan(4/5)
+
 print(f"Angles are {a1:.2f} and {a2:.2f} radians")
-print(f"Angles are {r2d*a1:.2f} and {r2d*a2:.2f} degrees")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-272">▶</button>
-                    </div><textarea class="python-run-output" id="python-run-output-272" readonly="" rows="5" style="display: block;"></textarea>
+# Angles are 0.54 and 0.67 radians
+
+print(f"Angles are {r2d*a1:.2f} and {r2d*a2:.2f} degrees")
+# Angles are 30.96 and 38.66 degrees</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-279">▶</button>
+                    </div><textarea class="python-run-output" id="python-run-output-279" readonly="" rows="1" style="display:none"></textarea>
                   </div>
                 </details>
               </div>
@@ -1506,20 +1574,40 @@ print(f"Angles are {r2d*a1:.2f} and {r2d*a2:.2f} degrees")</textarea><button cla
             <div class="block">
               <p>Compute <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6644em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">π</span></span></span></span></span></span></span></span></span></span></span> and print the result.</p>
             </div>
-          </li>
-          <li>
             <div class="block">
-              <p>Convert <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6741em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span> to radians and print the result.</p>
+              <div style="width:100%">
+                <div class="tex" style="height:1in"></div>
+              </div>
             </div>
           </li>
           <li>
             <div class="block">
-              <p>Convert <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1.571</span></span></span></span> to degrees and print the result.</p>
+              <p>Convert <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6741em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span> to radians and print the result to two decimal places.</p>
+            </div>
+            <div class="block">
+              <div style="width:100%">
+                <div class="tex" style="height:1in"></div>
+              </div>
             </div>
           </li>
           <li>
             <div class="block">
-              <p>Compute <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mop"><span class="mop">cos</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1219em;vertical-align:-0.25em;"></span><span class="mop"><span class="mop">sin</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8719em;"><span style="top:-3.1208em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> using Python.</p>
+              <p>Convert <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1.571</span></span></span></span> to degrees and print the result to two decimal places.</p>
+            </div>
+            <div class="block">
+              <div style="width:100%">
+                <div class="tex" style="height:1in"></div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Compute <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mop"><span class="mop">cos</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1219em;vertical-align:-0.25em;"></span><span class="mop"><span class="mop">sin</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8719em;"><span style="top:-3.1208em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> using Python and print the result to 16 decimal places.</p>
+            </div>
+            <div class="block">
+              <div style="width:100%">
+                <div class="tex" style="height:1in"></div>
+              </div>
             </div>
           </li>
           <li>
@@ -1538,6 +1626,11 @@ s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
 c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
 M834 80h400000v40h-400000z"></path>
                                     </svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1266em;"><span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">)</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">/2</span><span class="mord mathnormal">a</span></span></span></span>, to print the roots of <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>.</p>
+            </div>
+            <div class="block">
+              <div style="width:100%">
+                <div class="tex" style="height:1in"></div>
+              </div>
             </div>
           </li>
         </ol>
