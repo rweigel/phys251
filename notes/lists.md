@@ -4,7 +4,7 @@ Title: lists
 
 Sections marked with $^*$ are optional and will not be covered on quizzes.
 
-A fundamental data structure in Python is the **list**. A list can store heterogeneous elements (elements with different [data types](notes/data-types.md)). In this course, we lists will primarily be used for storing numbers.
+A fundamental data structure in Python is the **list**. A list can store heterogeneous elements (elements with different [data types](data-types.md)). In this course,  lists will primarily be used for storing numbers.
 
 The syntax is
 
@@ -38,14 +38,16 @@ a = [0, 11, 22]
 print(a[0]) # 0  (1st element in a)
 print(a[1]) # 11 (2nd element in a)
 print(a[2]) # 22 (3rd element in a)
-print(a[3]) # Error. You will make this error many times
+
 print(len(a)) # 3
 print(a[len(a)-1]) # 22 (same as a[2])
+
+print(a[3]) # Error. You will make this error many times
 ```
 
 Python allows **index-wrapping** (negative indexing) -- the last element has an index of `-1`.  Larger negative numbers correspond to elements near the start of the array.
 
-I don't recommend ever using a negative index other than using `-1` as a way of of accessing the last element. Reading code with negative indexing takes more effort and there is rarely a benefit.
+I don't recommend ever using a negative index other than using `-1` as a way of accessing the last element. Reading code with negative indexing takes more effort and there is rarely a benefit.
 
 ```python
 x = [0, 11, 22]
@@ -62,11 +64,11 @@ a[-1]       # 22 (more compact reference to last element)
 a[len(a)-2] # 11 (second-to-last element in a)
 a[-2]       # 11 (more compact reference to second-to-last element)
 
-a[len(a)-4] # Error
+a[len(a)-4] # 22 (same as a[-1])
 a[-4]       # Error
 ```
 
-### Problems
+## Problems
 
 1. Print the last element of `b` in two different ways.
 
@@ -77,8 +79,8 @@ a[-4]       # Error
 2. Generalize the print statement so that if an arbitrary number of elements are added to `a`, the print statement does not need to be changed in order to print the correct result. 
 
    ```python-run
-   c = [0, 1, 2]
-   print(f"The last element of c is {c[2]}")
+   a = [0, 1, 2]
+   print(f"The last element of a is {a[2]}")
    ```
 
 ## Modifying a Single Element
@@ -103,7 +105,7 @@ In contrast, if `a` was defined as a tuple, an error would result when we tried 
 
 ```python-run
 a = (0, 11, 22)
-a[0] = 99 # Error. Tuples are 'read only' (can be accessed by not modified)
+a[0] = 99 # Error. Tuples are 'read only' (can be accessed but not modified)
 ```
 
 ### Problems
@@ -114,7 +116,7 @@ a[0] = 99 # Error. Tuples are 'read only' (can be accessed by not modified)
    b = [10, 9, 8, 7, 6] # Do not change
    ```
 
-2. Generalize the lines marked `Change` so that if an arbitrary number of elements are added to `a`, print statement will be correct. 
+2. Generalize the lines marked `Change` so that if an arbitrary number of elements are added to `c`, print statement will be correct.
 
    ```python-run
    c = [0, 1, 2] # Do not change
@@ -132,7 +134,11 @@ The main way of extracting a slice from an array is with the syntax
 listvar[start:stop]
 ```
 
-`start` is inclusive; `stop` is exclusive. Also, `stop` can be larger than `len(listvar)`.
+* `start` is inclusive
+* `stop` is exclusive
+* `stop > len(listvar)` is interpreted as `stop = len(listvar)`. I am not joking.
+
+Thus,
 
 `listvar[start:stop]` returns elements
 
@@ -142,16 +148,21 @@ If `stop` is larger than `len(listvar)`
 
 `start`, `start + 1`, ..., `len(listvar) - 1`.
 
+Negative stop values are interpreted as `len(listvar) + stop`. For example, `a[0:-1]` returns all elements of `a` except the last one.
+
+If the slice expression selects no elements (e.g., the start index is greater than or equal to the stop index for a positive step), `[]` is returned.
 
 ## Examples
+
 1. 
 
    ```python-run
    a = [0, 11, 22, 33, 44]
 
    print(f"a[0:1] = {a[0:1]}")
-   # stop is exclusive, so 0:1 means from index 0 up to but not including index 1.
    # a[0:1] = [0]
+   # (stop is exclusive, so 0:1 means from index 0 up to
+   # but not including index 1.)
 
    print(f"a[0:2] = {a[0:2]}")
    # a[0:2] = [0, 11]
@@ -174,6 +185,7 @@ If `stop` is larger than `len(listvar)`
    ```
 
 3. 
+
    ```python-run
    a = [0, 11, 22, 33, 44]
 
@@ -197,6 +209,7 @@ If `stop` is larger than `len(listvar)`
    <summary>Solution</summary>
 
    ```python-run
+   a = [0, 11, 22, 33, 44]
    print(f"a[0:2] = {a[0:2]}")
    # [0, 11]
    ```
@@ -217,18 +230,22 @@ If `stop` is larger than `len(listvar)`
    b = [1, 2, 3, 4, 5]
    ```
 
-
 ## Modifying Multiple Contiguous Elements
 
-There is not a simple syntax for doing an operation using native Python. That is, setting
+Multiple list values can be modified simultaneously using slicing. For example:
 
 ```python
-# Does not work for lists
-a = [0, 11, 22, 33, 44]
-a[0:2] = -99 # Set first and second elements to -99
+a [0:2] = [-99, -99]
 ```
 
-The NumPy library allows these types of operations. This will be covered in a later section.
+There is not a simple syntax for setting multiple non-contiguous elements of a list to the same value.
+
+```python
+a = [0, 11, 22, 33, 44]
+a[0:2] = -99 # Error. Does not set first and second elements to -99
+```
+
+The NumPy library allows these types of operations and calls this "broadcasting". This will be covered in a later section.
 
 ### Problems
 
@@ -263,24 +280,36 @@ State what will be printed. If an error message will be printed, write "error".
 A list can be subsetted with gaps between selected elements using two colons:
 
 ```python
-# Extract every step element from start through stop-1
+# Start at start and advance by step excluding stop
 listvar[start:stop:step]
 ```
 
-```python-run
-a = [0, 11, 22, 33, 44]
-b = a[0:5:2] # b = [0, 22, 44]
-b = a[1:5:1] # same as b = a[1:5]
-b = a[1:2:2] # b = [1]
-```
+Negative steps are allowed.
 
-If `step` is negative, slicing is done in reverse, e.g.,
+### Examples
 
-```python
-a = [0, 11, 22, 33]
-b = a[0:4:-1] # b = [33, 22, 11, 0]
-b = a[0:4:-2] # b = [33, 11]
-```
+1. 
+
+   ```python-run
+   a = [0, 11, 22, 33, 44]
+   b = a[0:5:2] # b = [0, 22, 44]
+   b = a[1:5:1] # same as b = a[1:5]
+   b = a[1:2:2] # b = [11]
+   ```
+
+2. 
+
+   ```python-run
+   a = [0, 11, 22, 33]
+
+   # Start at index 3 and go to index 1 in steps of -1.
+   b = a[3:0:-1]
+   print(b) # [33, 22, 11]
+
+   # Start at index 3 and go to index 1 in steps of -2.
+   b = a[3:0:-2]
+   print(b) # [33, 11]
+   ```
 
 ### Problems
 
@@ -304,46 +333,87 @@ What is printed? Write "error" if an error message will be printed.
 
 ## Syntactic Sugar for Accessing Elements$^*$
 
-Syntactic sugar is a term used for shorthand notation for common operations. Like sugar, use sparingly (code that is too terse and clever can be difficult to read).
+Syntactic sugar is a term used for shorthand notation for common operations. Like sugar, use sparingly (code that is too terse or clever can be difficult to read).
+
+As a general rule, it is better to be explicit.
+
+The defaults below apply to positive steps. With a negative step, an omitted start begins at the last element, and an omitted stop lets the slice continue through index 0. If the step is omitted, it defaults to 1.
 
 ```python
-listvar[:stop:step]  # No start given; start = 0 assumed
-listvar[start::step] # No stop given; stop = len(listvar) assumed
-listvar[::step]      # start = 0, stop = len(listvar) assumed
+# No start given; start = 0 assumed
+listvar[:stop:step]
+
+# No stop given; stop = len(listvar) assumed
+listvar[start::step]
+
+# start = 0, stop = len(listvar) assumed
+listvar[::step]
+
+# start = 0, stop = len(listvar), step = 1 assumed
+listvar[::]
 ```
+
+## Examples
+
+1. 
+
+   ```python
+   a = [11, 12, 13, 14]
+   a[:2:1] # [11, 12]
+   a[2::1] # [13, 14]
+   a[::2]  # [11, 13]
+   ```
+
+## Problems
+
+Both of the following statements produce the same list on the right-hand side of the equal sign. Which is more explicit, A. or B.
+
+1. 
+
+   ```python-run
+   a = [99, 98, 97, 96]
+
+   # A.
+   print(f"a[0:2:] = {a[0:2:]}")
+
+   # B.
+   print(f"a[0:2] = {a[0:2]}")
+
+2. 
+   ```python-run
+   a = [99, 98, 97, 96]
+
+   # A.
+   print(f"a[::] = {a[::]}")
+
+   # B.
+   print(f"a = {a}")
+   ```
+
+3. Create a very confusing statement that uses syntactic sugar.
+
+# Aliasing and Shallow Copies
+
+`b = a` does not copy the list. It gives the same list a second name, called an *alias*. If you change an element through either name, you'll see the change through both.
 
 ```python
-a = [11, 12, 13, 14]
-a[:2:1] # [11, 12]
-a[2::1] # [13, 14]
-a[::2]  # [11, 13]
+a = [0, 11, 22]
+b = a
+b[0] = 99
+print(a)  # [99, 11, 22]
 ```
 
-# Copy by Value vs. Reference
-
-When a new list variable is defined based on an existing list, changes to the existing list variable will result in changes to the new list. For example,
+`b = a.copy()` and `b = a[:]` both make a new list. Replacing an element in the new list does not change the original.
 
 ```python
-a = [0, 11, 22, 33, 44]
-b = a       # b is a copy-by-reference of a
-b[0] = 88
-print(b[0]) # b[0] is 88, as expected
-a[0] = 99
-print(b[0]) # b[0] is 99!
+a = [0, 11, 22]
+b = a.copy()
+b[0] = 99
+print(a)  # [0, 11, 22]
+print(b)  # [99, 11, 22]
 ```
 
-Internally, Python stored `b` as a statement "b is the same as a". For very large arrays, this can save memory. For example, if `a` has 10,000 elements and `b=a`, then internally Python only needs to allocate memory for the statement "b is the same as a" instead of actually storing 10,000 new values in memory.
-
-If you don't want a variable to be copied by reference, one can use the notation `b = a.copy()` or more compactly, `b = a[:]` to copy by value:
-
-```python
-a = [0, 11, 22, 33, 44]
-b = a.copy() # b is a copy-by-value of a
-b[0] = 88
-print(b[0])  # b[0] is 88
-a[0] = 99
-print(b[0])  # b[0] is 88
-```
+This is called a *shallow copy*: the outer list is new, but its elements are not copied. If an element is itself a list, changing that inner list is visible through both outer lists.
 
 # Appending
 
@@ -398,16 +468,7 @@ a = [0, 11, 22, 33]
 a.insert(99, -7) # a = [0, 11, 22, 33, -7]
 ```
 
-`a.insert(99,3)` means insert `-7` before the 99th element in `a`. This does not make sense because `a` has only four elements, but Python allows it.
-
-## `reverse`
-
-The `reverse` method reverses the order of elements in a list.
-
-```python
-a = [0, 11, 22, 33]
-a.reverse() # a = [33, 22, 11 ,0]
-```
+`a.insert(99, -7)` means insert `-7` before the 99th element in `a`. This does not make sense because `a` has only four elements, but Python allows it.
 
 ## ```index```
 
@@ -453,14 +514,14 @@ The `copy` method creates a shallow copy of a list.
 
 ```python
 a = [0, 11, 22, 33]
-b = a # Copy by reference
+b = a # Create alias to the same list as a
 a[0] = 99
 print(b[0])  # b[0] is 99
 ```
 
 ```python
 a = [0, 11, 22, 33]
-b = a.copy() # Copy by value
+b = a.copy() # Shallow copy of a
 a[0] = 99
 print(b[0])  # b[0] is 0
 ```

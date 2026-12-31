@@ -13,3 +13,9 @@ We all convice ourselves the opposite because writing solutions requires much mo
 ## Quiz
 
 Administered quiz will be posted here for reference.
+
+1. 
+
+   ```python
+   a = 1
+   ```
