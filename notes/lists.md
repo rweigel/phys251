@@ -2,9 +2,9 @@
 Title: lists
 ```
 
-Overview
+Sections marked with $^*$ are optional and will not be covered on quizzes.
 
-A fundamental data structure (a structure that holds data) in Python is the **list**. A list can store heterogeneous elements (elements with different [data types](notes/data-types.md)).
+A fundamental data structure in Python is the **list**. A list can store heterogeneous elements (elements with different [data types](notes/data-types.md)). In this course, we lists will primarily be used for storing numbers.
 
 The syntax is
 
@@ -18,12 +18,14 @@ Adding a space after a comma is a common convention in Python programs. It is no
 To determine how many elements are in a list, use the `len()` function, which returns an integer, e.g.,
 
 ```python
-len(a) # 3
+a = [1, 2, 5]
+print(len(a))
+# 3
 ```
 
 A related data structure is the **tuple**. Think of it as a list that can't be changed. Instead of being specified with square braces, e.g., `a = [1, 2, 3]`, it is specified with parentheses, e.g., `a = (1, 2, 3)`. A notational nuisance of a tuple is that a single-element tuple must include a trailing comma. That is, `a = (1, )` defines a single-element tuple. Without the comma, `a = (1)` is equivalent to `a = 1`.
 
-# Accessing and Modifying List Elements
+# Accessing and Modifying Elements
 
 ## Accessing a Single Element
 
@@ -31,17 +33,19 @@ To access a single element in a list, use the notation `listvar[i]`, where `list
 
 Python indices are **zero-based** - the first element's address is `0`.
 
-```python
+```python-run
 a = [0, 11, 22]
-a[0] # 0  (1st element in a)
-a[1] # 11 (2nd element in a)
-a[2] # 22 (3rd element in a)
-a[3] # Error
-len(a) # 3
-a[len(a)-1] # 22 (same as a[2])
+print(a[0]) # 0  (1st element in a)
+print(a[1]) # 11 (2nd element in a)
+print(a[2]) # 22 (3rd element in a)
+print(a[3]) # Error. You will make this error many times
+print(len(a)) # 3
+print(a[len(a)-1]) # 22 (same as a[2])
 ```
 
-Python allows **index-wrapping** (negative indexing) - The last element has an index of `-1`.  Larger negative numbers correspond to elements near the start of the array.
+Python allows **index-wrapping** (negative indexing) -- the last element has an index of `-1`.  Larger negative numbers correspond to elements near the start of the array.
+
+I don't recommend ever using a negative index other than using `-1` as a way of of accessing the last element. Reading code with negative indexing takes more effort and there is rarely a benefit.
 
 ```python
 x = [0, 11, 22]
@@ -64,25 +68,59 @@ a[-4]       # Error
 
 ### Problems
 
+1. Print the last element of `b` in two different ways.
+
+   ```python-run
+   b = [10, 9, 8, 7, 6]
+   ```
+
+2. Generalize the print statement so that if an arbitrary number of elements are added to `a`, the print statement does not need to be changed in order to print the correct result. 
+
+   ```python-run
+   c = [0, 1, 2]
+   print(f"The last element of c is {c[2]}")
+   ```
+
 ## Modifying a Single Element
 
 A list element can be modified in the way that you expect.
 
-```python
+```python-run
 a = [0, 11, 22]
-a[0] = 99 # a is now [99, 11, 22]
-a[1] = 88 # a is now [99, 88, 22]
+
+a[0] = 99
+print(a)
+# [99, 11, 22]
+
+a[1] = 88
+print(a)
+# [99, 88, 22]
+
 a[5] = 1  # Error b/c a does not have a 6th element.
 ```
 
 In contrast, if `a` was defined as a tuple, an error would result when we tried to modify one of its elements:
 
-```python
+```python-run
 a = (0, 11, 22)
-a[0] = 99 # Error
+a[0] = 99 # Error. Tuples are 'read only' (can be accessed by not modified)
 ```
 
 ### Problems
+
+1. Without modifying the first line, change the last element of `b` to `99` in two different ways.
+
+   ```python-run
+   b = [10, 9, 8, 7, 6] # Do not change
+   ```
+
+2. Generalize the lines marked `Change` so that if an arbitrary number of elements are added to `a`, print statement will be correct. 
+
+   ```python-run
+   c = [0, 1, 2] # Do not change
+   c[2] = 99     # Change
+   print(f"The last element of c is {c[2]}") # Changed
+   ```
 
 ## Accessing Multiple Contiguous Elements (slicing)
 
@@ -91,20 +129,94 @@ To access multiple elements in a list, the **colon** notation can be used. In Py
 The main way of extracting a slice from an array is with the syntax
 
 ```python
-listvar[start:stop] # start is inclusive; stop is exclusive!
+listvar[start:stop]
 ```
 
-This returns elements `start`, `start + 1`, ..., `stop - 1`.
+`start` is inclusive; `stop` is exclusive. Also, `stop` can be larger than `len(listvar)`.
 
-```python
-a = [0, 11, 22, 33, 44] # Create a list
-b = a[0:3]              # b contains a[0], a[1], a[2]: b = [0, 11, 22]
-b = a[3:5]              # b = [33, 44]
-b = a[3:len(a)]         # b = [33, 44]
-b = a[1:1]              # same as b = a[1]
-```
+`listvar[start:stop]` returns elements
+
+`start`, `start + 1`, ..., `stop - 1`.
+
+If `stop` is larger than `len(listvar)`
+
+`start`, `start + 1`, ..., `len(listvar) - 1`.
+
+
+## Examples
+1. 
+
+   ```python-run
+   a = [0, 11, 22, 33, 44]
+
+   print(f"a[0:1] = {a[0:1]}")
+   # stop is exclusive, so 0:1 means from index 0 up to but not including index 1.
+   # a[0:1] = [0]
+
+   print(f"a[0:2] = {a[0:2]}")
+   # a[0:2] = [0, 11]
+
+   print(f"a[0:10] = {a[0:10]}")
+   # a[0:10] = [0, 11, 22, 33, 44]
+   # Perhaps unexpected b/c a[10] is an error!
+   ```
+
+2. 
+
+   ```python-run
+   a = [0, 11, 22, 33, 44]
+
+   print(f"a[1:3] = {a[1:3]}")
+   # [11, 22]
+
+   print(f"a[3:5] = {a[3:5]}")
+   # [33, 44]
+   ```
+
+3. 
+   ```python-run
+   a = [0, 11, 22, 33, 44]
+
+   print(f"a[3:len(a)] = {a[3:len(a)]}")
+   # [33, 44]
+
+   print(f"a[1:1] = {a[1:1]}")
+   # []
+
+   print(f"a[0:-1] = {a[0:-1]}")
+   # [0, 11, 22, 33]
+   ```
+
+4. Print the 1st and 2nd elements of `a` using slicing.
+
+   ```python-run
+   a = [0, 11, 22, 33, 44]
+   ```
+
+   <details closed>
+   <summary>Solution</summary>
+
+   ```python-run
+   print(f"a[0:2] = {a[0:2]}")
+   # [0, 11]
+   ```
+
+   </details>
 
 ### Problems
+
+1. Print the 4th and 5th elements of `b` using slicing.
+
+   ```python-run
+   b = [1, 2, 3, 4, 5]
+   ```
+
+2. All but the last element of `b` using index slicing.
+
+   ```python-run
+   b = [1, 2, 3, 4, 5]
+   ```
+
 
 ## Modifying Multiple Contiguous Elements
 
@@ -116,7 +228,35 @@ a = [0, 11, 22, 33, 44]
 a[0:2] = -99 # Set first and second elements to -99
 ```
 
-The NumPy library allows these types of operations.
+The NumPy library allows these types of operations. This will be covered in a later section.
+
+### Problems
+
+State what will be printed. If an error message will be printed, write "error".
+
+1. 
+
+   ```python-run
+   b = [10, 9, 8, 7, 6]
+   b[0:1] = 99
+   print(b)
+   ```
+
+2. 
+
+   ```python-run
+   b = [10, 9, 8, 7, 6]
+   b[4:-1] = 99
+   print(b)
+   ```
+
+3. 
+
+   ```python-run
+   b = [10, 9, 8, 7, 6]
+   b[3:-1] = 99
+   print(b)
+   ```
 
 ## Accessing Multiple Non-Contiguous Elements
 
@@ -124,13 +264,14 @@ A list can be subsetted with gaps between selected elements using two colons:
 
 ```python
 # Extract every step element from start through stop-1
-listvar[start:stop:step] 
+listvar[start:stop:step]
 ```
 
-```python
+```python-run
 a = [0, 11, 22, 33, 44]
 b = a[0:5:2] # b = [0, 22, 44]
 b = a[1:5:1] # same as b = a[1:5]
+b = a[1:2:2] # b = [1]
 ```
 
 If `step` is negative, slicing is done in reverse, e.g.,
@@ -142,6 +283,24 @@ b = a[0:4:-2] # b = [33, 11]
 ```
 
 ### Problems
+
+What is printed? Write "error" if an error message will be printed.
+
+1. 
+
+   ```python-run
+   a = [0, 10, 100, 1000]
+
+   print(f"a[0:4:1] = {a[0:4:1]}")
+   print(f"a[0:4:2] = {a[0:4:2]}")
+   print(f"a[0:4:3] = {a[0:4:3]}")
+   print(f"a[0:4:4] = {a[0:4:4]}")
+
+   print(f"a[1:1:2] = {a[1:1:2]}")
+   print(f"a[1:2:1] = {a[1:2:1]}")
+
+   print(f"a[0:5:1] = {a[0:5:1]}")
+   ```
 
 ## Syntactic Sugar for Accessing Elements$^*$
 
@@ -160,7 +319,7 @@ a[2::1] # [13, 14]
 a[::2]  # [11, 13]
 ```
 
-# Copy by Value vs. Copy by Reference$^*$
+# Copy by Value vs. Reference
 
 When a new list variable is defined based on an existing list, changes to the existing list variable will result in changes to the new list. For example,
 
@@ -186,11 +345,9 @@ a[0] = 99
 print(b[0])  # b[0] is 88
 ```
 
-# Appending to a List
+# Appending
 
-## `append`
-
-The `append()` method adds an element to the end of a list.
+The `append()` method adds an element to the end of a list "in place" (meaning it modifies the existing list).
 
 ```python
 a = [1, 2, 3]
@@ -198,7 +355,7 @@ a.append(99)
 print(a) # [1, 2, 3, 99]
 ```
 
-A common error is to use
+A common error is assign a variable to the return value
 
 ```python
 a = [1, 2, 3]

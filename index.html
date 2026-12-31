@@ -5,7 +5,6 @@
   <meta charset="utf-8">
   <title>Introduction to Computer Methods in Physics</title>
   <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%220.9em%22 font-size=%22100%22&gt;📖&lt;/text&gt;&lt;/svg&gt;">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
   <style>
     #toc>ol ol {
       display: none
@@ -179,6 +178,32 @@
 
     details>summary {
       font-weight: bold;
+      position: relative;
+    }
+
+    details>summary::marker {
+      color: transparent;
+    }
+
+    details>summary::-webkit-details-marker {
+      color: transparent;
+    }
+
+    details>summary::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -0.2em;
+      top: 0.5lh;
+      border: solid transparent;
+      border-block-width: 0.3em;
+      border-inline-width: 0.6em 0px;
+      border-inline-start-color: currentcolor;
+      transform: translateY(-50%);
+    }
+
+    details[open]>summary::before {
+      border-width: 0.6em 0.3em 0px;
+      border-color: currentcolor transparent transparent;
     }
 
     details {
@@ -239,9 +264,124 @@
       white-space: pre-wrap;
     }
 
-    #display code~.line-number {
+    #display code~.line-number,
+    .python-run-static>.block>.line-number {
       margin-top: 3px;
       margin-right: 3px;
+      user-select: none;
+    }
+
+    .python-run-pre {
+      position: relative;
+      width: 100%;
+    }
+
+    #display .python-run-pre.active,
+    #display .python-run-pre .active {
+      background: transparent;
+    }
+
+    .python-run-static {
+      width: 100%;
+      box-sizing: border-box;
+      cursor: text;
+      padding-left: 0.75em;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      border-left: 3px solid black;
+      background-color: rgba(0, 0, 0, 0.03);
+      font-family: monospace;
+      line-height: 1.25;
+      overflow-x: clip;
+    }
+
+    .python-run-static>.block>code {
+      flex: 1 1 0%;
+      min-width: 0px;
+    }
+
+    .python-run-static>.block>.line-number {
+      margin-inline-start: auto;
+    }
+
+    .python-run-code {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0.5em 0px;
+      padding: 0.25em 2em 0.25em 0.5em;
+      border-width: medium medium medium 3px;
+      border-style: none none none solid;
+      border-color: currentcolor currentcolor currentcolor black;
+      border-image: none;
+      background-color: rgba(0, 0, 0, 0.03);
+      font-family: monospace;
+      font-size: 1em;
+      line-height: 1.25;
+      white-space: pre;
+      overflow-x: auto;
+      resize: none;
+      outline: none;
+    }
+
+    .python-run-code:focus {
+      outline: rgb(45, 122, 45) solid 2px;
+      outline-offset: -1px;
+      background-color: rgba(0, 0, 0, 0.07);
+    }
+
+    .python-run-block {
+      flex-wrap: wrap;
+    }
+
+    .python-run-button {
+      position: absolute;
+      right: 0.2em;
+      bottom: 0.2em;
+      background-color: green;
+      opacity: 0.85;
+      color: white;
+      border-width: medium;
+      border-style: none;
+      border-color: currentcolor;
+      border-image: none;
+      border-radius: 3px;
+      padding: 0.15em 0.6em;
+      cursor: pointer;
+    }
+
+    .python-run-button:disabled {
+      cursor: default;
+      opacity: 0.6;
+    }
+
+    .python-run-output {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 0.25em;
+      font-family: monospace;
+      white-space: pre;
+      overflow-y: auto;
+      resize: none;
+    }
+
+    .python-run-output::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .python-run-output::-webkit-scrollbar-track:vertical {
+      background-color: rgb(240, 240, 240);
+    }
+
+    .python-run-output::-webkit-scrollbar-thumb:vertical {
+      background-color: rgb(136, 136, 136);
+      border-radius: 5px;
+    }
+
+    .block>pre,
+    .python-run-static {
+      min-height: 1lh;
     }
 
     #display pre {
@@ -423,6 +563,14 @@
         overflow: visible !important;
       }
 
+      details:not([open]) {
+        display: none;
+      }
+
+      .python-run-button {
+        display: none;
+      }
+
       @page {
         size: auto;
         margin: 0.5in 0.75in 0.75in;
@@ -586,16 +734,6 @@
         </a>
         <ol class="toc" style="display: none;">
           <li>
-            <a href="#monday-february-1st">
-              <span class="toctext">Monday, February 1st</span>
-            </a>
-          </li>
-          <li>
-            <a href="#wednesday-january-27th">
-              <span class="toctext">Wednesday, January 27th</span>
-            </a>
-          </li>
-          <li>
             <a href="#monday-january-25th">
               <span class="toctext">Monday, January 25th</span>
             </a>
@@ -608,18 +746,13 @@
         </ol>
       </li>
       <li>
-        <a href="#draft-schedule">
-          <span class="toctext">Draft Schedule</span>
+        <a href="#topics-covered">
+          <span class="toctext">Topics Covered</span>
         </a>
       </li>
       <li>
         <a href="#motivation-and-learning-outcomes">
           <span class="toctext">Motivation and Learning Outcomes</span>
-        </a>
-      </li>
-      <li>
-        <a href="#feedback">
-          <span class="toctext">Feedback</span>
         </a>
       </li>
       <li>
@@ -638,26 +771,14 @@
         </a>
       </li>
       <li>
-        <a href="#course-specific-policies">
-          <span class="toctext">Course-Specific Policies</span>
+        <a href="#ai-policy">
+          <span class="toctext">AI Policy</span>
         </a>
-        <ol class="toc" style="display: none;">
-          <li>
-            <a href="#collaboration">
-              <span class="toctext">Collaboration</span>
-            </a>
-          </li>
-          <li>
-            <a href="#ai-and-other-resources-on-homework-solutions">
-              <span class="toctext">AI and Other Resources on Homework Solutions</span>
-            </a>
-          </li>
-          <li>
-            <a href="#communication">
-              <span class="toctext">Communication</span>
-            </a>
-          </li>
-        </ol>
+      </li>
+      <li>
+        <a href="#communication">
+          <span class="toctext">Communication</span>
+        </a>
       </li>
       <li>
         <a href="#common-policies">
@@ -710,13 +831,20 @@
         <h1><a name="course-information" class="anchor hanchor" href="#course-information"><span class="hnumber">1</span>&nbsp;<span class="htext">Course Information</span></a></h1>
       </div>
       <div class="block">
-        <p>M, W 10:30 Enterprise 274; First class W Jan 20 last Mon May 3rd</p>
-      </div>
-      <div class="block">
         <ul class="loose">
           <li>
             <div class="block">
-              <p><strong>Day and Time</strong>: M/W 10:30 - 11:15 am</p>
+              <p><strong>Day and Time</strong>: M/W 10:30 - 11:45 am</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><strong>First Class</strong>: Wednesday, January 20th</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><strong>Last Class</strong> Monday, May 3rd</p>
             </div>
           </li>
           <li>
@@ -726,22 +854,22 @@
           </li>
           <li>
             <div class="block">
-              <p><strong>Instructor</strong>: Bob Weigel (“why-gull”) &lt;<a href="mailto:rweigel@gmu.edu">rweigel@gmu.edu</a>&gt;</p>
+              <p><strong>Instructor</strong>: Bob Weigel &lt;<a href="mailto:rweigel@gmu.edu">rweigel@gmu.edu</a>&gt;</p>
             </div>
           </li>
           <li>
             <div class="block">
-              <p><strong>Learning Assitant</strong>: Deven Linthicum &lt;<a href="mailto:dlinthi@gmu.edu">dlinthi@gmu.edu</a>&gt;</p>
+              <p><strong>Learning Assistant</strong>: Deven Linthicum &lt;<a href="mailto:dlinthi@gmu.edu">dlinthi@gmu.edu</a>&gt;</p>
             </div>
           </li>
           <li>
             <div class="block">
-              <p><strong>Office Hour</strong>: M/W 9:30-10:30 am, 259 Planetary Hall</p>
+              <p><strong>Office Hour</strong>: M/W 9:30-10:30 am, 259 Planetary Hall; also often available on Discord</p>
             </div>
           </li>
           <li>
             <div class="block">
-              <p><strong>Course URL</strong>: <a href="http://rweigel.github.io/phys251">http://rweigel.github.io/phys251</a></p>
+              <p><strong>Course URL</strong>: <a href="http://rweigel.github.io/phys251">http://rweigel.github.io/phys251</a> (Canvas not used)</p>
             </div>
           </li>
           <li>
@@ -773,18 +901,7 @@
         <p>This list will be extended as topics are covered.</p>
       </div>
       <div class="block">
-        <ul class="compact">
-          <li>
-            <div class="block">
-              <p><a href="notes/print.html">print</a></p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p><a href="math/math.html">math</a></p>
-            </div>
-          </li>
-        </ul>
+        <p><a href="notes/print.html">print</a> | <a href="notes/math.html">math</a></p>
       </div>
     </div>
     <div class="section">
@@ -795,17 +912,22 @@
         <ul class="compact">
           <li>
             <div class="block">
-              <p>Monday, March 8th through Wednesday, March 10th: Spring Break</p>
+              <p>First class: Wednesday, January 20th</p>
             </div>
           </li>
           <li>
             <div class="block">
-              <p>Wednesday, May 5th: Final Exam from 10:30 am - 1:15 pm in regular classroom. (<a href="https://registrar.gmu.edu/spring-2027-final-exam-schedule/">Full final exam schedule</a>)</p>
+              <p>Spring Break: Monday, March 8th through Friday, March 12th</p>
             </div>
           </li>
           <li>
             <div class="block">
               <p>Last class: Monday, May 3rd</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Final exam: Wednesday, May 5th from 10:30 am - 1:15 pm in regular classroom. (<a href="https://registrar.gmu.edu/spring-2027-final-exam-schedule/">Full final exam schedule</a>)</p>
             </div>
           </li>
         </ul>
@@ -855,40 +977,21 @@
       <div class="block">
         <div class="comment">%## Wednesday, March 3rd</div>
       </div>
-      <div class="block">
-        <div class="comment">%## Monday, March 1st</div>
-      </div>
-      <div class="block">
-        <div class="comment">%## Wednesday, February 24th</div>
-      </div>
-      <div class="block">
-        <div class="comment">%## Monday, February 22nd</div>
-      </div>
-      <div class="block">
-        <div class="comment">%## Wednesday, February 17th</div>
-      </div>
-      <div class="block">
-        <div class="comment">%## Monday, February 15th</div>
-      </div>
-      <div class="block">
-        <div class="comment">%## Wednesday, February 10th</div>
-      </div>
-      <div class="block">
-        <div class="comment">%## Monday, February 8th</div>
-      </div>
-      <div class="block">
-        <div class="comment">%## Wednesday, February 3rd</div>
-      </div>
     </div>
     <div class="section">
       <div class="block">
-        <h2><a name="monday-february-1st" class="anchor hanchor" href="#monday-february-1st"><span class="hnumber">3.1</span>&nbsp;<span class="htext">Monday, February 1st</span></a></h2>
+        <h2><a name="monday-january-25th" class="anchor hanchor" href="#monday-january-25th"><span class="hnumber">3.1</span>&nbsp;<span class="htext">Monday, January 25th</span></a></h2>
       </div>
       <div class="block">
         <ul class="compact">
           <li>
             <div class="block">
-              <p><a href="quizzes/q1.html">Quiz #2</a> covering … The 20-minute quiz will be at the start of class unless there are questions about the topics covered.</p>
+              <p><a href="quizzes/quizzes.html#quiz-1">Quiz #1</a> covering <a href="notes/print.html">print</a> and <a href="notes/math.html">math</a>. The 20-minute quiz will be at the start of class unless there are questions about the topics covered.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Cover <a href="notes/operators.html">operators</a> and <a href="notes/if.html">if</a></p>
             </div>
           </li>
         </ul>
@@ -896,40 +999,7 @@
     </div>
     <div class="section">
       <div class="block">
-        <h2><a name="wednesday-january-27th" class="anchor hanchor" href="#wednesday-january-27th"><span class="hnumber">3.2</span>&nbsp;<span class="htext">Wednesday, January 27th</span></a></h2>
-      </div>
-      <div class="block">
-        <ul class="compact">
-          <li>
-            <div class="block">
-              <p>Cover <a href="lists.html">lists</a>, <a href="functions.html">functions</a>, and <a href="terms.html">terms</a></p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </div>
-    <div class="section">
-      <div class="block">
-        <h2><a name="monday-january-25th" class="anchor hanchor" href="#monday-january-25th"><span class="hnumber">3.3</span>&nbsp;<span class="htext">Monday, January 25th</span></a></h2>
-      </div>
-      <div class="block">
-        <ul class="compact">
-          <li>
-            <div class="block">
-              <p><a href="quizzes/q1.html">Quiz #1</a> covering <a href="notes/print.html">print</a> and <a href="math/math.html">math</a>. The 20-minute quiz will be at the start of class unless there are questions about the topics covered.</p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p>Cover <a href="notes/logic.html">logic</a> and <a href="notes/if.html">if</a></p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </div>
-    <div class="section">
-      <div class="block">
-        <h2><a name="wednesday-january-20th" class="anchor hanchor active" href="#wednesday-january-20th"><span class="hnumber">3.4</span>&nbsp;<span class="htext">Wednesday, January 20th</span></a></h2>
+        <h2><a name="wednesday-january-20th" class="anchor hanchor" href="#wednesday-january-20th"><span class="hnumber">3.2</span>&nbsp;<span class="htext">Wednesday, January 20th</span></a></h2>
       </div>
       <div class="block">
         <ul class="compact">
@@ -961,6 +1031,11 @@
                 </li>
                 <li>
                   <div class="block">
+                    <p>Anonymous feedback may be provided in <a href="https://docs.google.com/document/d/1UT8FGnJPvE87VWi5o9PjKZTD6IWPMtnENjgJ0ct0-Rs/_remove_">a Google Doc</a>. You must remove the <code>_remove_</code> in the URL to see this document. Open in Incognito Mode if you want to be anonymous.</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="block">
                     <p>Installing <a href="https://www.spyder-ide.org/download">Spyder Interactive Development Environment (IDE)</a>, which comes with a Python interpreter. Later, I will show you how to install additional Python packages.</p>
                   </div>
                 </li>
@@ -975,12 +1050,6 @@
         </ul>
       </div>
       <div class="block">
-        <div class="comment">% 1. The question is similar to “most working engineers don’t use calculus, why should they take three semesters of calculus in college?” % 2. I don’t know the future % 3. Programers use compilers but don’t know how they work % 4. When I manage students, I have to review their code. With AI, it is if I have 10 students. I don’t have time to understand everything they did. % 5. If I give two people a programming task, the ones with programming experience write better prompts and get better results. They know what can be done and how to ask for it. </div>
-      </div>
-      <div class="block">
-        <div class="comment">% In summary, I don’t know.</div>
-      </div>
-      <div class="block">
         <ul class="compact">
           <li>
             <div class="block">
@@ -992,98 +1061,19 @@
     </div>
     <div class="section">
       <div class="block">
-        <h1><a name="draft-schedule" class="anchor hanchor" href="#draft-schedule"><span class="hnumber">4</span>&nbsp;<span class="htext">Draft Schedule</span></a></h1>
+        <h1><a name="topics-covered" class="anchor hanchor" href="#topics-covered"><span class="hnumber">4</span>&nbsp;<span class="htext">Topics Covered</span></a></h1>
       </div>
       <div class="block">
         <p>The first four weeks of this course involve learning the core Python programming features that are needed to numerically solve physical problems and perform basic data analysis.</p>
       </div>
       <div class="block">
-        <p>The remainder of the class involves solving writing programs to numerically solve problems encountered in a first-year undergraduate physics course (mechanics).</p>
+        <p>The remainder of the class involves solving problems by writing programs to numerically solve problems encountered in a first-year undergraduate physics course (mechanics).</p>
       </div>
       <div class="block">
-        <p>Some of the problems that you will solve will have analytic solutions while others will not and a numerical method is needed to solve them. Only two numerical techniques are covered: numerical integration and numerical solutions to differential equations.</p>
+        <p>Some of the problems that you will solve will have analytic solutions while others will not and a numerical method is needed to solve them. At least two numerical techniques are covered: numerical integration and numerical solutions to differential equations.</p>
       </div>
       <div class="block">
         <p>The number of methods and the number of topics covered in this course is intentionally not large; an emphasis is placed on mastery and a deep understanding of fundamentals. A significant emphasis is placed on developing an intuition for how to develop a program for different types of problems, how to determine if the numerical solution is sensible, and how to predict features of the expected solution to a problem based on physical reasoning and theory.</p>
-      </div>
-      <div class="block">
-        <ul class="compact">
-          <li>
-            <div class="block">
-              <p>Week 1: Overview, introduction, and software; assignment and arrays</p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p>Week 2: Control statements and 1-D iteration</p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p>Week 3: Matrices and iteration in 2-D</p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p>Week 4: Numerical integration applied to work and kinematics</p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p>Week 5: Introduction to numerical solutions of rate-of-change problems</p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p>Week 6: Solving kinematic equations in 1-D</p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p>Week 7: Midterm and Midterm review</p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p>Week 8: Solving kinematic equations in 2-D</p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p>Week 9: Solving 1-D harmonic oscillator problems</p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p>Week 9: Solving 1-D harmonic oscillator problems</p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p>Week 10: Collisions in 1-D</p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p>Week 11: Collisions in 1-D</p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p>Week 12: Interpolation in 1- and 2-D</p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p>Week 13: Streamlines and field lines</p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p>Week 14: Synthesis problem or reading/writing ASCII files</p>
-            </div>
-          </li>
-        </ul>
       </div>
     </div>
     <div class="section">
@@ -1143,137 +1133,153 @@
     </div>
     <div class="section">
       <div class="block">
-        <h1><a name="feedback" class="anchor hanchor" href="#feedback"><span class="hnumber">6</span>&nbsp;<span class="htext">Feedback</span></a></h1>
+        <h1><a name="methods-of-instruction" class="anchor hanchor" href="#methods-of-instruction"><span class="hnumber">6</span>&nbsp;<span class="htext">Methods of Instruction</span></a></h1>
       </div>
       <div class="block">
-        <p>Anonymous feedback may be provided in <a href="https://docs.google.com/document/d/1UT8FGnJPvE87VWi5o9PjKZTD6IWPMtnENjgJ0ct0-Rs/_remove_">a Google Doc</a>. You must remove the <code>_remove_</code> in the URL to see this document. Open in Incognito Mode if you want to be anonymous.</p>
+        <ul class="loose">
+          <li>
+            <div class="block">
+              <p>In-class time will be approximately 30% lecture/demonstration and 70% in-class discussion and whiteboard work.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>No homework will be assigned.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Quizzes will be given weekly. They will be based on the material covered in class. The problems will be similar in scope and difficulty as the in-class problems.</p>
+            </div>
+          </li>
+        </ul>
       </div>
     </div>
     <div class="section">
       <div class="block">
-        <h1><a name="methods-of-instruction" class="anchor hanchor" href="#methods-of-instruction"><span class="hnumber">7</span>&nbsp;<span class="htext">Methods of Instruction</span></a></h1>
+        <h1><a name="textbook" class="anchor hanchor" href="#textbook"><span class="hnumber">7</span>&nbsp;<span class="htext">Textbook</span></a></h1>
+      </div>
+      <div class="block">
+        <p>There is not a single textbook that covers all of the material in this course. I will provide hand–outs or links to references for each topic covered.</p>
+      </div>
+      <div class="block">
+        <p>For basic python syntax,</p>
       </div>
       <div class="block">
         <ul class="compact">
           <li>
             <div class="block">
-              <p>In-class time will be approximately 50% lecture/demonstration and 50% in-class discussion.</p>
+              <p><a href="https://greenteapress.com/thinkpython2/thinkpython2.pdf">Think Python</a> (book)</p>
             </div>
           </li>
           <li>
             <div class="block">
-              <p>I usually have you do a reading and solve a basic problem on a new topic before I discuss it in class. I find content that I present “sticks” if students have experimented with the concepts before I discuss them.</p>
+              <p><a href="https://realpython.com/">Real Python</a> (web only)</p>
             </div>
           </li>
           <li>
             <div class="block">
-              <p>You will be asked to participate in class discussions during class and on Discord. Talking and writing about statistics will help you understand statistics.</p>
+              <p><a href="https://www.w3schools.com/python/">W3 Schools</a> (web only)</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="evaluation" class="anchor hanchor" href="#evaluation"><span class="hnumber">8</span>&nbsp;<span class="htext">Evaluation</span></a></h1>
+      </div>
+      <div class="block">
+        <ul class="compact">
+          <li>
+            <div class="block">
+              <p>Quizzes will account for 70% of the course grade.</p>
             </div>
           </li>
           <li>
             <div class="block">
-              <p>Homework assignments will be approximately 50% hand-written and 50% programs. I will ask students to present their solutions during class and for others to comment.</p>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p>After the midterm, students will propose a project, and part of each subsequent homework assignment will be an additional analysis related to your project. The required analysis will be based on what you propose and ideas that are generated when you give a brief (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">∼</span></span></span></span>5–minute) update on your progress.</p>
+              <p>Final exam will account for 30% of the course grade.</p>
             </div>
           </li>
         </ul>
       </div>
       <div class="block">
-        <div class="blockquote">
-          <p>This instruction style, including how homework questions are written, is sometimes difficult and frustrating for one or two students per semester. Please feel free to meet with me if this is the case.</p>
-        </div>
+        <p>Grading scale:</p>
       </div>
       <div class="block">
-        <div class="comment">%* I give detailed solutions to homework problems. However, I will not always be able to provide detailed feedback or identify many errors in your code. I will discuss general types of issues that I observed on the homework problems during class.</div>
-      </div>
-      <div class="block">
-        <div class="comment">%I may ask you to meet with me to explain your reasoning on your homework. I will comment on your how you solved the problem and how you presented your results. Like ordinary writing, they can always be improved. I want you to leave this class knowing how a working scientist organizes analyses and presents results.</div>
-      </div>
-    </div>
-    <div class="section">
-      <div class="block">
-        <h1><a name="textbook" class="anchor hanchor" href="#textbook"><span class="hnumber">8</span>&nbsp;<span class="htext">Textbook</span></a></h1>
-      </div>
-      <div class="block">
-        <p>There is not a single textbook that covers all of the material in this course. I will provide hand–outs or links to references for each topic covered.</p>
-      </div>
-    </div>
-    <div class="section">
-      <div class="block">
-        <h1><a name="evaluation" class="anchor hanchor" href="#evaluation"><span class="hnumber">9</span>&nbsp;<span class="htext">Evaluation</span></a></h1>
-      </div>
-    </div>
-    <div class="section">
-      <div class="block">
-        <h1><a name="course-specific-policies" class="anchor hanchor" href="#course-specific-policies"><span class="hnumber">10</span>&nbsp;<span class="htext">Course-Specific Policies</span></a></h1>
-      </div>
-    </div>
-    <div class="section">
-      <div class="block">
-        <h2><a name="collaboration" class="anchor hanchor" href="#collaboration"><span class="hnumber">10.1</span>&nbsp;<span class="htext">Collaboration</span></a></h2>
-      </div>
-      <div class="block">
-        <p>Students may collaborate on homework. However, they may not turn in identical solutions. I expect you to work out a solution in your own way and in your own style first and then collaborate with students to check your results and modify your solutions as needed.</p>
-      </div>
-    </div>
-    <div class="section">
-      <div class="block">
-        <h2><a name="ai-and-other-resources-on-homework-solutions" class="anchor hanchor" href="#ai-and-other-resources-on-homework-solutions"><span class="hnumber">10.2</span>&nbsp;<span class="htext">AI and Other Resources on Homework Solutions</span></a></h2>
-      </div>
-      <div class="block">
-        <p>You may use any resource, including AI, for your homework solutions.</p>
-      </div>
-      <div class="block">
-        <p><strong>Recommendations</strong></p>
-      </div>
-      <div class="block">
-        <ol class="loose">
+        <ul class="compact">
           <li>
             <div class="block">
-              <p>Try to solve the problem first with as little assistance as possible, ideally only looking up the definitions of functions. You will never get good at crosswords or Sodoku if you look up each answer with little thought. Be Vigilant!</p>
+              <p>&gt; 96% A+</p>
             </div>
           </li>
           <li>
             <div class="block">
-              <p>If you use AI to review your code, keep track of the corrections it makes. Try to come up with an explanation on your own for why its method is better. Be Vigilant!</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-      <div class="block">
-        <p><strong>Requirements</strong></p>
-      </div>
-      <div class="block">
-        <ol class="loose">
-          <li>
-            <div class="block">
-              <p>Document specifically where you used AI or another resource.</p>
-            </div>
-            <div class="block">
-              <p>Example (in class)</p>
+              <p>93–96% A</p>
             </div>
           </li>
           <li>
             <div class="block">
-              <p>Understand every line of analysis code you submit<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span></span></span></span>. If I see advanced programming techniques that I suspect that you don’t understand, I will deduct points ask you in person to explain the technique during my office hour if you feel that you did not understand the technique. If I am satisfied that you understand the code, I will remove the deduction.</p>
-            </div>
-            <div class="block">
-              <p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span></span></span></span> An exception is plotting code.</p>
-            </div>
-            <div class="block">
-              <p>Example (in class)</p>
+              <p>90–92.9̅% A-</p>
             </div>
           </li>
-        </ol>
+          <li>
+            <div class="block">
+              <p>87–89.9̅% B+</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>83–86.9̅% B</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>80–82.9̅% B-</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>77–79.9̅% C+</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>73–76.9̅% C</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>70–72.9̅% C-</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>60–69.9̅% D</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>&lt; 60% F</p>
+            </div>
+          </li>
+        </ul>
       </div>
     </div>
     <div class="section">
       <div class="block">
-        <h2><a name="communication" class="anchor hanchor" href="#communication"><span class="hnumber">10.3</span>&nbsp;<span class="htext">Communication</span></a></h2>
+        <h1><a name="ai-policy" class="anchor hanchor" href="#ai-policy"><span class="hnumber">9</span>&nbsp;<span class="htext">AI Policy</span></a></h1>
+      </div>
+      <div class="block">
+        <p>You are welcome to use AI tools to assist with your learning and problem-solving in this course.</p>
+      </div>
+      <div class="block">
+        <p>I will provide examples of the effective use of AI to enhance learning.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="communication" class="anchor hanchor" href="#communication"><span class="hnumber">10</span>&nbsp;<span class="htext">Communication</span></a></h1>
       </div>
       <div class="block">
         <p>If you have a question whose answer may be of interest to other students, please post it to Discord and make it visible to other students. (You can post anonymously, if desired.)</p>

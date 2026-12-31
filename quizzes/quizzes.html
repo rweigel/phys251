@@ -1,0 +1,776 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>quizzes</title>
+  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%220.9em%22 font-size=%22100%22&gt;📖&lt;/text&gt;&lt;/svg&gt;">
+  <style>
+    #toc>ol ol {
+      display: none
+    }
+
+    body {
+      background-image: url("https://rweigel.github.io/biedit/biedit/ui/img/paper.png")
+    }
+
+    .body {
+      display: flex;
+      min-width: 50%;
+      max-height: 100%;
+      position: absolute;
+      background-image: url("https://rweigel.github.io/biedit/biedit/ui/img/paper.png");
+    }
+
+    #toc {
+      flex: 0 1 auto;
+      margin-top: 0em;
+      margin-right: 1em;
+      max-width: 12em;
+      overflow: hidden auto;
+    }
+
+    #toc .toctext {
+      color: darkblue;
+    }
+
+    #toc .toctext-empty {
+      min-width: 1em;
+      border-bottom: 1px solid blue;
+    }
+
+    #toc ol {
+      margin: 0.25em 0em 0em 0.5em;
+      list-style-type: decimal;
+      padding-inline-start: 1em;
+    }
+
+    #toc a {
+      text-decoration: none;
+    }
+
+    #display {
+      flex: 1 1 80%;
+      overflow: hidden auto;
+      overflow-wrap: break-word;
+    }
+
+    #display .abstract {
+      text-align: center;
+      font-size: 100%;
+      font-weight: bold;
+      color: black;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display .title {
+      text-align: center;
+      font-size: 150%;
+      font-weight: bold;
+      color: black;
+      margin-top: 0.2em;
+      margin-bottom: 0.2em;
+    }
+
+    #display .subtitle {
+      text-align: center;
+      font-size: 120%;
+      font-weight: bold;
+      color: black;
+      margin-top: 0.2em;
+    }
+
+    #display .date {
+      text-align: right;
+      color: black;
+    }
+
+    #display .block {
+      display: flex;
+      flex: 1 1 auto;
+    }
+
+    #display .block>.comment {
+      display: none;
+    }
+
+    #display .hr {
+      width: 100%;
+      height: 1px;
+      display: block;
+      margin: 0.5em;
+      border-top: 1px solid black;
+    }
+
+    #display a {
+      text-decoration-line: none;
+      text-decoration-color: black;
+      color: darkblue;
+    }
+
+    #display a.broken-internal-link {
+      text-decoration-line: underline;
+      text-decoration-style: wavy;
+      text-underline-offset: 2px;
+      text-decoration-color: red;
+    }
+
+    #display span.broken-internal-link {
+      font-size: 0.75em;
+      color: red;
+    }
+
+    #display a:focus-visible {
+      outline: none;
+      background-color: yellow;
+    }
+
+    #display p {
+      width: 100%;
+      display: block;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display pre {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      width: 100%;
+      text-decoration: none;
+      color: inherit;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display h1 {
+      color: darkblue;
+      border-bottom: 2px solid darkblue;
+    }
+
+    #display h2 {
+      border-bottom: 1px solid black;
+    }
+
+    #display h3 {
+      border-bottom: 1px dotted black;
+    }
+
+    #display img {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      max-width: 100%;
+    }
+
+    figure {
+      display: block;
+      margin-block: 0em;
+      margin-inline: 0px;
+    }
+
+    details>summary {
+      font-weight: bold;
+      position: relative;
+    }
+
+    details>summary::marker {
+      color: transparent;
+    }
+
+    details>summary::-webkit-details-marker {
+      color: transparent;
+    }
+
+    details>summary::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -0.2em;
+      top: 0.5lh;
+      border: solid transparent;
+      border-block-width: 0.3em;
+      border-inline-width: 0.6em 0px;
+      border-inline-start-color: currentcolor;
+      transform: translateY(-50%);
+    }
+
+    details[open]>summary::before {
+      border-width: 0.6em 0.3em 0px;
+      border-color: currentcolor transparent transparent;
+    }
+
+    details {
+      padding-left: 0.5em;
+    }
+
+    details[open] {
+      border: 1px solid black;
+      padding: 0em 0em 0em 0.5em;
+    }
+
+    table {
+      padding: 0px;
+      display: block;
+      width: 100%;
+    }
+
+    table tr {
+      border-top: 1px solid rgb(204, 204, 204);
+      background-color: white;
+      margin: 0px;
+      padding: 0px;
+    }
+
+    table tr:nth-child(2n) {
+      background-color: rgb(248, 248, 248);
+    }
+
+    table tr th {
+      font-weight: bold;
+      border: 1px solid rgb(204, 204, 204);
+      text-align: left;
+      margin: 0px;
+      padding: 6px 13px;
+    }
+
+    table tr td {
+      border: 1px solid rgb(204, 204, 204);
+      text-align: left;
+      margin: 0px;
+      padding: 6px 13px;
+    }
+
+    table tr th :first-child,
+    table tr td :first-child {
+      margin-top: 0px;
+    }
+
+    table tr th :last-child,
+    table tr td :last-child {
+      margin-bottom: 0px;
+    }
+
+    #display code {
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.03);
+      border-radius: 0px;
+      white-space: pre-wrap;
+    }
+
+    #display code~.line-number,
+    .python-run-static>.block>.line-number {
+      margin-top: 3px;
+      margin-right: 3px;
+      user-select: none;
+    }
+
+    .python-run-pre {
+      position: relative;
+      width: 100%;
+    }
+
+    #display .python-run-pre.active,
+    #display .python-run-pre .active {
+      background: transparent;
+    }
+
+    .python-run-static {
+      width: 100%;
+      box-sizing: border-box;
+      cursor: text;
+      padding-left: 0.75em;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      border-left: 3px solid black;
+      background-color: rgba(0, 0, 0, 0.03);
+      font-family: monospace;
+      line-height: 1.25;
+      overflow-x: clip;
+    }
+
+    .python-run-static>.block>code {
+      flex: 1 1 0%;
+      min-width: 0px;
+    }
+
+    .python-run-static>.block>.line-number {
+      margin-inline-start: auto;
+    }
+
+    .python-run-code {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0.5em 0px;
+      padding: 0.25em 2em 0.25em 0.5em;
+      border-width: medium medium medium 3px;
+      border-style: none none none solid;
+      border-color: currentcolor currentcolor currentcolor black;
+      border-image: none;
+      background-color: rgba(0, 0, 0, 0.03);
+      font-family: monospace;
+      font-size: 1em;
+      line-height: 1.25;
+      white-space: pre;
+      overflow-x: auto;
+      resize: none;
+      outline: none;
+    }
+
+    .python-run-code:focus {
+      outline: rgb(45, 122, 45) solid 2px;
+      outline-offset: -1px;
+      background-color: rgba(0, 0, 0, 0.07);
+    }
+
+    .python-run-block {
+      flex-wrap: wrap;
+    }
+
+    .python-run-button {
+      position: absolute;
+      right: 0.2em;
+      bottom: 0.2em;
+      background-color: green;
+      opacity: 0.85;
+      color: white;
+      border-width: medium;
+      border-style: none;
+      border-color: currentcolor;
+      border-image: none;
+      border-radius: 3px;
+      padding: 0.15em 0.6em;
+      cursor: pointer;
+    }
+
+    .python-run-button:disabled {
+      cursor: default;
+      opacity: 0.6;
+    }
+
+    .python-run-output {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 0.25em;
+      font-family: monospace;
+      white-space: pre;
+      overflow-y: auto;
+      resize: none;
+    }
+
+    .python-run-output::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .python-run-output::-webkit-scrollbar-track:vertical {
+      background-color: rgb(240, 240, 240);
+    }
+
+    .python-run-output::-webkit-scrollbar-thumb:vertical {
+      background-color: rgb(136, 136, 136);
+      border-radius: 5px;
+    }
+
+    .block>pre,
+    .python-run-static {
+      min-height: 1lh;
+    }
+
+    #display pre {
+      width: 100%;
+      text-indent: 0.75em;
+      margin: 0.5em 0px;
+      white-space: pre-wrap;
+      border-left: 3px solid black;
+      background-color: rgba(0, 0, 0, 0.03);
+      line-height: 1.25;
+      overflow-x: clip;
+    }
+
+    #display pre code {
+      background-color: rgba(0, 0, 0, 0);
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display pre.language-python {}
+
+    #display li>div {
+      display: flex;
+    }
+
+    #display li {
+      min-height: 1em;
+      width: 100%;
+    }
+
+    #display ul {
+      width: 100%;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      margin-left: 1em;
+      padding-left: 0.35em;
+    }
+
+    #display ul.compact {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ol {
+      width: 100%;
+      margin-left: 1em;
+      padding-left: 0.5em;
+    }
+
+    #display>.section>.block &>ol.compact {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display>.section>.block>ol.loose {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display>.section>.block>ol.compact {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ol.compact p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ol.loose p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ul.compact p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ul.loose p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    .inline-html .block .block-info {
+      display: none;
+    }
+
+    .inline-html {
+      width: 100%;
+    }
+
+    .section>.block ol~.block-info {}
+
+    .section>.block ul~.block-info {}
+
+    .section>.block pre~.block-info {}
+
+    .section>.block code~.block-info {}
+
+    pre .block-info {
+      font-size: 8px;
+      text-align: right;
+      text-indent: 0px;
+    }
+
+    .block-info {
+      text-align: right;
+      width: 24px;
+      font-family: monospace;
+      white-space: pre-line;
+      overflow-wrap: break-word;
+      font-size: 8px;
+      border-top: 1px solid black;
+      border-bottom: 1px solid black;
+      border-right: 1px solid black;
+    }
+
+    .blockquote {
+      width: 100%;
+      display: block;
+      margin: 1em;
+      border: 1px solid black;
+      padding: 1em;
+      border-radius: 0.5em;
+    }
+
+    .inline {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    .latex-underline {
+      text-decoration: underline;
+    }
+
+    .katex {
+      font-size: inherit !important;
+    }
+
+    .katex-display {
+      text-align: center;
+      margin: 0em;
+      font-size: 1em !important;
+    }
+
+    .katex-display.fleqn>.katex {
+      padding-left: 0em;
+      margin: 0em;
+    }
+
+    .katex-warning {
+      border-right: 0.5em solid red;
+    }
+
+    .katex-error-expression {}
+
+    .katex-error-message {
+      color: red;
+    }
+
+    .page-break {
+      break-after: page;
+      width: 100%;
+      font-size: 0px;
+      border-top: 1px dotted black;
+    }
+
+    .solutionsfalse {
+      display: none;
+    }
+
+    .solutionstrue {
+      display: block;
+    }
+
+    @media print {
+      * {
+        overflow: visible !important;
+      }
+
+      details:not([open]) {
+        display: none;
+      }
+
+      .python-run-button {
+        display: none;
+      }
+
+      @page {
+        size: auto;
+        margin: 0.5in 0.75in 0.75in;
+      }
+
+      body,
+      html {
+        margin: 0px;
+        padding: 0px;
+        color: rgb(0, 0, 0);
+        background-color: rgb(255, 255, 255);
+        overflow: auto;
+        display: inline;
+      }
+
+      .page-break {
+        border-top-width: medium;
+        border-top-style: none;
+        border-top-color: currentcolor;
+      }
+
+      .body {
+        display: inline;
+        position: relative;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        width: 100%;
+        margin-block: 0.1em;
+      }
+
+      h1 {
+        font-size: 1.25em;
+        color: black;
+        border-bottom: 2px solid black;
+      }
+
+      h2 {
+        font-size: 1.15em;
+        border-bottom: 1px solid black;
+      }
+
+      h3 {
+        font-size: 1.1em;
+      }
+
+      h4,
+      h5,
+      h6 {
+        font-size: 1.05em;
+      }
+
+      .md-toc {
+        break-inside: avoid;
+        font-size: 14px;
+      }
+
+      pre {
+        break-inside: avoid;
+      }
+
+      p {
+        margin-top: 0.5em;
+        margin-bottom: 0.5em;
+      }
+
+      #toc {
+        display: none;
+        font-size: 100%;
+        margin: 0px;
+        width: 100%;
+        overflow-y: hidden;
+        padding-left: 0px;
+        padding-right: 0px;
+      }
+
+      #display {
+        margin-left: 0em;
+        width: 100%;
+        padding-left: 0px;
+        padding-right: 0px;
+        border-width: medium;
+        border-style: none;
+        border-color: currentcolor;
+        border-image: none;
+        overflow-wrap: break-word;
+      }
+
+      .katex .hide-tail {
+        overflow: hidden !important;
+      }
+
+      .katex {
+        font: 1em / 1.1 KaTeX_Main, "Times New Roman", serif;
+        white-space: nowrap;
+        text-indent: 0px;
+        text-rendering: auto;
+      }
+
+      .katex-display {
+        margin-top: 0px !important;
+        font-size: 1em !important;
+      }
+    }
+  </style>
+  <script>
+    function tocClickListen() {
+      let hs = document.querySelectorAll('#toc > ol ol');
+      let el, ns;
+      for (let i = 0; i < hs.length; i++) {
+        if (hs[i].previousElementSibling) {
+          el = hs[i].previousElementSibling.firstElementChild;
+          if (el.length == 0) {
+            continue;
+          }
+          el.addEventListener('click', event => {
+            ns = event.target.parentNode.nextElementSibling;
+            if (!ns) return;
+            if (ns.style.display === 'none') {
+    ns.style.display = 'block';
+            } else
+            {
+    ns.style.display = 'none';}
+          });
+        }
+      }
+    }
+    if (
+        document.readyState === "complete" ||
+        (document.readyState !== "loading" && 
+          !document.documentElement.doScroll)
+    ) {
+      tocClickListen();
+    } else {
+      document.addEventListener("DOMContentLoaded", tocClickListen);
+    }
+  </script>
+</head>
+
+<body class="body">
+  <div id="toc" style="display: block; min-width: 5em;">
+    <ol>
+      <li>
+        <a href="#quiz-1">
+          <span class="toctext">Quiz 1</span>
+        </a>
+        <ol class="toc" style="display: none;">
+          <li>
+            <a href="#notes">
+              <span class="toctext">Notes</span>
+            </a>
+          </li>
+          <li>
+            <a href="#quiz">
+              <span class="toctext">Quiz</span>
+            </a>
+          </li>
+        </ol>
+      </li>
+    </ol>
+  </div>
+  <div id="display">
+    <div class="section">
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="quiz-1" class="anchor hanchor" href="#quiz-1"><span class="hnumber">1</span>&nbsp;<span class="htext">Quiz 1</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="notes" class="anchor hanchor" href="#notes"><span class="hnumber">1.1</span>&nbsp;<span class="htext">Notes</span></a></h2>
+      </div>
+      <div class="block">
+        <p>Closed book, note, etc. You are expected to know the basic and f-string <code>print()</code> syntax covered in the <a href="notes/print.html"><code>print()</code> Function notes</a> and the operators, functions, attributes, and syntax covered in the <a href="notes/math.html">Basic Math notes</a>.</p>
+      </div>
+      <div class="block">
+        <p>To prepare, print the notes, isolate yourself from distraction, and solve the problems on a separate sheet of paper. Mark the problems you did not get correct. Re-attempt the problems that you did not get correct. After you can solve all of the problems without error, attempt again 24 hours later.</p>
+      </div>
+      <div class="block">
+        <p><strong>Understanding a solution does not mean you can write a solution!</strong> </p>
+      </div>
+      <div class="block">
+        <p>We all convice ourselves the opposite because writing solutions requires much more effort.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="quiz" class="anchor hanchor" href="#quiz"><span class="hnumber">1.2</span>&nbsp;<span class="htext">Quiz</span></a></h2>
+      </div>
+      <div class="block">
+        <p>Administered quiz will be posted here for reference.</p>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

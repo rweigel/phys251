@@ -6,13 +6,15 @@ Subtitle: PHYS 251<br>Spring, 2027
 %https://stearnscenter.gmu.edu/knowledge-center/designing-your-syllabus/
 
 # Course Information
-M, W 10:30 Enterprise 274; First class W Jan 20 last Mon May 3rd
-* **Day and Time**: M/W 10:30 - 11:15 am
+
+* **Day and Time**: M/W 10:30 - 11:45 am
+* **First Class**: Wednesday, January 20th
+* **Last Class** Monday, May 3rd
 * **Location**: Enterprise 274
-* **Instructor**: Bob Weigel ("why-gull") <[rweigel@gmu.edu](mailto:rweigel@gmu.edu)>
-* **Learning Assitant**: Deven Linthicum <[dlinthi@gmu.edu](mailto:dlinthi@gmu.edu)>
-* **Office Hour**: M/W 9:30-10:30 am, 259 Planetary Hall
-* **Course URL**: [http://rweigel.github.io/phys251](http://rweigel.github.io/phys251)
+* **Instructor**: Bob Weigel <[rweigel@gmu.edu](mailto:rweigel@gmu.edu)>
+* **Learning Assistant**: Deven Linthicum <[dlinthi@gmu.edu](mailto:dlinthi@gmu.edu)>
+* **Office Hour**: M/W 9:30-10:30 am, 259 Planetary Hall; also often available on Discord
+* **Course URL**: [http://rweigel.github.io/phys251](http://rweigel.github.io/phys251) (Canvas not used)
 * **Credits**: 3 (Lecture)
 * **Prerequisite**: PHYS 160 or PHYS 170
 
@@ -28,14 +30,14 @@ M, W 10:30 Enterprise 274; First class W Jan 20 last Mon May 3rd
 
 This list will be extended as topics are covered.
 
-* [print](notes/print.html)
-* [math](math/math.html)
+[print](notes/print.html) | [math](notes/math.html)
 
 # Class Schedule and Log
 
-* Monday, March 8th through Wednesday, March 10th: Spring Break
-* Wednesday, May 5th: Final Exam from  10:30 am - 1:15 pm in regular classroom. ([Full final exam schedule](https://registrar.gmu.edu/spring-2027-final-exam-schedule/))
+* First class: Wednesday, January 20th
+* Spring Break: Monday, March 8th through Friday, March 12th
 * Last class: Monday, May 3rd
+* Final exam: Wednesday, May 5th from 10:30 am - 1:15 pm in regular classroom. ([Full final exam schedule](https://registrar.gmu.edu/spring-2027-final-exam-schedule/))
 
 %## Wednesday, April 28th
 
@@ -67,9 +69,10 @@ This list will be extended as topics are covered.
 
 %## Wednesday, March 3rd
 
+```comment
 ## Monday, March 1st
 
-* [Quiz #6](quizzes#quiz-6.html) covering [NumPy](notes/numpy.html)
+* [Quiz #6](quizzes/quizzes.html#quiz-6) covering [NumPy](notes/numpy.html)
 
 ## Wednesday, February 24th
 
@@ -77,7 +80,7 @@ This list will be extended as topics are covered.
 
 ## Monday, February 22nd
 
-* [Quiz #5](quizzes#quiz-5.html) covering [NumPy](notes/numpy.html)
+* [Quiz #5](quizzes/quizzes.html#quiz-5) covering [NumPy](notes/numpy.html)
 
 ## Wednesday, February 17th
 
@@ -85,7 +88,7 @@ This list will be extended as topics are covered.
 
 ## Monday, February 15th
 
-* [Quiz #4](quizzes#quiz-4.html) covering [iteration](notes/iteration.html)
+* [Quiz #4](quizzes/quizzes.html#quiz-4) covering [iteration](notes/iteration.html)
 
 ## Wednesday, February 10th
 
@@ -93,7 +96,7 @@ This list will be extended as topics are covered.
 
 ## Monday, February 8th
 
-* [Quiz #3](quizzes#quiz-3.html) covering [functions](notes/functions.html), [terms](terms.html), and [iteration](notes/iteration.html)
+* [Quiz #3](quizzes/quizzes.html#quiz-3) covering [functions](notes/functions.html), [terms](terms.html), and [iteration](notes/iteration.html)
 
 ## Wednesday, February 3rd
 
@@ -101,16 +104,17 @@ This list will be extended as topics are covered.
 
 ## Monday, February 1st
 
-* [Quiz #2](quizzes#quiz-2.html) covering [operators](notes/operators.html), [if](notes/if.html), and [lists](notes/lists.html). The 20-minute quiz will be at the start of class unless there are questions about the topics covered.
+* [Quiz #2](quizzes/quizzes.html#quiz-2) covering [operators](notes/operators.html), [if](notes/if.html), and [lists](notes/lists.html). The 20-minute quiz will be at the start of class unless there are questions about the topics covered.
 * Cover [functions](notes/functions.html) and [terms](terms.html)
 
 ## Wednesday, January 27th
 
 * Cover [lists](notes/lists.html)
+```
 
 ## Monday, January 25th
 
-* [Quiz #1](quizzes#quiz-1.html) covering [print](notes/print.html) and [math](math/math.html). The 20-minute quiz will be at the start of class unless there are questions about the topics covered.
+* [Quiz #1](quizzes/quizzes.html#quiz-1) covering [print](notes/print.html) and [math](notes/math.html). The 20-minute quiz will be at the start of class unless there are questions about the topics covered.
 * Cover [operators](notes/operators.html) and [if](notes/if.html)
 
 ## Wednesday, January 20th
@@ -120,18 +124,21 @@ This list will be extended as topics are covered.
   * I don't use Canvas. Everything needed for this course is linked to from this page.
   * Cover syllabus (this page)
   * Discord for communication; see email for invite code
+  * Anonymous feedback may be provided in [a Google Doc](https://docs.google.com/document/d/1UT8FGnJPvE87VWi5o9PjKZTD6IWPMtnENjgJ0ct0-Rs/_remove_). You must remove the `\_remove\_` in the URL to see this document. Open in Incognito Mode if you want to be anonymous.
   * Installing [Spyder Interactive Development Environment (IDE)](https://www.spyder-ide.org/download), which comes with a Python interpreter. Later, I will show you how to install additional Python packages.
 * Discussion of email question ("LLMs can produce software programs 10x faster and 10x better than humans. Why should we learn to program?")
 
-% 1. The question is similar to "most working engineers don't use calculus, why should they take three semesters of calculus in college?"
-% 2. I don't know the future
-% 3. Programers use compilers but don't know how they work
-% 4. When I manage students, I have to review their code. With AI, it is if I have 10 students. I don't have time to understand everything they did. 
-% 5. If I give two people a programming task, the ones with programming experience write better prompts and get better results. They know what can be done and how to ask for it.
+```comment
 
-% In summary, I don't know. I do know this:
-% * If I give traditional homeworks, the majority of students will use AI and not learn much. 80% of them will claim the used AI "a little".
-% * I don't know how having only quizzes and no homeworks will affect learning.
+   1. The question is similar to "most working engineers don't use calculus, why should they take three semesters of calculus in college?"
+   2. I don't know the future
+   3. Programers use compilers but don't know how they work
+   4. When I manage students, I have to review their code. With AI, it is if I have 10 students. I don't have time to understand everything they did. 
+   5. If I give two people a programming task, the ones with programming experience write better prompts and get better results. They know what can be done and how to ask for it.
+
+   In summary, I don't know. I do know this:
+   * If I give traditional homeworks, the majority of students will use AI and not learn much. 80% of them will claim the used AI "a little".
+   * I don't know how having only quizzes and no homeworks will affect learning.
 
 * Study notes --
   Humans tend to study inefficiently:
@@ -144,34 +151,19 @@ This list will be extended as topics are covered.
   * Schedule isolated time from distractions
   * Use spaced repetition
   * Work on problems with other students when unmotivated.
+```
 
 * Cover [print](notes/print.html) and [math](math/math.html)
 
-# Draft Schedule
+# Topics Covered
 
 The first four weeks of this course involve learning the core Python programming features that are needed to numerically solve physical problems and perform basic data analysis.
 
-The remainder of the class involves solving writing programs to numerically solve problems encountered in a first-year undergraduate physics course (mechanics).
+The remainder of the class involves solving problems by writing programs to numerically solve problems encountered in a first-year undergraduate physics course (mechanics).
 
-Some of the problems that you will solve will have analytic solutions while others will not and a numerical method is needed to solve them. Only two numerical techniques are covered: numerical integration and numerical solutions to differential equations.
+Some of the problems that you will solve will have analytic solutions while others will not and a numerical method is needed to solve them. At least two numerical techniques are covered: numerical integration and numerical solutions to differential equations.
 
 The number of methods and the number of topics covered in this course is intentionally not large; an emphasis is placed on mastery and a deep understanding of fundamentals. A significant emphasis is placed on developing an intuition for how to develop a program for different types of problems, how to determine if the numerical solution is sensible, and how to predict features of the expected solution to a problem based on physical reasoning and theory.
-
-* Week 1: Overview, introduction, and software; assignment and arrays
-* Week 2: Control statements and 1-D iteration
-* Week 3: Matrices and iteration in 2-D
-* Week 4: Numerical integration applied to work and kinematics
-* Week 5: Introduction to numerical solutions of rate-of-change problems
-* Week 6: Solving kinematic equations in 1-D
-* Week 7: Midterm and Midterm review
-* Week 8: Solving kinematic equations in 2-D
-* Week 9: Solving 1-D harmonic oscillator problems
-* Week 9: Solving 1-D harmonic oscillator problems
-* Week 10: Collisions in 1-D
-* Week 11: Collisions in 1-D
-* Week 12: Interpolation in 1- and 2-D
-* Week 13: Streamlines and field lines
-* Week 14: Synthesis problem or reading/writing ASCII files
 
 # Motivation and Learning Outcomes
 
@@ -195,59 +187,49 @@ The number of methods and the number of topics covered in this course is intenti
 
 * To develop and analyze the results of numerical experiments of physical systems.
 
-# Feedback
-
-Anonymous feedback may be provided in [a Google Doc](https://docs.google.com/document/d/1UT8FGnJPvE87VWi5o9PjKZTD6IWPMtnENjgJ0ct0-Rs/_remove_). You must remove the `_remove_` in the URL to see this document. Open in Incognito Mode if you want to be anonymous.
-
 # Methods of Instruction
 
-* In-class time will be approximately 50% lecture/demonstration and 50% in-class discussion.
-* I usually have you do a reading and solve a basic problem on a new topic before I discuss it in class. I find content that I present "sticks" if students have experimented with the concepts before I discuss them.
-* You will be asked to participate in class discussions during class and on Discord. Talking and writing about statistics will help you understand statistics.
-* Homework assignments will be approximately 50% hand-written and 50% programs. I will ask students to present their solutions during class and for others to comment.
-* After the midterm, students will propose a project, and part of each subsequent homework assignment will be an additional analysis related to your project. The required analysis will be based on what you propose and ideas that are generated when you give a brief ($\sim$5--minute) update on your progress.
+* In-class time will be approximately 30% lecture/demonstration and 70% in-class discussion and whiteboard work.
 
-> This instruction style, including how homework questions are written, is sometimes difficult and frustrating for one or two students per semester. Please feel free to meet with me if this is the case.
+* No homework will be assigned.
 
-%* I give detailed solutions to homework problems. However, I will not always be able to provide detailed feedback or identify many errors in your code. I will discuss general types of issues that I observed on the homework problems during class.
-
-%I may ask you to meet with me to explain your reasoning on your homework. I will comment on your how you solved the problem and how you presented your results. Like ordinary writing, they can always be improved. I want you to leave this class knowing how a working scientist organizes analyses and presents results.
+* Quizzes will be given weekly. They will be based on the material covered in class. The problems will be similar in scope and difficulty as the in-class problems.
 
 # Textbook
 
 There is not a single textbook that covers all of the material in this course. I will provide hand--outs or links to references for each topic covered.
 
+For basic python syntax,
+* [Think Python](https://greenteapress.com/thinkpython2/thinkpython2.pdf) (book)
+* [Real Python](https://realpython.com/) (web only)
+* [W3 Schools](https://www.w3schools.com/python/) (web only)
+
 # Evaluation
 
-# Course-Specific Policies
+* Quizzes will account for 70% of the course grade.
+* Final exam will account for 30% of the course grade.
 
-## Collaboration
+Grading scale:
 
-Students may collaborate on homework. However, they may not turn in identical solutions. I expect you to work out a solution in your own way and in your own style first and then collaborate with students to check your results and modify your solutions as needed.
+* \> 96% A+
+* 93--96% A
+* 90--92.9̅% A-
+* 87--89.9̅% B+
+* 83--86.9̅% B
+* 80--82.9̅% B-
+* 77--79.9̅% C+
+* 73--76.9̅% C
+* 70--72.9̅% C-
+* 60--69.9̅% D
+* < 60% F
 
-## AI and Other Resources on Homework Solutions
+# AI Policy
 
-You may use any resource, including AI, for your homework solutions.
+You are welcome to use AI tools to assist with your learning and problem-solving in this course.
 
-**Recommendations**
+I will provide examples of the effective use of AI to enhance learning.
 
-1. Try to solve the problem first with as little assistance as possible, ideally only looking up the definitions of functions. You will never get good at crosswords or Sodoku if you look up each answer with little thought. Be Vigilant!
-
-2. If you use AI to review your code, keep track of the corrections it makes. Try to come up with an explanation on your own for why its method is better. Be Vigilant!
-
-**Requirements**
-
-1. Document specifically where you used AI or another resource.
-
-   Example (in class)
-
-2. Understand every line of analysis code you submit$^*$. If I see advanced programming techniques that I suspect that you don't understand, I will deduct points ask you in person to explain the technique during my office hour if you feel that you did not understand the technique. If I am satisfied that you understand the code, I will remove the deduction.
-
-   $^*$ An exception is plotting code.
-
-   Example (in class)
-
-## Communication
+# Communication
 
 If you have a question whose answer may be of interest to other students, please post it to Discord and make it visible to other students. (You can post anonymously, if desired.)
 
