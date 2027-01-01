@@ -1,0 +1,1136 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Terminology</title>
+  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%220.9em%22 font-size=%22100%22&gt;📖&lt;/text&gt;&lt;/svg&gt;">
+  <link id="hljs-css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css">
+  <style>
+    #toc>ol ol {
+      display: none
+    }
+
+    body {
+      background-image: url("https://rweigel.github.io/biedit/biedit/ui/img/paper.png")
+    }
+
+    .body {
+      display: flex;
+      min-width: 50%;
+      max-height: 100%;
+      position: absolute;
+      background-image: url("https://rweigel.github.io/biedit/biedit/ui/img/paper.png");
+    }
+
+    #toc {
+      flex: 0 1 auto;
+      margin-top: 0em;
+      margin-right: 1em;
+      max-width: 12em;
+      overflow: hidden auto;
+    }
+
+    #toc .toctext {
+      color: darkblue;
+    }
+
+    #toc .toctext-empty {
+      min-width: 1em;
+      border-bottom: 1px solid blue;
+    }
+
+    #toc ol {
+      margin: 0.25em 0em 0em 0.5em;
+      list-style-type: decimal;
+      padding-inline-start: 1em;
+    }
+
+    #toc a {
+      text-decoration: none;
+    }
+
+    #display {
+      flex: 1 1 80%;
+      overflow: hidden auto;
+      overflow-wrap: break-word;
+    }
+
+    #display .abstract {
+      text-align: center;
+      font-size: 100%;
+      font-weight: bold;
+      color: black;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display .title {
+      text-align: center;
+      font-size: 150%;
+      font-weight: bold;
+      color: black;
+      margin-top: 0.2em;
+      margin-bottom: 0.2em;
+    }
+
+    #display .subtitle {
+      text-align: center;
+      font-size: 120%;
+      font-weight: bold;
+      color: black;
+      margin-top: 0.2em;
+    }
+
+    #display .date {
+      text-align: right;
+      color: black;
+    }
+
+    #display .block {
+      display: flex;
+      flex: 1 1 auto;
+    }
+
+    #display .block>.comment {
+      display: none;
+    }
+
+    #display .hr {
+      width: 100%;
+      height: 1px;
+      display: block;
+      margin: 0.5em;
+      border-top: 1px solid black;
+    }
+
+    #display a {
+      text-decoration-line: none;
+      text-decoration-color: black;
+      color: darkblue;
+    }
+
+    #display a.broken-internal-link {
+      text-decoration-line: underline;
+      text-decoration-style: wavy;
+      text-underline-offset: 2px;
+      text-decoration-color: red;
+    }
+
+    #display span.broken-internal-link {
+      font-size: 0.75em;
+      color: red;
+    }
+
+    #display a:focus-visible {
+      outline: none;
+      background-color: yellow;
+    }
+
+    #display p {
+      width: 100%;
+      display: block;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display pre {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      width: 100%;
+      text-decoration: none;
+      color: inherit;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display h1 {
+      color: darkblue;
+      border-bottom: 2px solid darkblue;
+    }
+
+    #display h2 {
+      border-bottom: 1px solid black;
+    }
+
+    #display h3 {
+      border-bottom: 1px dotted black;
+    }
+
+    #display img {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      max-width: 100%;
+    }
+
+    figure {
+      display: block;
+      margin-block: 0em;
+      margin-inline: 0px;
+    }
+
+    details>summary {
+      font-weight: bold;
+      position: relative;
+    }
+
+    details>summary::marker {
+      color: transparent;
+    }
+
+    details>summary::-webkit-details-marker {
+      color: transparent;
+    }
+
+    details>summary::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -0.2em;
+      top: 0.5lh;
+      border: solid transparent;
+      border-block-width: 0.3em;
+      border-inline-width: 0.6em 0px;
+      border-inline-start-color: currentcolor;
+      transform: translateY(-50%);
+    }
+
+    details[open]>summary::before {
+      border-width: 0.6em 0.3em 0px;
+      border-color: currentcolor transparent transparent;
+    }
+
+    details {
+      padding-left: 0.5em;
+    }
+
+    details[open] {
+      border: 1px solid black;
+      padding: 0em 0em 0em 0.5em;
+    }
+
+    table {
+      padding: 0px;
+      display: block;
+      width: 100%;
+    }
+
+    table tr {
+      border-top: 1px solid rgb(204, 204, 204);
+      background-color: white;
+      margin: 0px;
+      padding: 0px;
+    }
+
+    table tr:nth-child(2n) {
+      background-color: rgb(248, 248, 248);
+    }
+
+    table tr th {
+      font-weight: bold;
+      border: 1px solid rgb(204, 204, 204);
+      text-align: left;
+      margin: 0px;
+      padding: 6px 13px;
+    }
+
+    table tr td {
+      border: 1px solid rgb(204, 204, 204);
+      text-align: left;
+      margin: 0px;
+      padding: 6px 13px;
+    }
+
+    table tr th :first-child,
+    table tr td :first-child {
+      margin-top: 0px;
+    }
+
+    table tr th :last-child,
+    table tr td :last-child {
+      margin-bottom: 0px;
+    }
+
+    #display code {
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.03);
+      border-radius: 0px;
+      white-space: pre-wrap;
+    }
+
+    #display code~.line-number,
+    .python-run-static>.block>.line-number {
+      margin-top: 3px;
+      margin-right: 3px;
+      user-select: none;
+    }
+
+    .python-run-pre {
+      position: relative;
+      width: 100%;
+    }
+
+    #display .python-run-pre.active,
+    #display .python-run-pre .active {
+      background: transparent;
+    }
+
+    .python-run-static {
+      width: 100%;
+      box-sizing: border-box;
+      cursor: text;
+      padding-left: 0.75em;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      border-left: 3px solid black;
+      background-color: rgba(0, 0, 0, 0.03);
+      font-family: monospace;
+      line-height: 1.25;
+      overflow-x: clip;
+    }
+
+    .python-run-static>.block>code {
+      flex: 1 1 0%;
+      min-width: 0px;
+    }
+
+    .python-run-static>.block>.line-number {
+      margin-inline-start: auto;
+    }
+
+    .python-run-code {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0.5em 0px;
+      padding: 0.25em 2em 0.25em 0.5em;
+      border-width: medium medium medium 3px;
+      border-style: none none none solid;
+      border-color: currentcolor currentcolor currentcolor black;
+      border-image: none;
+      background-color: rgba(0, 0, 0, 0.03);
+      font-family: monospace;
+      font-size: 1em;
+      line-height: 1.25;
+      white-space: pre;
+      overflow-x: auto;
+      resize: none;
+      outline: none;
+    }
+
+    .python-run-code:focus {
+      outline: rgb(45, 122, 45) solid 2px;
+      outline-offset: -1px;
+      background-color: rgba(0, 0, 0, 0.07);
+    }
+
+    .python-run-block {
+      flex-wrap: wrap;
+    }
+
+    .python-run-button {
+      position: absolute;
+      right: 0.2em;
+      bottom: 0.2em;
+      box-sizing: border-box;
+      width: 1.75em;
+      height: 1.75em;
+      background-color: rgba(0, 0, 0, 0.55);
+      color: white;
+      border-width: medium;
+      border-style: none;
+      border-color: currentcolor;
+      border-image: none;
+      border-radius: 50%;
+      padding: 0px;
+      overflow: hidden;
+      text-align: start;
+      text-indent: 100%;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .python-run-button::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-block: 0.35em solid transparent;
+      border-left: 0.6em solid;
+      transform: translate(-33.333%, -50%);
+    }
+
+    .python-run-button:disabled {
+      cursor: default;
+      opacity: 0.6;
+    }
+
+    .python-run-output {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 0.25em;
+      font-family: monospace;
+      white-space: pre;
+      overflow-y: auto;
+      resize: none;
+    }
+
+    .python-run-output::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .python-run-output::-webkit-scrollbar-track:vertical {
+      background-color: rgb(240, 240, 240);
+    }
+
+    .python-run-output::-webkit-scrollbar-thumb:vertical {
+      background-color: rgb(136, 136, 136);
+      border-radius: 5px;
+    }
+
+    .block>pre,
+    .python-run-static {
+      min-height: 1lh;
+    }
+
+    #display pre {
+      width: 100%;
+      text-indent: 0.75em;
+      margin: 0.5em 0px;
+      white-space: pre-wrap;
+      border-left: 3px solid black;
+      background-color: rgba(0, 0, 0, 0.03);
+      line-height: 1.25;
+      overflow-x: clip;
+    }
+
+    #display pre code {
+      background-color: rgba(0, 0, 0, 0);
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display pre.language-python {}
+
+    #display li>div {
+      display: flex;
+    }
+
+    #display li {
+      min-height: 1em;
+      width: 100%;
+    }
+
+    #display ul {
+      width: 100%;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      margin-left: 1em;
+      padding-left: 0.35em;
+    }
+
+    #display ul.compact {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ol {
+      width: 100%;
+      margin-left: 1em;
+      padding-left: 0.5em;
+    }
+
+    #display>.section>.block &>ol.compact {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display>.section>.block>ol.loose {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display>.section>.block>ol.compact {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ol.compact p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ol.loose p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ul.compact p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ul.loose p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    .inline-html .block .block-info {
+      display: none;
+    }
+
+    .inline-html {
+      width: 100%;
+    }
+
+    .section>.block ol~.block-info {}
+
+    .section>.block ul~.block-info {}
+
+    .section>.block pre~.block-info {}
+
+    .section>.block code~.block-info {}
+
+    pre .block-info {
+      font-size: 8px;
+      text-align: right;
+      text-indent: 0px;
+    }
+
+    .block-info {
+      text-align: right;
+      width: 24px;
+      font-family: monospace;
+      white-space: pre-line;
+      overflow-wrap: break-word;
+      font-size: 8px;
+      border-top: 1px solid black;
+      border-bottom: 1px solid black;
+      border-right: 1px solid black;
+    }
+
+    .blockquote {
+      width: 100%;
+      display: block;
+      margin: 1em;
+      border: 1px solid black;
+      padding: 1em;
+      border-radius: 0.5em;
+    }
+
+    .inline {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    .latex-underline {
+      text-decoration: underline;
+    }
+
+    .katex {
+      font-size: inherit !important;
+    }
+
+    .katex-display {
+      text-align: center;
+      margin: 0em;
+      font-size: 1em !important;
+    }
+
+    .katex-display.fleqn>.katex {
+      padding-left: 0em;
+      margin: 0em;
+    }
+
+    .katex-warning {
+      border-right: 0.5em solid red;
+    }
+
+    .katex-error-expression {}
+
+    .katex-error-message {
+      color: red;
+    }
+
+    .page-break {
+      break-after: page;
+      width: 100%;
+      font-size: 0px;
+      border-top: 1px dotted black;
+    }
+
+    .solutionsfalse {
+      display: none;
+    }
+
+    .solutionstrue {
+      display: block;
+    }
+
+    @media print {
+      * {
+        overflow: visible !important;
+      }
+
+      details:not([open]) {
+        display: none;
+      }
+
+      .python-run-button {
+        display: none;
+      }
+
+      @page {
+        size: auto;
+        margin: 0.5in 0.75in 0.75in;
+      }
+
+      body,
+      html {
+        margin: 0px;
+        padding: 0px;
+        color: rgb(0, 0, 0);
+        background-color: rgb(255, 255, 255);
+        overflow: auto;
+        display: inline;
+      }
+
+      .page-break {
+        border-top-width: medium;
+        border-top-style: none;
+        border-top-color: currentcolor;
+      }
+
+      .body {
+        display: inline;
+        position: relative;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        width: 100%;
+        margin-block: 0.1em;
+      }
+
+      h1 {
+        font-size: 1.25em;
+        color: black;
+        border-bottom: 2px solid black;
+      }
+
+      h2 {
+        font-size: 1.15em;
+        border-bottom: 1px solid black;
+      }
+
+      h3 {
+        font-size: 1.1em;
+      }
+
+      h4,
+      h5,
+      h6 {
+        font-size: 1.05em;
+      }
+
+      .md-toc {
+        break-inside: avoid;
+        font-size: 14px;
+      }
+
+      pre {
+        break-inside: avoid;
+      }
+
+      p {
+        margin-top: 0.5em;
+        margin-bottom: 0.5em;
+      }
+
+      #toc {
+        display: none;
+        font-size: 100%;
+        margin: 0px;
+        width: 100%;
+        overflow-y: hidden;
+        padding-left: 0px;
+        padding-right: 0px;
+      }
+
+      #display {
+        margin-left: 0em;
+        width: 100%;
+        padding-left: 0px;
+        padding-right: 0px;
+        border-width: medium;
+        border-style: none;
+        border-color: currentcolor;
+        border-image: none;
+        overflow-wrap: break-word;
+      }
+
+      .katex .hide-tail {
+        overflow: hidden !important;
+      }
+
+      .katex {
+        font: 1em / 1.1 KaTeX_Main, "Times New Roman", serif;
+        white-space: nowrap;
+        text-indent: 0px;
+        text-rendering: auto;
+      }
+
+      .katex-display {
+        margin-top: 0px !important;
+        font-size: 1em !important;
+      }
+    }
+  </style>
+  <script>
+    function tocClickListen() {
+      let hs = document.querySelectorAll('#toc > ol ol');
+      let el, ns;
+      for (let i = 0; i < hs.length; i++) {
+        if (hs[i].previousElementSibling) {
+          el = hs[i].previousElementSibling.firstElementChild;
+          if (el.length == 0) {
+            continue;
+          }
+          el.addEventListener('click', event => {
+            ns = event.target.parentNode.nextElementSibling;
+            if (!ns) return;
+            if (ns.style.display === 'none') {
+    ns.style.display = 'block';
+            } else
+            {
+    ns.style.display = 'none';}
+          });
+        }
+      }
+    }
+    if (
+        document.readyState === "complete" ||
+        (document.readyState !== "loading" && 
+          !document.documentElement.doScroll)
+    ) {
+      tocClickListen();
+    } else {
+      document.addEventListener("DOMContentLoaded", tocClickListen);
+    }
+  </script>
+</head>
+
+<body class="body">
+  <div id="toc" style="min-width: 5em;">
+    <ol>
+      <li>
+        <a href="#assignment">
+          <span class="toctext">Assignment</span>
+        </a>
+      </li>
+      <li>
+        <a href="#comment">
+          <span class="toctext">Comment</span>
+        </a>
+      </li>
+      <li>
+        <a href="#string">
+          <span class="toctext">String</span>
+        </a>
+      </li>
+      <li>
+        <a href="#character">
+          <span class="toctext">Character</span>
+        </a>
+      </li>
+      <li>
+        <a href="#command-line">
+          <span class="toctext">Command Line</span>
+        </a>
+      </li>
+      <li>
+        <a href="#interpreter">
+          <span class="toctext">Interpreter</span>
+        </a>
+      </li>
+      <li>
+        <a href="#interactive-development-environment-ide">
+          <span class="toctext">Interactive Development Environment (IDE)</span>
+        </a>
+      </li>
+      <li>
+        <a href="#terminal-console">
+          <span class="toctext">Terminal/Console</span>
+        </a>
+      </li>
+      <li>
+        <a href="#standard-out">
+          <span class="toctext">Standard Out</span>
+        </a>
+      </li>
+      <li>
+        <a href="#data-type">
+          <span class="toctext">Data Type</span>
+        </a>
+      </li>
+      <li>
+        <a href="#data-structure">
+          <span class="toctext">Data Structure</span>
+        </a>
+      </li>
+      <li>
+        <a href="#list">
+          <span class="toctext">List</span>
+        </a>
+      </li>
+      <li>
+        <a href="#tuple">
+          <span class="toctext">Tuple</span>
+        </a>
+      </li>
+      <li>
+        <a href="#dict">
+          <span class="toctext">Dict</span>
+        </a>
+      </li>
+      <li>
+        <a href="#class">
+          <span class="toctext">Class</span>
+        </a>
+      </li>
+      <li>
+        <a href="#variable">
+          <span class="toctext">Variable</span>
+        </a>
+      </li>
+      <li>
+        <a href="#function">
+          <span class="toctext">Function</span>
+        </a>
+      </li>
+      <li>
+        <a href="#methods">
+          <span class="toctext">Methods</span>
+        </a>
+      </li>
+      <li>
+        <a href="#modules">
+          <span class="toctext">Modules</span>
+        </a>
+      </li>
+      <li>
+        <a href="#objects">
+          <span class="toctext">Objects</span>
+        </a>
+      </li>
+      <li>
+        <a href="#attributes">
+          <span class="toctext">Attributes</span>
+        </a>
+      </li>
+    </ol>
+  </div>
+  <div id="display">
+    <div class="section">
+      <div class="block">
+        <p class="title">Terminology</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="assignment" class="anchor hanchor" href="#assignment"><span class="hnumber">1</span>&nbsp;<span class="htext">Assignment</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="comment" class="anchor hanchor" href="#comment"><span class="hnumber">2</span>&nbsp;<span class="htext">Comment</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="string" class="anchor hanchor" href="#string"><span class="hnumber">3</span>&nbsp;<span class="htext">String</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="character" class="anchor hanchor" href="#character"><span class="hnumber">4</span>&nbsp;<span class="htext">Character</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="command-line" class="anchor hanchor" href="#command-line"><span class="hnumber">5</span>&nbsp;<span class="htext">Command Line</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="interpreter" class="anchor hanchor" href="#interpreter"><span class="hnumber">6</span>&nbsp;<span class="htext">Interpreter</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="interactive-development-environment-ide" class="anchor hanchor" href="#interactive-development-environment-ide"><span class="hnumber">7</span>&nbsp;<span class="htext">Interactive Development Environment (IDE)</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="terminal-console" class="anchor hanchor" href="#terminal-console"><span class="hnumber">8</span>&nbsp;<span class="htext">Terminal/Console</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="standard-out" class="anchor hanchor" href="#standard-out"><span class="hnumber">9</span>&nbsp;<span class="htext">Standard Out</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="data-type" class="anchor hanchor" href="#data-type"><span class="hnumber">10</span>&nbsp;<span class="htext">Data Type</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="data-structure" class="anchor hanchor" href="#data-structure"><span class="hnumber">11</span>&nbsp;<span class="htext">Data Structure</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="list" class="anchor hanchor" href="#list"><span class="hnumber">12</span>&nbsp;<span class="htext">List</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="tuple" class="anchor hanchor" href="#tuple"><span class="hnumber">13</span>&nbsp;<span class="htext">Tuple</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="dict" class="anchor hanchor" href="#dict"><span class="hnumber">14</span>&nbsp;<span class="htext">Dict</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="class" class="anchor hanchor" href="#class"><span class="hnumber">15</span>&nbsp;<span class="htext">Class</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="variable" class="anchor hanchor" href="#variable"><span class="hnumber">16</span>&nbsp;<span class="htext">Variable</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="function" class="anchor hanchor" href="#function"><span class="hnumber">17</span>&nbsp;<span class="htext">Function</span></a></h1>
+      </div>
+      <div class="block">
+        <p>Take arguments and keyword arguments and possibly return a value.</p>
+      </div>
+      <div class="block">
+        <p>In programs, one often assigns values to variables.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>a = <span class="hljs-number">2</span></code></div><div class="block"><code>b = <span class="hljs-number">3</span></code></div><div class="block"><code>c = a*b </code></div></pre>
+      </div>
+      <div class="block">
+        <p>Technically, <code>a=2</code> means</p>
+      </div>
+      <div class="block">
+        <div class="blockquote">
+          <p>The value of 2 is assigned to the variable named <code>a</code></p>
+        </div>
+      </div>
+      <div class="block">
+        <p>or</p>
+      </div>
+      <div class="block">
+        <div class="blockquote">
+          <p>The variable named <code>a</code> was set to 2</p>
+        </div>
+      </div>
+      <div class="block">
+        <p>and <strong>not</strong></p>
+      </div>
+      <div class="block">
+        <div class="blockquote">
+          <p><code>a</code> equals 2</p>
+        </div>
+      </div>
+      <div class="block">
+        <p>To see why “<code>a</code> equals 2” is not correct, consider</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>a = <span class="hljs-number">1</span></code></div><div class="block"><code>a = a + <span class="hljs-number">1</span></code></div></pre>
+      </div>
+      <div class="block">
+        <p>If one uses algebra on the last line, you will conclude <code>0 = 1</code>!</p>
+      </div>
+      <div class="block">
+        <p>See also</p>
+      </div>
+      <div class="block">
+        <ul class="compact">
+          <li>
+            <div class="block">
+              <p><a href="https://wizardforcel.gitbooks.io/sicp-in-python/content/2.html">Section 1.2.4 of Structure and Interpretation of Computer Programs</a></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="methods" class="anchor hanchor" href="#methods"><span class="hnumber">18</span>&nbsp;<span class="htext">Methods</span></a></h1>
+      </div>
+      <div class="block">
+        <p>A <strong>method</strong> is an operation that applies to a certain data structure. It has similarities to <strong>functions</strong>, but the syntax is slightly different:</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>L = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]</code></div><div class="block"><code>L.append(<span class="hljs-number">99</span>) <span class="hljs-comment"># Append the value 99 to list L.</span></code></div><div class="block"><code>print(L) <span class="hljs-comment"># [1, 2, 99]</span></code></div></pre>
+      </div>
+      <div class="block">
+        <p>The inputs to the operation of <code>append</code> are the list <code>L</code> and the number <code>99</code>. In the above example, the output of the operation of <code>L.append(99)</code> is ignored (because it is not assigned to a variable). The output of the operation can be thought of as the modified version of <code>L</code>.</p>
+      </div>
+      <div class="block">
+        <p>The output of a method operation can be assigned to a variable, but often it is not useful</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>L = [<span class="hljs-number">1</span>,<span class="hljs-number">2</span>]</code></div><div class="block"><code>x = L.append(<span class="hljs-number">99</span>) <span class="hljs-comment"># Append the value 99 to list L.</span></code></div><div class="block"><code>print(L) [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">99</span>]</code></div><div class="block"><code>print(<span class="hljs-built_in">type</span>(x)) <span class="hljs-comment"># NoneType</span></code></div></pre>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="modules" class="anchor hanchor" href="#modules"><span class="hnumber">19</span>&nbsp;<span class="htext">Modules</span></a></h1>
+      </div>
+      <div class="block">
+        <p>A <strong>module</strong> is a collection of <strong>functions</strong>. In an advanced command line interface such as IPython or Spyder, <em marker="_">tab completion</em> can be used to list all of the functions available in a module (e.g., by entering <code>math.</code> and then pressing the <code>TAB</code> key.).</p>
+      </div>
+      <div class="block">
+        <p>There are two ways to import the functions in the module. The standard method is to use <code>import MODULENAME</code> as in</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-comment"># Recommended method 1.</span></code></div><div class="block"><code><span class="hljs-keyword">import</span> math <span class="hljs-comment"># Import the math module</span></code></div><div class="block"><code>print(math.log10(<span class="hljs-number">100</span>)) <span class="hljs-comment"># 2.0</span></code></div></pre>
+      </div>
+      <div class="block">
+        <p>One advantage of this approach is that you know which module a function being used is from, which makes looking up documentation easier. One disadvantage is that the name of a basic function must be preceded by the name of the module, which makes the code longer.</p>
+      </div>
+      <div class="block">
+        <p>To avoid having to prefix functions in the math module by <code>math</code>, one can import the functions that will be used using <code>from math import</code> as in</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-comment"># Recommended method 2.</span></code><div class="line-number">1</div></div><div class="block"><code><span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> log10 <span class="hljs-comment"># Import the log10 function</span></code><div class="line-number">2</div></div><div class="block"><code><span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> sin   <span class="hljs-comment"># Import the sin function</span></code><div class="line-number">3</div></div><div class="block"><code>print(log10(<span class="hljs-number">100</span>)) <span class="hljs-comment"># 2.0</span></code><div class="line-number">4</div></div><div class="block"><code>print(sin(<span class="hljs-number">0</span>)) <span class="hljs-comment"># 0.0</span></code><div class="line-number">5</div></div></pre>
+      </div>
+      <div class="block">
+        <p>All of the functions and attributes of a module can be imported using <code>*</code>:</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-comment"># Not recommended</span></code></div><div class="block"><code><span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> *</code></div><div class="block"><code>print(log10(<span class="hljs-number">100</span>)) <span class="hljs-comment"># 2.0</span></code></div><div class="block"><code>print(sin(<span class="hljs-number">0</span>)) <span class="hljs-comment"># 0.0</span></code></div></pre>
+      </div>
+      <div class="block">
+        <p>The disadvantage of this approach is that you may have defined a variable with the same name as an attribute or function in the <code>math</code> module. This is called a <strong>name collision</strong> or <strong>name conflict</strong>. The problem with the following program is that a reader may see the first import statement, scan down to the last line and expect <code>print(e)</code> to display <code>2.718281828459045</code> because they did not see that <code>e</code> was redefined. For example</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-comment"># Not recommended; example of where import * can</span></code><div class="line-number">1</div></div><div class="block"><code><span class="hljs-comment"># create confusion.</span></code><div class="line-number">2</div></div><div class="block"><code><span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> *</code><div class="line-number">3</div></div><div class="block"><code><span class="hljs-comment"># Print the value of e from the math module</span></code><div class="line-number">4</div></div><div class="block"><code>print(e) <span class="hljs-comment"># 2.718281828459045</span></code><div class="line-number">5</div></div><div class="block"><code></code><div class="line-number">6</div></div><div class="block"><code><span class="hljs-comment"># ... many lines of code later</span></code><div class="line-number">7</div></div><div class="block"><code></code><div class="line-number">8</div></div><div class="block"><code><span class="hljs-comment"># User-defined variable replaces math module's e</span></code><div class="line-number">9</div></div><div class="block"><code>e = <span class="hljs-number">37.1</span></code><div class="line-number">10</div></div><div class="block"><code></code><div class="line-number">11</div></div><div class="block"><code><span class="hljs-comment"># ... many lines of code later</span></code><div class="line-number">12</div></div><div class="block"><code>print(e) <span class="hljs-comment"># 37.1</span></code><div class="line-number">13</div></div></pre>
+      </div>
+      <div class="block">
+        <p>Sometimes you will see the name used to access functions in a module changed using the import statement. In the following, the import statement indicates that functions and attributes of the math module are accessed by prefixing a function name using <code>m</code> instead of <code>math</code>.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">import</span> math <span class="hljs-keyword">as</span> m <span class="hljs-comment"># Not recommended b/c few people do this</span></code></div><div class="block"><code>print(m.log10(<span class="hljs-number">100</span>)) <span class="hljs-comment"># 2</span></code></div></pre>
+      </div>
+      <div class="block">
+        <p>The choice of a shorter name is dictated by convention that is given in the examples of the documentation for a module. For example, the following are common conventions for importing two popular modules</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">import</span> matplotlib <span class="hljs-keyword">as</span> mpl</code></div><div class="block"><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np</code></div></pre>
+      </div>
+      <div class="block">
+        <p>References:</p>
+      </div>
+      <div class="block">
+        <ol class="compact">
+          <li>
+            <div class="block">
+              <p><a href="https://docs.python.org/3/tutorial/modules.html">https://docs.python.org/3/tutorial/modules.html</a></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="objects" class="anchor hanchor" href="#objects"><span class="hnumber">20</span>&nbsp;<span class="htext">Objects</span></a></h1>
+      </div>
+      <div class="block">
+        <p>Thus far, I have used the term <strong>variable</strong>, e.g.,</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-comment"># Assign value 1 to variable named a. </span></code></div><div class="block"><code><span class="hljs-comment"># a will have an integer data type.</span></code></div><div class="block"><code>a = <span class="hljs-number">1</span> </code></div></pre>
+      </div>
+      <div class="block">
+        <p>In many programming languages, <strong>variable</strong> is the correct term, but in Python technically what we commonly refer to as variables are <strong>objects</strong>.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>a = <span class="hljs-number">1</span> <span class="hljs-comment"># a is an object of class 'int'</span></code></div><div class="block"><code>print(<span class="hljs-built_in">type</span>(a)) <span class="hljs-comment"># &lt;class 'int'&gt;</span></code></div></pre>
+      </div>
+      <div class="block">
+        <p>Every type of object in Python has associated <strong>attributes</strong> and <strong>methods</strong> (covered previously). In Spyder and IPython, the attributes and methods can be seen by entering a variable name followed by a dot and then pressing the tab key (referred to as “tab completion”).</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>a = <span class="hljs-number">1.1</span> </code></div><div class="block"><code><span class="hljs-comment"># Enter a. and then the TAB key to see a.as_integer_ratio, a.is_integer, etc.</span></code></div></pre>
+      </div>
+      <div class="block">
+        <p>A quick way of determining the attributes and methods associated with an object is to use tab completion and then experiment:</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>a = <span class="hljs-number">0.75</span></code></div><div class="block"><code>print(a.as_integer_ratio()) <span class="hljs-comment"># (3, 4)</span></code></div><div class="block"><code>print(a.is_integer()) <span class="hljs-comment"># False</span></code></div></pre>
+      </div>
+      <div class="block">
+        <p>To find documentation for a method that can be used on an object, use <code>help(objname)</code>, e.g.,</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><span class="hljs-built_in">help</span>(a.is_integer)</pre>
+      </div>
+      <div class="block">
+        <p>A Python list object has several methods, one of which is <code>reverse</code>.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>b = [<span class="hljs-number">9</span>, <span class="hljs-number">10</span>] <span class="hljs-comment"># b is a list object</span></code></div><div class="block"><code>b.reverse() <span class="hljs-comment"># reverse is a method that reverses the order of elements in a list</span></code></div><div class="block"><code>print(b) <span class="hljs-comment"># [10, 9]</span></code></div></pre>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="attributes" class="anchor hanchor" href="#attributes"><span class="hnumber">21</span>&nbsp;<span class="htext">Attributes</span></a></h1>
+      </div>
+      <div class="block">
+        <p>Some objects and modules have attributes. These are usually constants or quantities that are pre-calculated.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">import</span> math    <span class="hljs-comment"># Import math module</span></code></div><div class="block"><code>print(math.pi) <span class="hljs-comment"># 3.141592653589793</span></code></div><div class="block"><code>print(math.e)  <span class="hljs-comment"># 2.718281828459045</span></code></div></pre>
+      </div>
+      <div class="block">
+        <p>A key difference in notation when using an attribute versus a method is a method does not take arguments.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">import</span> math        <span class="hljs-comment"># Import math module</span></code></div><div class="block"><code>print(math.pi)     <span class="hljs-comment"># Correct usage</span></code></div><div class="block"><code>print(math.pi())   <span class="hljs-comment"># Error b/c pi is an attribute and not a method</span></code></div><div class="block"><code>print(math.pi(<span class="hljs-number">10</span>)) <span class="hljs-comment"># Error b/c pi is an attribute and not a method</span></code></div></pre>
+      </div>
+      <div class="block">
+        <p>In NumPy, the primary data object is called an <code>ndarray</code>, which has attributes that indicate its shape and size.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np</code><div class="line-number">1</div></div><div class="block"><code></code><div class="line-number">2</div></div><div class="block"><code><span class="hljs-comment"># Create 2x3 ndarray</span></code><div class="line-number">3</div></div><div class="block"><code>A = np.array([[<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>],[<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>]])</code><div class="line-number">4</div></div><div class="block"><code>print(A)</code><div class="line-number">5</div></div><div class="block"><code><span class="hljs-comment"># [[1 2 3]</span></code><div class="line-number">6</div></div><div class="block"><code><span class="hljs-comment">#  [1 1 1]]</span></code><div class="line-number">7</div></div><div class="block"><code></code><div class="line-number">8</div></div><div class="block"><code><span class="hljs-comment"># Use size attribute to find number of elements in A</span></code><div class="line-number">9</div></div><div class="block"><code>print(A.size) <span class="hljs-comment"># 6</span></code><div class="line-number">10</div></div><div class="block"><code></code><div class="line-number">11</div></div><div class="block"><code><span class="hljs-comment"># Use shape attribute to find number of rows and columns in A</span></code><div class="line-number">12</div></div><div class="block"><code>print(A.shape) <span class="hljs-comment"># (2, 3)</span></code><div class="line-number">13</div></div><div class="block"><code></code><div class="line-number">14</div></div><div class="block"><code><span class="hljs-comment"># Use flatten method to create a 1-D ndarray</span></code><div class="line-number">15</div></div><div class="block"><code>B = A.flatten()</code><div class="line-number">16</div></div><div class="block"><code>print(B) <span class="hljs-comment"># [1 2 3 1 1 1]</span></code><div class="line-number">17</div></div><div class="block"><code>print(B.size)  <span class="hljs-comment"># 6</span></code><div class="line-number">18</div></div><div class="block"><code>print(B.shape) <span class="hljs-comment"># (6,)</span></code><div class="line-number">19</div></div></pre>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

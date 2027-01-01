@@ -1,0 +1,1984 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Terminology</title>
+  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%220.9em%22 font-size=%22100%22&gt;📖&lt;/text&gt;&lt;/svg&gt;">
+  <link id="hljs-css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css">
+  <style>
+    #toc>ol ol {
+      display: none
+    }
+
+    body {
+      background-image: url("https://rweigel.github.io/biedit/biedit/ui/img/paper.png")
+    }
+
+    .body {
+      display: flex;
+      min-width: 50%;
+      max-height: 100%;
+      position: absolute;
+      background-image: url("https://rweigel.github.io/biedit/biedit/ui/img/paper.png");
+    }
+
+    #toc {
+      flex: 0 1 auto;
+      margin-top: 0em;
+      margin-right: 1em;
+      max-width: 12em;
+      overflow: hidden auto;
+    }
+
+    #toc .toctext {
+      color: darkblue;
+    }
+
+    #toc .toctext-empty {
+      min-width: 1em;
+      border-bottom: 1px solid blue;
+    }
+
+    #toc ol {
+      margin: 0.25em 0em 0em 0.5em;
+      list-style-type: decimal;
+      padding-inline-start: 1em;
+    }
+
+    #toc a {
+      text-decoration: none;
+    }
+
+    #display {
+      flex: 1 1 80%;
+      overflow: hidden auto;
+      overflow-wrap: break-word;
+    }
+
+    #display .abstract {
+      text-align: center;
+      font-size: 100%;
+      font-weight: bold;
+      color: black;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display .title {
+      text-align: center;
+      font-size: 150%;
+      font-weight: bold;
+      color: black;
+      margin-top: 0.2em;
+      margin-bottom: 0.2em;
+    }
+
+    #display .subtitle {
+      text-align: center;
+      font-size: 120%;
+      font-weight: bold;
+      color: black;
+      margin-top: 0.2em;
+    }
+
+    #display .date {
+      text-align: right;
+      color: black;
+    }
+
+    #display .block {
+      display: flex;
+      flex: 1 1 auto;
+    }
+
+    #display .block>.comment {
+      display: none;
+    }
+
+    #display .hr {
+      width: 100%;
+      height: 1px;
+      display: block;
+      margin: 0.5em;
+      border-top: 1px solid black;
+    }
+
+    #display a {
+      text-decoration-line: none;
+      text-decoration-color: black;
+      color: darkblue;
+    }
+
+    #display a.broken-internal-link {
+      text-decoration-line: underline;
+      text-decoration-style: wavy;
+      text-underline-offset: 2px;
+      text-decoration-color: red;
+    }
+
+    #display span.broken-internal-link {
+      font-size: 0.75em;
+      color: red;
+    }
+
+    #display a:focus-visible {
+      outline: none;
+      background-color: yellow;
+    }
+
+    #display p {
+      width: 100%;
+      display: block;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display pre {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      width: 100%;
+      text-decoration: none;
+      color: inherit;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display h1 {
+      color: darkblue;
+      border-bottom: 2px solid darkblue;
+    }
+
+    #display h2 {
+      border-bottom: 1px solid black;
+    }
+
+    #display h3 {
+      border-bottom: 1px dotted black;
+    }
+
+    #display img {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      max-width: 100%;
+    }
+
+    figure {
+      display: block;
+      margin-block: 0em;
+      margin-inline: 0px;
+    }
+
+    details>summary {
+      font-weight: bold;
+      position: relative;
+    }
+
+    details>summary::marker {
+      color: transparent;
+    }
+
+    details>summary::-webkit-details-marker {
+      color: transparent;
+    }
+
+    details>summary::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -0.2em;
+      top: 0.5lh;
+      border: solid transparent;
+      border-block-width: 0.3em;
+      border-inline-width: 0.6em 0px;
+      border-inline-start-color: currentcolor;
+      transform: translateY(-50%);
+    }
+
+    details[open]>summary::before {
+      border-width: 0.6em 0.3em 0px;
+      border-color: currentcolor transparent transparent;
+    }
+
+    details {
+      padding-left: 0.5em;
+    }
+
+    details[open] {
+      border: 1px solid black;
+      padding: 0em 0em 0em 0.5em;
+    }
+
+    table {
+      padding: 0px;
+      display: block;
+      width: 100%;
+    }
+
+    table tr {
+      border-top: 1px solid rgb(204, 204, 204);
+      background-color: white;
+      margin: 0px;
+      padding: 0px;
+    }
+
+    table tr:nth-child(2n) {
+      background-color: rgb(248, 248, 248);
+    }
+
+    table tr th {
+      font-weight: bold;
+      border: 1px solid rgb(204, 204, 204);
+      text-align: left;
+      margin: 0px;
+      padding: 6px 13px;
+    }
+
+    table tr td {
+      border: 1px solid rgb(204, 204, 204);
+      text-align: left;
+      margin: 0px;
+      padding: 6px 13px;
+    }
+
+    table tr th :first-child,
+    table tr td :first-child {
+      margin-top: 0px;
+    }
+
+    table tr th :last-child,
+    table tr td :last-child {
+      margin-bottom: 0px;
+    }
+
+    #display code {
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.03);
+      border-radius: 0px;
+      white-space: pre-wrap;
+    }
+
+    #display code~.line-number,
+    .python-run-static>.block>.line-number {
+      margin-top: 3px;
+      margin-right: 3px;
+      user-select: none;
+    }
+
+    .python-run-pre {
+      position: relative;
+      width: 100%;
+    }
+
+    #display .python-run-pre.active,
+    #display .python-run-pre .active {
+      background: transparent;
+    }
+
+    .python-run-static {
+      width: 100%;
+      box-sizing: border-box;
+      cursor: text;
+      padding-left: 0.75em;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      border-left: 3px solid black;
+      background-color: rgba(0, 0, 0, 0.03);
+      font-family: monospace;
+      line-height: 1.25;
+      overflow-x: clip;
+    }
+
+    .python-run-static>.block>code {
+      flex: 1 1 0%;
+      min-width: 0px;
+    }
+
+    .python-run-static>.block>.line-number {
+      margin-inline-start: auto;
+    }
+
+    .python-run-code {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0.5em 0px;
+      padding: 0.25em 2em 0.25em 0.5em;
+      border-width: medium medium medium 3px;
+      border-style: none none none solid;
+      border-color: currentcolor currentcolor currentcolor black;
+      border-image: none;
+      background-color: rgba(0, 0, 0, 0.03);
+      font-family: monospace;
+      font-size: 1em;
+      line-height: 1.25;
+      white-space: pre;
+      overflow-x: auto;
+      resize: none;
+      outline: none;
+    }
+
+    .python-run-code:focus {
+      outline: rgb(45, 122, 45) solid 2px;
+      outline-offset: -1px;
+      background-color: rgba(0, 0, 0, 0.07);
+    }
+
+    .python-run-block {
+      flex-wrap: wrap;
+    }
+
+    .python-run-button {
+      position: absolute;
+      right: 0.2em;
+      bottom: 0.2em;
+      box-sizing: border-box;
+      width: 1.75em;
+      height: 1.75em;
+      background-color: rgba(0, 0, 0, 0.55);
+      color: white;
+      border-width: medium;
+      border-style: none;
+      border-color: currentcolor;
+      border-image: none;
+      border-radius: 50%;
+      padding: 0px;
+      overflow: hidden;
+      text-align: start;
+      text-indent: 100%;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .python-run-button::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-block: 0.35em solid transparent;
+      border-left: 0.6em solid;
+      transform: translate(-33.333%, -50%);
+    }
+
+    .python-run-button:disabled {
+      cursor: default;
+      opacity: 0.6;
+    }
+
+    .python-run-output {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 0.25em;
+      font-family: monospace;
+      white-space: pre;
+      overflow-y: auto;
+      resize: none;
+    }
+
+    .python-run-output::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .python-run-output::-webkit-scrollbar-track:vertical {
+      background-color: rgb(240, 240, 240);
+    }
+
+    .python-run-output::-webkit-scrollbar-thumb:vertical {
+      background-color: rgb(136, 136, 136);
+      border-radius: 5px;
+    }
+
+    .block>pre,
+    .python-run-static {
+      min-height: 1lh;
+    }
+
+    #display pre {
+      width: 100%;
+      text-indent: 0.75em;
+      margin: 0.5em 0px;
+      white-space: pre-wrap;
+      border-left: 3px solid black;
+      background-color: rgba(0, 0, 0, 0.03);
+      line-height: 1.25;
+      overflow-x: clip;
+    }
+
+    #display pre code {
+      background-color: rgba(0, 0, 0, 0);
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display pre.language-python {}
+
+    #display li>div {
+      display: flex;
+    }
+
+    #display li {
+      min-height: 1em;
+      width: 100%;
+    }
+
+    #display ul {
+      width: 100%;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      margin-left: 1em;
+      padding-left: 0.35em;
+    }
+
+    #display ul.compact {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ol {
+      width: 100%;
+      margin-left: 1em;
+      padding-left: 0.5em;
+    }
+
+    #display>.section>.block &>ol.compact {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display>.section>.block>ol.loose {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display>.section>.block>ol.compact {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ol.compact p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ol.loose p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ul.compact p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ul.loose p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    .inline-html .block .block-info {
+      display: none;
+    }
+
+    .inline-html {
+      width: 100%;
+    }
+
+    .section>.block ol~.block-info {}
+
+    .section>.block ul~.block-info {}
+
+    .section>.block pre~.block-info {}
+
+    .section>.block code~.block-info {}
+
+    pre .block-info {
+      font-size: 8px;
+      text-align: right;
+      text-indent: 0px;
+    }
+
+    .block-info {
+      text-align: right;
+      width: 24px;
+      font-family: monospace;
+      white-space: pre-line;
+      overflow-wrap: break-word;
+      font-size: 8px;
+      border-top: 1px solid black;
+      border-bottom: 1px solid black;
+      border-right: 1px solid black;
+    }
+
+    .blockquote {
+      width: 100%;
+      display: block;
+      margin: 1em;
+      border: 1px solid black;
+      padding: 1em;
+      border-radius: 0.5em;
+    }
+
+    .inline {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    .latex-underline {
+      text-decoration: underline;
+    }
+
+    .katex {
+      font-size: inherit !important;
+    }
+
+    .katex-display {
+      text-align: center;
+      margin: 0em;
+      font-size: 1em !important;
+    }
+
+    .katex-display.fleqn>.katex {
+      padding-left: 0em;
+      margin: 0em;
+    }
+
+    .katex-warning {
+      border-right: 0.5em solid red;
+    }
+
+    .katex-error-expression {}
+
+    .katex-error-message {
+      color: red;
+    }
+
+    .page-break {
+      break-after: page;
+      width: 100%;
+      font-size: 0px;
+      border-top: 1px dotted black;
+    }
+
+    .solutionsfalse {
+      display: none;
+    }
+
+    .solutionstrue {
+      display: block;
+    }
+
+    @media print {
+      * {
+        overflow: visible !important;
+      }
+
+      details:not([open]) {
+        display: none;
+      }
+
+      .python-run-button {
+        display: none;
+      }
+
+      @page {
+        size: auto;
+        margin: 0.5in 0.75in 0.75in;
+      }
+
+      body,
+      html {
+        margin: 0px;
+        padding: 0px;
+        color: rgb(0, 0, 0);
+        background-color: rgb(255, 255, 255);
+        overflow: auto;
+        display: inline;
+      }
+
+      .page-break {
+        border-top-width: medium;
+        border-top-style: none;
+        border-top-color: currentcolor;
+      }
+
+      .body {
+        display: inline;
+        position: relative;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        width: 100%;
+        margin-block: 0.1em;
+      }
+
+      h1 {
+        font-size: 1.25em;
+        color: black;
+        border-bottom: 2px solid black;
+      }
+
+      h2 {
+        font-size: 1.15em;
+        border-bottom: 1px solid black;
+      }
+
+      h3 {
+        font-size: 1.1em;
+      }
+
+      h4,
+      h5,
+      h6 {
+        font-size: 1.05em;
+      }
+
+      .md-toc {
+        break-inside: avoid;
+        font-size: 14px;
+      }
+
+      pre {
+        break-inside: avoid;
+      }
+
+      p {
+        margin-top: 0.5em;
+        margin-bottom: 0.5em;
+      }
+
+      #toc {
+        display: none;
+        font-size: 100%;
+        margin: 0px;
+        width: 100%;
+        overflow-y: hidden;
+        padding-left: 0px;
+        padding-right: 0px;
+      }
+
+      #display {
+        margin-left: 0em;
+        width: 100%;
+        padding-left: 0px;
+        padding-right: 0px;
+        border-width: medium;
+        border-style: none;
+        border-color: currentcolor;
+        border-image: none;
+        overflow-wrap: break-word;
+      }
+
+      .katex .hide-tail {
+        overflow: hidden !important;
+      }
+
+      .katex {
+        font: 1em / 1.1 KaTeX_Main, "Times New Roman", serif;
+        white-space: nowrap;
+        text-indent: 0px;
+        text-rendering: auto;
+      }
+
+      .katex-display {
+        margin-top: 0px !important;
+        font-size: 1em !important;
+      }
+    }
+  </style>
+  <script>
+    function tocClickListen() {
+      let hs = document.querySelectorAll('#toc > ol ol');
+      let el, ns;
+      for (let i = 0; i < hs.length; i++) {
+        if (hs[i].previousElementSibling) {
+          el = hs[i].previousElementSibling.firstElementChild;
+          if (el.length == 0) {
+            continue;
+          }
+          el.addEventListener('click', event => {
+            ns = event.target.parentNode.nextElementSibling;
+            if (!ns) return;
+            if (ns.style.display === 'none') {
+    ns.style.display = 'block';
+            } else
+            {
+    ns.style.display = 'none';}
+          });
+        }
+      }
+    }
+    if (
+        document.readyState === "complete" ||
+        (document.readyState !== "loading" && 
+          !document.documentElement.doScroll)
+    ) {
+      tocClickListen();
+    } else {
+      document.addEventListener("DOMContentLoaded", tocClickListen);
+    }
+  </script>
+  <script>
+    // Lazily loads a single shared Pyodide instance from a CDN (on first Run
+    // click), then executes ```python-run blocks in an isolated namespace.
+    //
+    // Self-contained: no jQuery/util dependency, so this file also works when
+    // embedded verbatim into standalone exported HTML (see html.js).
+    // util.log relies on its own `this` binding (this.log.currentTime = ...),
+    // so it must be bound here rather than referenced as a bare function.
+    let _pyodideLog = (typeof util !== 'undefined')
+      ? util.log.bind(util)
+      : function () {};
+    
+    let _pyodidePromise = null;
+    
+    function loadPyodideOnce() {
+      if (_pyodidePromise) {
+        return _pyodidePromise;
+      }
+      _pyodideLog('Loading Pyodide from CDN.', 'pyodideRun', 1);
+      _pyodidePromise = new Promise((resolve, reject) => {
+        let script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js';
+        script.onload = () => {
+          loadPyodide().then(pyodide => {
+            _pyodideLog('Pyodide loaded.', 'pyodideRun', 1);
+            resolve(pyodide);
+          }).catch(reject);
+        };
+        script.onerror = () => reject(new Error('Failed to load Pyodide from CDN.'));
+        document.head.appendChild(script);
+      });
+      return _pyodidePromise;
+    }
+    
+    async function runIsolatedPython(code, outputEl, button) {
+    
+      function setOutput(text) {
+        outputEl.value = text;
+        outputEl.rows = Math.min(5, outputEl.value.split('\n').length);
+        outputEl.style.height = '';
+        if (outputEl.scrollWidth > outputEl.clientWidth) {
+          // Keep the horizontal scrollbar from covering the last visible row.
+          const style = getComputedStyle(outputEl);
+          const borders = parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+          const height = outputEl.offsetHeight;
+          const scrollbarHeight = height - outputEl.clientHeight - borders;
+          if (scrollbarHeight > 0) {
+            outputEl.style.height = `${height + scrollbarHeight}px`;
+          }
+        }
+      }
+    
+      outputEl.style.display = 'block';
+      setOutput('Preparing Python interpreter ...');
+      button.disabled = true;
+    
+      try {
+        let pyodide = await loadPyodideOnce();
+        setOutput('');
+    
+        let chunks = [];
+        let appendChunk = (s) => {
+          chunks.push(s);
+          setOutput(chunks.join('\n'));
+        };
+        pyodide.setStdout({batched: appendChunk});
+        pyodide.setStderr({batched: appendChunk});
+    
+        // Isolated namespace: a fresh globals dict per run, discarded afterward,
+        // so blocks do not share state and do not accumulate memory over time.
+        let namespace = pyodide.globals.get('dict')();
+        try {
+          await pyodide.runPythonAsync(code, {globals: namespace});
+        } finally {
+          namespace.destroy();
+        }
+    
+        if (chunks.length === 0) {
+          setOutput('(No output.)');
+        }
+      } catch (err) {
+        _pyodideLog(err, 'pyodideRun', 1);
+        outputEl.style.display = 'block';
+        setOutput((outputEl.value ? outputEl.value + '\n' : '')
+          + trimToExecFrame(String(err)));
+      } finally {
+        button.disabled = false;
+      }
+    }
+    
+    // Pyodide tracebacks start with internal eval_code_async/run_async frames
+    // before the user's own code, which always appears as `File "<exec>"`.
+    // Drop everything before that line so only the relevant part is shown.
+    function trimToExecFrame(message) {
+      let idx = message.indexOf('File "<exec>"');
+      if (idx === -1) {
+        return message;
+      }
+      let lineStart = message.lastIndexOf('\n', idx) + 1;
+      return message.slice(lineStart);
+    }
+    
+    // Capture phase so this runs before #display's generic click handler
+    // (which syncs the Ace cursor to the clicked line) -- clicking into a
+    // python-run scratch block should not move focus back to the main editor.
+    document.addEventListener('click', function (e) {
+      let staticEl = e.target.closest('.python-run-static');
+      if (!staticEl) {
+        return;
+      }
+      e.stopPropagation();
+      let codeEl = staticEl.closest('.python-run-pre').querySelector('.python-run-code');
+      staticEl.style.display = 'none';
+      codeEl.style.display = 'block';
+      codeEl.focus();
+    }, true);
+    
+    document.addEventListener('click', function (e) {
+      let button = e.target.closest('.python-run-button');
+      if (!button) {
+        return;
+      }
+      runFromButton(button);
+    });
+    
+    // Shift+Enter executes whichever python-run code block is currently
+    // focused (i.e. the last one clicked into).
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || !e.shiftKey) {
+        return;
+      }
+      let codeEl = e.target.closest('.python-run-code');
+      if (!codeEl) {
+        return;
+      }
+      e.preventDefault();
+      let button = codeEl.closest('.python-run-pre').querySelector('.python-run-button');
+      runFromButton(button);
+    });
+    
+    function runFromButton(button) {
+      let codeEl = button.parentElement.querySelector('.python-run-code');
+      let outputEl = document.getElementById(button.getAttribute('data-target'));
+      runIsolatedPython(codeEl.value, outputEl, button);
+    }
+  </script>
+</head>
+
+<body class="body">
+  <div id="toc" style="min-width: 5em;">
+    <ol>
+      <li>
+        <a href="#motivation">
+          <span class="toctext">Motivation</span>
+        </a>
+      </li>
+      <li>
+        <a href="#basic-pattern">
+          <span class="toctext">Basic Pattern</span>
+        </a>
+        <ol class="toc" style="display: none;">
+          <li>
+            <a href="#overview">
+              <span class="toctext">Overview</span>
+            </a>
+          </li>
+          <li>
+            <a href="#syntax">
+              <span class="toctext">Syntax</span>
+            </a>
+          </li>
+          <li>
+            <a href="#examples">
+              <span class="toctext">Examples</span>
+            </a>
+          </li>
+          <li>
+            <a href="#problems">
+              <span class="toctext">Problems</span>
+            </a>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <a href="#general-pattern">
+          <span class="toctext">General Pattern</span>
+        </a>
+        <ol class="toc" style="display: none;">
+          <li>
+            <a href="#examples">
+              <span class="toctext">Examples</span>
+            </a>
+          </li>
+          <li>
+            <a href="#problems">
+              <span class="toctext">Problems</span>
+            </a>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <a href="#lists">
+          <span class="toctext">Lists</span>
+        </a>
+        <ol class="toc" style="display: none;">
+          <li>
+            <a href="#examples">
+              <span class="toctext">Examples</span>
+            </a>
+          </li>
+          <li>
+            <a href="#problems">
+              <span class="toctext">Problems</span>
+            </a>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <a href="#range">
+          <span class="toctext"><code>range</code></span>
+        </a>
+        <ol class="toc" style="display: none;">
+          <li>
+            <a href="#stop-only">
+              <span class="toctext">Stop Only</span>
+            </a>
+          </li>
+          <li>
+            <a href="#start-and-stop">
+              <span class="toctext">Start and Stop</span>
+            </a>
+          </li>
+          <li>
+            <a href="#start-stop-and-step">
+              <span class="toctext">Start, Stop, and Step</span>
+            </a>
+          </li>
+          <li>
+            <a href="#problems">
+              <span class="toctext">Problems</span>
+            </a>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <a href="#while">
+          <span class="toctext"><code>while</code></span>
+        </a>
+      </li>
+      <li>
+        <a href="#break">
+          <span class="toctext"><code>break</code></span>
+        </a>
+      </li>
+      <li>
+        <a href="#continue">
+          <span class="toctext"><code>continue</code></span>
+        </a>
+      </li>
+    </ol>
+  </div>
+  <div id="display">
+    <div class="section">
+      <div class="block">
+        <p class="title">Terminology</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="motivation" class="anchor hanchor" href="#motivation"><span class="hnumber">1</span>&nbsp;<span class="htext">Motivation</span></a></h1>
+      </div>
+      <div class="block">
+        <p>Almost all simulations of physical models require repeating calculations.</p>
+      </div>
+      <div class="block">
+        <p>In computing, iteration means “repeat calculation”. Simulating a model of a physical system usually requires iteration.</p>
+      </div>
+      <div class="block">
+        <p>For example, suppose the population of the number of rabbits on an island doubles every year and the population was initially <code>10</code> rabbits. The population in year <code>2</code> could be computed by entering</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>P = <span class="hljs-number">10</span></code></div><div class="block"><code>P = <span class="hljs-number">2</span>*P</code></div></pre>
+      </div>
+      <div class="block">
+        <p>To compute the population in year 5, the following could be entered</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>P = <span class="hljs-number">10</span>   <span class="hljs-comment"># Year 1</span></code><div class="line-number">1</div></div><div class="block"><code>P = <span class="hljs-number">2</span>*P  <span class="hljs-comment"># Year 2</span></code><div class="line-number">2</div></div><div class="block"><code>P = <span class="hljs-number">2</span>*P  <span class="hljs-comment"># Year 3</span></code><div class="line-number">3</div></div><div class="block"><code>P = <span class="hljs-number">2</span>*P  <span class="hljs-comment"># Year 4</span></code><div class="line-number">4</div></div><div class="block"><code>P = <span class="hljs-number">2</span>*P  <span class="hljs-comment"># Year 5</span></code><div class="line-number">5</div></div></pre>
+      </div>
+      <div class="block">
+        <p>The command <code>P = 2*P</code> has been repeated four times.</p>
+      </div>
+      <div class="block">
+        <p>Suppose that you want to compute the population in year <code>1000</code>, don’t want to type all the commands required to do the computation, and don’t recognize that the geometric sequence formula can be used.</p>
+      </div>
+      <div class="block">
+        <p>There are several types of short-hand syntax for iteration The most commonly used is the <code>for</code> loop syntax. (In programming, the word “loop” means repeat). The <code>while</code> loop can also be used for iteration. The key task in programming with iteration is finding the parts of the program that can be repeated and re-written using short-hand syntax.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="basic-pattern" class="anchor hanchor" href="#basic-pattern"><span class="hnumber">2</span>&nbsp;<span class="htext">Basic Pattern</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="overview" class="anchor hanchor" href="#overview"><span class="hnumber">2.1</span>&nbsp;<span class="htext">Overview</span></a></h2>
+      </div>
+      <div class="block">
+        <p>A <code>for</code> loop is short-hand syntax that allows you to re-write a set of statements as something that (usually) requires fewer lines.</p>
+      </div>
+      <div class="block">
+        <p>Long-hand pattern:</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>P = <span class="hljs-number">2</span>*P</code></div><div class="block"><code>P = <span class="hljs-number">2</span>*P</code></div><div class="block"><code>P = <span class="hljs-number">2</span>*P</code></div><div class="block"><code>P = <span class="hljs-number">2</span>*P</code></div></pre>
+      </div>
+      <div class="block">
+        <p>Short-hand using <code>for loop</code>:</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>]: <span class="hljs-comment"># Line A.</span></code></div><div class="block"><code>  P = <span class="hljs-number">2</span>*P           <span class="hljs-comment"># Line B.</span></code></div></pre>
+      </div>
+      <div class="block">
+        <p>The lines in this statement are interpreted as:</p>
+      </div>
+      <div class="block">
+        <ul class="compact">
+          <li>
+            <div class="block">
+              <p>Line A: Set an index variable <code>i</code> to the first value in the array <code>[0,1,2,3]</code>. Note that an index variable does not always have to be <code>i</code>. As long as it is a valid variable, it can be used as an index variable. For example, <code>m, n, b1, J, etc.</code> would all be valid names for an index variable.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Line B: Do the computation <code>P = 2*P</code>. If all of the possible values of <code>i</code> in the list <code>[0,1,2,3]</code> have been used, continue to the next unindented line. Otherwise, repeat line B again with the next value of <code>i</code> in the list (which is <code>1</code>).</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="block">
+        <p>In this example, there was only one indented line after the <code>for</code> line. This is not required. Later, there will be multiple indented lines.</p>
+      </div>
+      <div class="block">
+        <p>What will happen if you replace <code>i in [0,1,2,3]</code> with <code>i in [7,8,9,10]</code> or <code>i in [1,3,5,7]</code>?</p>
+      </div>
+      <div class="block">
+        <p>In this case, you will get the same result. The indented part (the body of the <code>for</code> loop) after the <code>for</code> line is repeated as many times as there are numbers in the list associated with <code>i</code>. Because the body of the <code>for</code> loop does not reference the index variable <code>i</code>, it does not matter what numbers are in the square brackets, only that there are four numbers.</p>
+      </div>
+      <div class="block">
+        <p>As we will see, if the body of the <code>for</code> loop includes a reference to <code>i</code>, the result will depend on the list associated with the index variable. This is covered in the <a href="#lists">lists section</a>.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="syntax" class="anchor hanchor" href="#syntax"><span class="hnumber">2.2</span>&nbsp;<span class="htext">Syntax</span></a></h2>
+      </div>
+      <div class="block">
+        <ul class="compact">
+          <li>
+            <div class="block">
+              <p>The code after the <code>for</code> line that is to be iterated must be indented.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>The <code>for</code> statement must be lower case.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>The line that starts with <code>for</code> must end with a semicolon. The most common syntax error is missing semicolon.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="examples" class="anchor hanchor" href="#examples"><span class="hnumber">2.3</span>&nbsp;<span class="htext">Examples</span></a></h2>
+      </div>
+      <div class="block">
+        <ol class="compact">
+          <li>
+            <div class="block">
+              <p>Can any part of the following be re-written using a <code>for</code> loop?</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>b = <span class="hljs-number">1</span></code><div class="line-number">1</div></div><div class="block"><code>b = b+<span class="hljs-number">1</span></code><div class="line-number">2</div></div><div class="block"><code>c = <span class="hljs-number">2</span>*b</code><div class="line-number">3</div></div><div class="block"><code>b = b+<span class="hljs-number">1</span></code><div class="line-number">4</div></div><div class="block"><code>c = <span class="hljs-number">2</span>*b</code><div class="line-number">5</div></div><div class="block"><code>b = b+<span class="hljs-number">1</span></code><div class="line-number">6</div></div><div class="block"><code>c = <span class="hljs-number">2</span>*b</code><div class="line-number">7</div></div></pre>
+      </div>
+      <div class="block">
+        <p>Answer</p>
+      </div>
+      <div class="block">
+        <p>The two lines <code>b = b+1</code> and <code>c = 2*b</code> appear three times. These two lines could be placed in a <code>for</code> loop.</p>
+      </div>
+      <div class="block">
+        <ol class="loose">
+          <li>
+            <div class="block">
+              <p>Use a <code>for</code> loop to re-write </p>
+            </div>
+            <div class="block">
+              <pre class="language-python"><div class="block"><code>x = <span class="hljs-number">10</span></code><div class="line-number">1</div></div><div class="block"><code>x = x + <span class="hljs-number">1</span></code><div class="line-number">2</div></div><div class="block"><code>x = x + <span class="hljs-number">1</span></code><div class="line-number">3</div></div><div class="block"><code>x = x + <span class="hljs-number">1</span></code><div class="line-number">4</div></div><div class="block"><code>x = x + <span class="hljs-number">1</span></code><div class="line-number">5</div></div><div class="block"><code>x = x + <span class="hljs-number">13</span></code><div class="line-number">6</div></div></pre>
+            </div>
+            <div class="block">
+              <div class="inline-html">
+                <details open="">
+                  <summary>Answer</summary>
+                  <div class="block">
+                    <p>The middle <code>x=x+1</code> statements are repeated four times, so they can be re-written using a <code>for</code> loop:</p>
+                  </div>
+                  <div class="block">
+                    <pre class="language-python"><div class="block"><code>x = <span class="hljs-number">10</span></code></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>]:</code></div><div class="block"><code>  x = x+<span class="hljs-number">1</span></code></div><div class="block"><code>x = x + <span class="hljs-number">13</span></code></div></pre>
+                  </div>
+                </details>
+              </div>
+            </div>
+            <div class="block">
+              <p>Note that the list following <code>in</code> can contain any four elements and the result will be the same.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Use a <code>for</code> loop to re-write </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>a = <span class="hljs-number">0</span></code><div class="line-number">1</div></div><div class="block"><code>z = a+<span class="hljs-number">1</span></code><div class="line-number">2</div></div><div class="block"><code>a = z+<span class="hljs-number">1</span></code><div class="line-number">3</div></div><div class="block"><code>z = a+<span class="hljs-number">1</span></code><div class="line-number">4</div></div><div class="block"><code>a = z+<span class="hljs-number">1</span></code><div class="line-number">5</div></div></pre>
+      </div>
+      <div class="block">
+        <div class="inline-html">
+          <details open="">
+            <summary>Answer</summary>
+            <div class="block">
+              <p>In this case, there are pairs of repeated lines, so there are two lines in the body of the <code>for</code> loop: </p>
+            </div>
+            <div class="block">
+              <pre class="language-python"><div class="block"><code>a = <span class="hljs-number">0</span></code></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [<span class="hljs-number">1</span>,<span class="hljs-number">2</span>]:</code></div><div class="block"><code>  z = a+<span class="hljs-number">1</span></code></div><div class="block"><code>  a = z+<span class="hljs-number">1</span></code></div></pre>
+            </div>
+            <div class="block">
+              <p>A change in values of list associated with the index variable will give the same result:</p>
+            </div>
+            <div class="block">
+              <pre class="language-python"><div class="block"><code>a = <span class="hljs-number">0</span></code></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [<span class="hljs-number">99</span>,<span class="hljs-number">101</span>]:</code></div><div class="block"><code>  z = a+<span class="hljs-number">1</span></code></div><div class="block"><code>  a = z+<span class="hljs-number">1</span></code></div></pre>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">2.4</span>&nbsp;<span class="htext">Problems</span></a></h2>
+      </div>
+      <div class="block">
+        <ol start="2" class="compact">
+          <li>
+            <div class="block">
+              <p>Can any part of the following be re-written using a <code>for</code> loop?</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>b = <span class="hljs-number">1</span></code></div><div class="block"><code>b = b+<span class="hljs-number">1</span></code></div><div class="block"><code>b = b+<span class="hljs-number">1</span></code></div><div class="block"><code>b = b+<span class="hljs-number">1</span></code></div></pre>
+      </div>
+      <div class="block">
+        <p>Answer</p>
+      </div>
+      <div class="block">
+        <p>The line <code>b = b+1</code> is repeated three times, so these three lines can be re-written using a <code>for</code> loop.</p>
+      </div>
+      <div class="block">
+        <ol start="3" class="compact">
+          <li>
+            <div class="block">
+              <p>What is the syntax error in each of the following <code>for</code> loops?</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">for</span> i = [<span class="hljs-number">1</span>,<span class="hljs-number">2</span>]:</code></div><div class="block"><code>  a = i</code></div></pre>
+      </div>
+      <div class="block">
+        <p>Answer</p>
+      </div>
+      <div class="block">
+        <p>The line <code>for i = [1,2]</code> should be <code>for i in [1,2]</code>.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [<span class="hljs-number">1</span>,<span class="hljs-number">2</span>]:</code></div><div class="block"><code>a = i</code></div></pre>
+      </div>
+      <div class="block">
+        <p>Answer</p>
+      </div>
+      <div class="block">
+        <p>The <code>for</code> has no body. Execution of this code will lead to an error “IndentationError: expected an indented block”.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> [<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>]:</code></div><div class="block"><code>  c = a + j</code></div></pre>
+      </div>
+      <div class="block">
+        <p>Answer</p>
+      </div>
+      <div class="block">
+        <p>The variable <code>a</code> was never defined.</p>
+      </div>
+      <div class="block">
+        <ol start="4" class="compact">
+          <li>
+            <div class="block">
+              <p>Are these two sets of commands equivalent?</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>i = <span class="hljs-number">1</span></code></div><div class="block"><code>b = <span class="hljs-number">3</span>+i</code></div><div class="block"><code>i = <span class="hljs-number">2</span></code></div><div class="block"><code>b = <span class="hljs-number">4</span>+i</code></div></pre>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [<span class="hljs-number">1</span>,<span class="hljs-number">2</span>]:</code></div><div class="block"><code>  b = <span class="hljs-number">3</span>+i</code></div></pre>
+      </div>
+      <div class="block">
+        <div class="inline-html">
+          <details open="">
+            <summary>Answer</summary>
+            <div class="block">
+              <p>These two sets of commands are not equivalent. To make them equivalent, the statements on the left should have read:</p>
+            </div>
+            <div class="block">
+              <pre class="language-python"><div class="block"><code>i = <span class="hljs-number">1</span></code></div><div class="block"><code>b = <span class="hljs-number">3</span>+i</code></div><div class="block"><code>i = <span class="hljs-number">2</span></code></div><div class="block"><code>b = <span class="hljs-number">3</span>+i</code></div></pre>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="block">
+        <ol start="5" class="compact">
+          <li>
+            <div class="block">
+              <p>What will happen when these commands are executed?</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [<span class="hljs-number">3</span>,<span class="hljs-number">4</span>]:</code></div><div class="block"><code>  b = <span class="hljs-number">3</span>+i</code></div><div class="block"><code>  print(i, b)</code></div></pre>
+      </div>
+      <div class="block">
+        <p>Answer</p>
+      </div>
+      <div class="block">
+        <p>The following will be displayed</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-number">3</span> <span class="hljs-number">6</span></code></div><div class="block"><code><span class="hljs-number">4</span> <span class="hljs-number">7</span></code></div></pre>
+      </div>
+      <div class="block">
+        <ol start="6" class="compact">
+          <li>
+            <div class="block">
+              <p>What will happen when these commands are executed?</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>b = <span class="hljs-number">0</span></code><div class="line-number">1</div></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [<span class="hljs-number">3</span>,<span class="hljs-number">4</span>]:</code><div class="line-number">2</div></div><div class="block"><code>  print(i, b)</code><div class="line-number">3</div></div><div class="block"><code>  b = <span class="hljs-number">3</span>+i</code><div class="line-number">4</div></div><div class="block"><code>  print(i, b)</code><div class="line-number">5</div></div></pre>
+      </div>
+      <div class="block">
+        <p>Answer</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-number">3</span> <span class="hljs-number">0</span></code></div><div class="block"><code><span class="hljs-number">3</span> <span class="hljs-number">6</span></code></div><div class="block"><code><span class="hljs-number">4</span> <span class="hljs-number">6</span></code></div><div class="block"><code><span class="hljs-number">4</span> <span class="hljs-number">7</span></code></div></pre>
+      </div>
+      <div class="block">
+        <ol start="7" class="compact">
+          <li>
+            <div class="block">
+              <p>Re-write the repeated commands using a <code>for</code> loop.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>b = <span class="hljs-number">1.0</span></code><div class="line-number">1</div></div><div class="block"><code>b = b + b*<span class="hljs-number">0.1</span></code><div class="line-number">2</div></div><div class="block"><code>b = b + b*<span class="hljs-number">0.1</span></code><div class="line-number">3</div></div><div class="block"><code>b = b + b*<span class="hljs-number">0.1</span></code><div class="line-number">4</div></div><div class="block"><code>b = b + b*<span class="hljs-number">0.1</span></code><div class="line-number">5</div></div><div class="block"><code>print(b)</code><div class="line-number">6</div></div></pre>
+      </div>
+      <div class="block">
+        <p>Answer</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>b = <span class="hljs-number">1.0</span></code></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">4</span>):</code></div><div class="block"><code>  b = b + b*<span class="hljs-number">0.1</span></code></div><div class="block"><code>print(b)</code></div></pre>
+      </div>
+      <div class="block">
+        <ol start="8" class="compact">
+          <li>
+            <div class="block">
+              <p>An object travels at a constant velocity of 10 m/s. Create a list named <code>x</code> that contains the position of the object at times (t=0, 0.1, 0.2, …, 2.0) seconds. Use a <code>for</code> loop for the computation of the elements of <code>x</code>. Assume the initial position is (x=0). When executed, your program should display the values of <code>t</code> and <code>x</code> in the form</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <pre class="language-text"><div class="block"><code>time position</code><div class="line-number">1</div></div><div class="block"><code>0.0 0.0</code><div class="line-number">2</div></div><div class="block"><code>0.1 1.1</code><div class="line-number">3</div></div><div class="block"><code>0.2 2.2</code><div class="line-number">4</div></div><div class="block"><code>...</code><div class="line-number">5</div></div><div class="block"><code>2.0 22.0</code><div class="line-number">6</div></div></pre>
+      </div>
+      <div class="block">
+        <p>with the <code>...</code> replaced with values for <code>t=0.2</code> to <code>2.0</code>.</p>
+      </div>
+      <div class="block">
+        <p>Answer</p>
+      </div>
+      <div class="block">
+        <p>For more complex problems, it is often easier to write a solution without a for loop before attempting to write a solution using a for loop.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-comment"># Without a list or a for loop for first few steps</span></code><div class="line-number">1</div></div><div class="block"><code>t = <span class="hljs-number">0</span>    <span class="hljs-comment"># Initial time</span></code><div class="line-number">2</div></div><div class="block"><code>x = <span class="hljs-number">0.0</span>  <span class="hljs-comment"># Initial position</span></code><div class="line-number">3</div></div><div class="block"><code>v = <span class="hljs-number">11.0</span> <span class="hljs-comment"># Object's velocity</span></code><div class="line-number">4</div></div><div class="block"><code>print(<span class="hljs-string">'time position'</span>)</code><div class="line-number">5</div></div><div class="block"><code>print(<span class="hljs-string">'{0:.1f} {1:.1f}'</span>.<span class="hljs-built_in">format</span>(t,x))</code><div class="line-number">6</div></div><div class="block"><code></code><div class="line-number">7</div></div><div class="block"><code>t = <span class="hljs-number">0.1</span></code><div class="line-number">8</div></div><div class="block"><code>x = v*t</code><div class="line-number">9</div></div><div class="block"><code>print(<span class="hljs-string">'{0:.1f} {1:.1f}'</span>.<span class="hljs-built_in">format</span>(t,x))</code><div class="line-number">10</div></div><div class="block"><code></code><div class="line-number">11</div></div><div class="block"><code>t = <span class="hljs-number">0.2</span></code><div class="line-number">12</div></div><div class="block"><code>x = v*t</code><div class="line-number">13</div></div><div class="block"><code>print(<span class="hljs-string">'{0:.1f} {1:.1f}'</span>.<span class="hljs-built_in">format</span>(t,x))</code><div class="line-number">14</div></div><div class="block"><code></code><div class="line-number">15</div></div><div class="block"><code>t = <span class="hljs-number">0.2</span></code><div class="line-number">16</div></div><div class="block"><code>x = v*t</code><div class="line-number">17</div></div><div class="block"><code>print(<span class="hljs-string">'{0:.1f} {1:.1f}'</span>.<span class="hljs-built_in">format</span>(t,x))</code><div class="line-number">18</div></div></pre>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-comment"># With a list but no for loop for first few steps</span></code><div class="line-number">1</div></div><div class="block"><code>t = <span class="hljs-number">0</span>    <span class="hljs-comment"># Initial time</span></code><div class="line-number">2</div></div><div class="block"><code>x = [<span class="hljs-number">0.0</span>]  <span class="hljs-comment"># Initial position</span></code><div class="line-number">3</div></div><div class="block"><code>v = <span class="hljs-number">11.0</span> <span class="hljs-comment"># Object's velocity</span></code><div class="line-number">4</div></div><div class="block"><code></code><div class="line-number">5</div></div><div class="block"><code>print(<span class="hljs-string">'time position'</span>)</code><div class="line-number">6</div></div><div class="block"><code>print(<span class="hljs-string">'{0:.1f} {1:.1f}'</span>.<span class="hljs-built_in">format</span>(t,x[<span class="hljs-number">0</span>]))</code><div class="line-number">7</div></div><div class="block"><code></code><div class="line-number">8</div></div><div class="block"><code>t = <span class="hljs-number">0.1</span></code><div class="line-number">9</div></div><div class="block"><code>x.append(v*t) <span class="hljs-comment"># Appended array element is position at time t</span></code><div class="line-number">10</div></div><div class="block"><code>print(<span class="hljs-string">'{0:.1f} {1:.1f}'</span>.<span class="hljs-built_in">format</span>(t,x[<span class="hljs-number">1</span>]))</code><div class="line-number">11</div></div><div class="block"><code></code><div class="line-number">12</div></div><div class="block"><code>t = <span class="hljs-number">0.2</span></code><div class="line-number">13</div></div><div class="block"><code>x.append(v*t)</code><div class="line-number">14</div></div><div class="block"><code>print(<span class="hljs-string">'{0:.1f} {1:.1f}'</span>.<span class="hljs-built_in">format</span>(t,x[<span class="hljs-number">2</span>]))</code><div class="line-number">15</div></div></pre>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-comment"># With a list and for loop</span></code><div class="line-number">1</div></div><div class="block"><code>v = <span class="hljs-number">11</span>;</code><div class="line-number">2</div></div><div class="block"><code>x = []</code><div class="line-number">3</div></div><div class="block"><code>print(<span class="hljs-string">'time position'</span>)</code><div class="line-number">4</div></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-number">21</span>):</code><div class="line-number">5</div></div><div class="block"><code>    t = i/<span class="hljs-number">10</span>  <span class="hljs-comment"># t will have values of 0.0, 0.1, ..., 2.0</span></code><div class="line-number">6</div></div><div class="block"><code>    x.append(v*t)</code><div class="line-number">7</div></div><div class="block"><code>    print(<span class="hljs-string">'{0:.1f} {1:.1f}'</span>.<span class="hljs-built_in">format</span>(t,x[i]))</code><div class="line-number">8</div></div></pre>
+      </div>
+      <div class="block">
+        <ol start="9" class="compact">
+          <li>
+            <div class="block">
+              <p>Your bank balance grows by an amount of 5% compounded on the last day of each year. Your initial deposit is $100. </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <p>Create a list named <code>b</code> that contains balance at the end of each year after compounding. Use a <code>for</code> loop for the computation of the elements of <code>b</code>. When executed, your program should display the year and balance.</p>
+      </div>
+      <div class="block">
+        <pre class="language-text"><div class="block"><code>year balance</code><div class="line-number">1</div></div><div class="block"><code>1    105.0</code><div class="line-number">2</div></div><div class="block"><code>2    110.2</code><div class="line-number">3</div></div><div class="block"><code>...</code><div class="line-number">4</div></div><div class="block"><code>9    155.1</code><div class="line-number">5</div></div></pre>
+      </div>
+      <div class="block">
+        <p>with the <code>...</code> replaced with values for years 1-8.</p>
+      </div>
+      <div class="block">
+        <p>Answer</p>
+      </div>
+      <div class="block">
+        <p>For more complex problems, it is often easier to write a solution without a <code>for</code> loop before attempting to write a solution using a <code>for</code> loop.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-comment"># Without a list or a for loop for first 4 years</span></code><div class="line-number">1</div></div><div class="block"><code>r = <span class="hljs-number">0.05</span> <span class="hljs-comment"># Interest rate</span></code><div class="line-number">2</div></div><div class="block"><code>b = <span class="hljs-number">100</span>  <span class="hljs-comment"># Initial account balance</span></code><div class="line-number">3</div></div><div class="block"><code></code><div class="line-number">4</div></div><div class="block"><code>print(<span class="hljs-string">'year balance'</span>)</code><div class="line-number">5</div></div><div class="block"><code>y = <span class="hljs-number">1</span></code><div class="line-number">6</div></div><div class="block"><code>b = b + b*<span class="hljs-number">0.05</span> <span class="hljs-comment"># Balance at end of year 1 (after compounding)</span></code><div class="line-number">7</div></div><div class="block"><code>print(<span class="hljs-string">'{0}    {1:.1f}'</span>.<span class="hljs-built_in">format</span>(y, b))</code><div class="line-number">8</div></div><div class="block"><code></code><div class="line-number">9</div></div><div class="block"><code>y = <span class="hljs-number">2</span></code><div class="line-number">10</div></div><div class="block"><code>b = b + b*<span class="hljs-number">0.05</span> <span class="hljs-comment"># Balance at end of year 2 (after compounding)</span></code><div class="line-number">11</div></div><div class="block"><code>print(<span class="hljs-string">'{0}    {1:.1f}'</span>.<span class="hljs-built_in">format</span>(y, b))</code><div class="line-number">12</div></div><div class="block"><code></code><div class="line-number">13</div></div><div class="block"><code>y = <span class="hljs-number">3</span></code><div class="line-number">14</div></div><div class="block"><code>b = b + b*<span class="hljs-number">0.05</span> <span class="hljs-comment"># Balance at end of year 3 (after compounding)</span></code><div class="line-number">15</div></div><div class="block"><code>print(<span class="hljs-string">'{0}    {1:.1f}'</span>.<span class="hljs-built_in">format</span>(y, b))</code><div class="line-number">16</div></div><div class="block"><code></code><div class="line-number">17</div></div><div class="block"><code>y = <span class="hljs-number">4</span></code><div class="line-number">18</div></div><div class="block"><code>b = b + b*<span class="hljs-number">0.05</span> <span class="hljs-comment"># Balance at end of year 4 (after compounding)</span></code><div class="line-number">19</div></div><div class="block"><code>print(<span class="hljs-string">'{0}    {1:.1f}'</span>.<span class="hljs-built_in">format</span>(y, b))</code><div class="line-number">20</div></div></pre>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-comment"># With a list but no for loop for first 4 years</span></code><div class="line-number">1</div></div><div class="block"><code></code><div class="line-number">2</div></div><div class="block"><code>r = <span class="hljs-number">0.05</span>  <span class="hljs-comment"># Interest rate</span></code><div class="line-number">3</div></div><div class="block"><code>b = [<span class="hljs-number">100</span>] <span class="hljs-comment"># List of balances</span></code><div class="line-number">4</div></div><div class="block"><code></code><div class="line-number">5</div></div><div class="block"><code>print(<span class="hljs-string">'year balance'</span>)</code><div class="line-number">6</div></div><div class="block"><code></code><div class="line-number">7</div></div><div class="block"><code>y = <span class="hljs-number">1</span></code><div class="line-number">8</div></div><div class="block"><code>b.append(b[y-<span class="hljs-number">1</span>] + b[y-<span class="hljs-number">1</span>]*r) <span class="hljs-comment"># Append new balance to array</span></code><div class="line-number">9</div></div><div class="block"><code>print(<span class="hljs-string">'{0}    {1:.1f}'</span>.<span class="hljs-built_in">format</span>(y, b[y]))</code><div class="line-number">10</div></div><div class="block"><code></code><div class="line-number">11</div></div><div class="block"><code>y = <span class="hljs-number">2</span></code><div class="line-number">12</div></div><div class="block"><code>b.append(b[y-<span class="hljs-number">1</span>] + b[y-<span class="hljs-number">1</span>]*r) <span class="hljs-comment"># Append new balance to array</span></code><div class="line-number">13</div></div><div class="block"><code>print(<span class="hljs-string">'{0}    {1:.1f}'</span>.<span class="hljs-built_in">format</span>(y, b[y]))</code><div class="line-number">14</div></div><div class="block"><code></code><div class="line-number">15</div></div><div class="block"><code>y = <span class="hljs-number">3</span></code><div class="line-number">16</div></div><div class="block"><code>b.append(b[y-<span class="hljs-number">1</span>] + b[y-<span class="hljs-number">1</span>]*r) <span class="hljs-comment"># Append new balance to array</span></code><div class="line-number">17</div></div><div class="block"><code>print(<span class="hljs-string">'{0}    {1:.1f}'</span>.<span class="hljs-built_in">format</span>(y, b[y]))</code><div class="line-number">18</div></div><div class="block"><code></code><div class="line-number">19</div></div><div class="block"><code>y = <span class="hljs-number">4</span></code><div class="line-number">20</div></div><div class="block"><code>b.append(b[y-<span class="hljs-number">1</span>] + b[y-<span class="hljs-number">1</span>]*r) <span class="hljs-comment"># Append new balance to array</span></code><div class="line-number">21</div></div><div class="block"><code>print(<span class="hljs-string">'{0}    {1:.1f}'</span>.<span class="hljs-built_in">format</span>(y, b[y]))</code><div class="line-number">22</div></div></pre>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-comment"># With list and for loop</span></code><div class="line-number">1</div></div><div class="block"><code>r = <span class="hljs-number">0.05</span>  <span class="hljs-comment"># Interest rate</span></code><div class="line-number">2</div></div><div class="block"><code>b = [<span class="hljs-number">100</span>] <span class="hljs-comment"># List of balances</span></code><div class="line-number">3</div></div><div class="block"><code></code><div class="line-number">4</div></div><div class="block"><code>print(<span class="hljs-string">'year balance'</span>)</code><div class="line-number">5</div></div><div class="block"><code><span class="hljs-keyword">for</span> y <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>,<span class="hljs-number">11</span>):</code><div class="line-number">6</div></div><div class="block"><code>    b.append(b[y-<span class="hljs-number">1</span>] + b[y-<span class="hljs-number">1</span>]*r) <span class="hljs-comment"># Append new balance to array</span></code><div class="line-number">7</div></div><div class="block"><code>    print(<span class="hljs-string">'{0}    {1:.1f}'</span>.<span class="hljs-built_in">format</span>(y, b[y]))</code><div class="line-number">8</div></div></pre>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="general-pattern" class="anchor hanchor" href="#general-pattern"><span class="hnumber">3</span>&nbsp;<span class="htext">General Pattern</span></a></h1>
+      </div>
+      <div class="block">
+        <p>Thus far, we have used the number of values between the square brackets as an indicator of how many times the repeated part should be repeated. What is actually happening when we enter</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [<span class="hljs-number">1</span>,<span class="hljs-number">2</span>]</code></div><div class="block"><code>  P = <span class="hljs-number">2</span>*P</code></div></pre>
+      </div>
+      <div class="block">
+        <p>is that Python is executing the commands</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code> i = <span class="hljs-number">1</span></code></div><div class="block"><code> P = <span class="hljs-number">2</span>*P</code></div><div class="block"><code> i = <span class="hljs-number">2</span></code></div><div class="block"><code> P = <span class="hljs-number">2</span>*P</code></div></pre>
+      </div>
+      <div class="block">
+        <p>That is, prior to executing the commands in the body of the <code>for</code> loop, Python is assigning a value to the index variable.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="examples" class="anchor hanchor" href="#examples"><span class="hnumber">3.1</span>&nbsp;<span class="htext">Examples</span></a></h2>
+      </div>
+      <div class="block">
+        <ol class="compact">
+          <li>
+            <div class="block">
+              <p>The set of commands on the left are equivalent to the set of commands on the right.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>]:</code></div><div class="block"><code>  a = i*i</code></div></pre>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>i = <span class="hljs-number">1</span></code><div class="line-number">1</div></div><div class="block"><code>a = i*i</code><div class="line-number">2</div></div><div class="block"><code>i = <span class="hljs-number">2</span></code><div class="line-number">3</div></div><div class="block"><code>a = i*i</code><div class="line-number">4</div></div><div class="block"><code>i = <span class="hljs-number">3</span></code><div class="line-number">5</div></div><div class="block"><code>a = i*i</code><div class="line-number">6</div></div><div class="block"><code>i = <span class="hljs-number">4</span></code><div class="line-number">7</div></div><div class="block"><code>a = i*i</code><div class="line-number">8</div></div></pre>
+      </div>
+      <div class="block">
+        <p>The set of commands on the left are equivalent to the set of commands on the right. Note that because the index variable <code>i</code> appears in the body of the <code>for</code> loop, their actual values matter; a different set of four numbers in the list associated with <code>i</code> will give different values for <code>a</code>.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [<span class="hljs-number">10</span>,<span class="hljs-number">11</span>,<span class="hljs-number">12</span>,<span class="hljs-number">14</span>]:</code></div><div class="block"><code>  a = i*i</code></div></pre>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>i = <span class="hljs-number">10</span></code><div class="line-number">1</div></div><div class="block"><code>a = i*i</code><div class="line-number">2</div></div><div class="block"><code>i = <span class="hljs-number">11</span></code><div class="line-number">3</div></div><div class="block"><code>a = i*i</code><div class="line-number">4</div></div><div class="block"><code>i = <span class="hljs-number">12</span></code><div class="line-number">5</div></div><div class="block"><code>a = i*i</code><div class="line-number">6</div></div><div class="block"><code>i = <span class="hljs-number">14</span></code><div class="line-number">7</div></div><div class="block"><code>a = i*i</code><div class="line-number">8</div></div></pre>
+      </div>
+      <div class="block">
+        <ol start="2" class="compact">
+          <li>
+            <div class="block">
+              <p>In this example, the first two lines do not fit a pattern, but the rest follows the pattern of an index variable being assigned a value and then a statement using the index variable.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>i = <span class="hljs-number">1</span></code><div class="line-number">1</div></div><div class="block"><code>a = <span class="hljs-number">13</span></code><div class="line-number">2</div></div><div class="block"><code>i = <span class="hljs-number">2</span></code><div class="line-number">3</div></div><div class="block"><code>a = i*i</code><div class="line-number">4</div></div><div class="block"><code>i = <span class="hljs-number">3</span></code><div class="line-number">5</div></div><div class="block"><code>a = i*i</code><div class="line-number">6</div></div><div class="block"><code>i = <span class="hljs-number">4</span></code><div class="line-number">7</div></div><div class="block"><code>a = i*i</code><div class="line-number">8</div></div></pre>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>i = <span class="hljs-number">1</span></code></div><div class="block"><code>a = <span class="hljs-number">13</span></code></div><div class="block"><code><span class="hljs-keyword">for</span> i = [<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>]</code></div><div class="block"><code>  a = i*i</code></div></pre>
+      </div>
+      <div class="block">
+        <ol start="3" class="compact">
+          <li>
+            <div class="block">
+              <p>In this example, only the part after the first two lines fits the basic pattern and the repeated part takes up two lines. That is, the statements</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>a = i*i</code></div><div class="block"><code>a = a+<span class="hljs-number">1</span></code></div></pre>
+      </div>
+      <div class="block">
+        <p>are repeated three times.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>i = <span class="hljs-number">1</span></code><div class="line-number">1</div></div><div class="block"><code>a = <span class="hljs-number">13</span></code><div class="line-number">2</div></div><div class="block"><code>i = <span class="hljs-number">2</span></code><div class="line-number">3</div></div><div class="block"><code>a = i*i</code><div class="line-number">4</div></div><div class="block"><code>a = a+<span class="hljs-number">1</span></code><div class="line-number">5</div></div><div class="block"><code>i = <span class="hljs-number">3</span></code><div class="line-number">6</div></div><div class="block"><code>a = i*i</code><div class="line-number">7</div></div><div class="block"><code>a = a+<span class="hljs-number">1</span></code><div class="line-number">8</div></div><div class="block"><code>i = <span class="hljs-number">4</span></code><div class="line-number">9</div></div><div class="block"><code>a = a+<span class="hljs-number">1</span></code><div class="line-number">10</div></div><div class="block"><code>a = i*i</code><div class="line-number">11</div></div></pre>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>i = <span class="hljs-number">1</span></code><div class="line-number">1</div></div><div class="block"><code>a = <span class="hljs-number">13</span></code><div class="line-number">2</div></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>]:</code><div class="line-number">3</div></div><div class="block"><code>  a = i*i</code><div class="line-number">4</div></div><div class="block"><code>  a = a+<span class="hljs-number">1</span></code><div class="line-number">5</div></div></pre>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">3.2</span>&nbsp;<span class="htext">Problems</span></a></h2>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="lists" class="anchor hanchor" href="#lists"><span class="hnumber">4</span>&nbsp;<span class="htext">Lists</span></a></h1>
+      </div>
+      <div class="block">
+        <p>The index variable can be used to populate elements of a list:</p>
+      </div>
+      <div class="block python-run-block">
+        <div class="python-run-pre">
+          <div class="python-run-static">
+            <div class="block"><code>A = [] <span class="hljs-comment"># Declare A to be a list variable</span></code></div>
+            <div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>]:</code></div>
+            <div class="block"><code> A.append(i*i) <span class="hljs-comment"># Append result of i*i calc to end of A</span></code></div>
+            <div class="block"><code>print(A) <span class="hljs-comment"># [0, 1, 4]</span></code></div>
+          </div><textarea class="python-run-code" rows="4" spellcheck="false" style="display:none">A = [] # Declare A to be a list variable
+for i in [0,1,2]:
+  A.append(i*i) # Append result of i*i calc to end of A
+print(A) # [0, 1, 4]</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-539">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-539" readonly="" rows="1" style="display:none"></textarea>
+      </div>
+      <div class="block">
+        <p>is the same as</p>
+      </div>
+      <div class="block python-run-block">
+        <div class="python-run-pre">
+          <div class="python-run-static">
+            <div class="block"><code>A = [<span class="hljs-number">0</span>*<span class="hljs-number">0</span>, <span class="hljs-number">1</span>*<span class="hljs-number">1</span>, <span class="hljs-number">2</span>*<span class="hljs-number">2</span>]</code></div>
+            <div class="block"><code>print(A) <span class="hljs-comment"># [0, 1, 4]</span></code></div>
+          </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">A = [0*0, 1*1, 2*2]
+print(A) # [0, 1, 4]</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-548">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-548" readonly="" rows="1" style="display:none"></textarea>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="examples" class="anchor hanchor" href="#examples"><span class="hnumber">4.1</span>&nbsp;<span class="htext">Examples</span></a></h2>
+      </div>
+      <div class="block">
+        <ol class="compact">
+          <li>
+            <div class="block">
+              <p>Create the list <code>A = [2,3,4,5]</code> and then display it</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = [] <span class="hljs-comment"># Declare A to be a list variable</span></code></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>,<span class="hljs-number">5</span>]:</code></div><div class="block"><code>  A.append(i)</code></div><div class="block"><code>print(A)</code></div></pre>
+      </div>
+      <div class="block">
+        <ol start="2" class="compact">
+          <li>
+            <div class="block">
+              <p>Create the lists <code>A = [2,3,4,5]</code> and <code>B = [0,1,2,3]</code> and then display them.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <p>Answer:</p>
+      </div>
+      <div class="block">
+        <p>In this problem, <code>A</code> and <code>B</code> each have four elements. We could create them using two <code>for</code> loops</p>
+      </div>
+      <div class="block python-run-block">
+        <div class="python-run-pre">
+          <div class="python-run-static">
+            <div class="block"><code>A = []</code>
+              <div class="line-number">1</div>
+            </div>
+            <div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>,<span class="hljs-number">5</span>]:</code>
+              <div class="line-number">2</div>
+            </div>
+            <div class="block"><code> A.append(i)</code>
+              <div class="line-number">3</div>
+            </div>
+            <div class="block"><code>print(A)</code>
+              <div class="line-number">4</div>
+            </div>
+            <div class="block"><code>B = []</code>
+              <div class="line-number">5</div>
+            </div>
+            <div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>]:</code>
+              <div class="line-number">6</div>
+            </div>
+            <div class="block"><code> B.append(i)</code>
+              <div class="line-number">7</div>
+            </div>
+            <div class="block"><code>print(A)</code>
+              <div class="line-number">8</div>
+            </div>
+            <div class="block"><code>print(B)</code>
+              <div class="line-number">9</div>
+            </div>
+          </div><textarea class="python-run-code" rows="9" spellcheck="false" style="display:none">A = []
+for i in [2,3,4,5]:
+  A.append(i)
+print(A)
+B = []
+for i in [0,1,2,3]:
+  B.append(i)
+print(A)
+print(B)</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-570">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-570" readonly="" rows="1" style="display:none"></textarea>
+      </div>
+      <div class="block">
+        <p>In general, code with fewer loops will run faster. So it is more efficient to use</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = []</code><div class="line-number">1</div></div><div class="block"><code>B = []</code><div class="line-number">2</div></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>]:</code><div class="line-number">3</div></div><div class="block"><code>  A.append(i+<span class="hljs-number">2</span>)</code><div class="line-number">4</div></div><div class="block"><code>  B.append(i)</code><div class="line-number">5</div></div><div class="block"><code>print(A)</code><div class="line-number">6</div></div><div class="block"><code>print(B)</code><div class="line-number">7</div></div></pre>
+      </div>
+      <div class="block">
+        <ol start="2" class="compact">
+          <li>
+            <div class="block">
+              <p>Create the array <code>A = [5,4,3,2,1]</code> using <code>for i in [0,1,2,3,4]:</code></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = []</code></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>]:</code></div><div class="block"><code>  A.append(<span class="hljs-number">5</span>-i)</code></div><div class="block"><code>print(A) <span class="hljs-comment"># [5, 4, 3, 2, 1]</span></code></div></pre>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">4.2</span>&nbsp;<span class="htext">Problems</span></a></h2>
+      </div>
+      <div class="block">
+        <ol class="compact">
+          <li>
+            <div class="block">
+              <p>What will be displayed when the following programs are executed? If an error message is displayed, describe the reason for the error.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = []</code></div><div class="block"><code><span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> [<span class="hljs-number">9</span>, <span class="hljs-number">10</span>, <span class="hljs-number">11</span>]:</code></div><div class="block"><code>  A.append(k+<span class="hljs-number">1</span>)</code></div><div class="block"><code>print(A)</code></div></pre>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = []</code><div class="line-number">1</div></div><div class="block"><code>B = []</code><div class="line-number">2</div></div><div class="block"><code><span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> [<span class="hljs-number">9</span>, <span class="hljs-number">10</span>, <span class="hljs-number">11</span>]:</code><div class="line-number">3</div></div><div class="block"><code>  B.append(k)</code><div class="line-number">4</div></div><div class="block"><code>  A.append(B[k-<span class="hljs-number">9</span>])</code><div class="line-number">5</div></div><div class="block"><code>print(A)</code><div class="line-number">6</div></div><div class="block"><code>print(B)</code><div class="line-number">7</div></div></pre>
+      </div>
+      <div class="block">
+        <ol start="2" class="compact">
+          <li>
+            <div class="block">
+              <p>Rewrite the last four lines in the following using a <code>for</code> loop.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = [<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>]</code><div class="line-number">1</div></div><div class="block"><code>A[<span class="hljs-number">0</span>] = A[<span class="hljs-number">0</span>] + <span class="hljs-number">0</span></code><div class="line-number">2</div></div><div class="block"><code>A[<span class="hljs-number">1</span>] = A[<span class="hljs-number">1</span>] + <span class="hljs-number">1</span></code><div class="line-number">3</div></div><div class="block"><code>A[<span class="hljs-number">2</span>] = A[<span class="hljs-number">2</span>] + <span class="hljs-number">2</span></code><div class="line-number">4</div></div><div class="block"><code>A[<span class="hljs-number">3</span>] = A[<span class="hljs-number">3</span>] + <span class="hljs-number">3</span></code><div class="line-number">5</div></div></pre>
+      </div>
+      <div class="block">
+        <p>Answer</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = [<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>]</code></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">4</span>):</code></div><div class="block"><code>  A[i] = A[i] + i</code></div></pre>
+      </div>
+      <div class="block">
+        <ol start="3" class="compact">
+          <li>
+            <div class="block">
+              <p>Predict what will be printed when the following lines are executed. Rewrite the last four lines in the following using a <code>for</code> loop.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>]</code><div class="line-number">1</div></div><div class="block"><code>B = [<span class="hljs-number">11</span>, <span class="hljs-number">12</span>, <span class="hljs-number">13</span>, <span class="hljs-number">14</span>, <span class="hljs-number">15</span>]</code><div class="line-number">2</div></div><div class="block"><code>A[<span class="hljs-number">0</span>] = A[<span class="hljs-number">0</span>] + B[<span class="hljs-number">1</span>]</code><div class="line-number">3</div></div><div class="block"><code>A[<span class="hljs-number">1</span>] = A[<span class="hljs-number">1</span>] + B[<span class="hljs-number">2</span>]</code><div class="line-number">4</div></div><div class="block"><code>A[<span class="hljs-number">2</span>] = A[<span class="hljs-number">2</span>] + B[<span class="hljs-number">3</span>]</code><div class="line-number">5</div></div><div class="block"><code>A[<span class="hljs-number">3</span>] = A[<span class="hljs-number">3</span>] + B[<span class="hljs-number">4</span>]</code><div class="line-number">6</div></div><div class="block"><code>print(A)</code><div class="line-number">7</div></div></pre>
+      </div>
+      <div class="block">
+        <p>Answer</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>]</code></div><div class="block"><code>B = [<span class="hljs-number">11</span>, <span class="hljs-number">12</span>, <span class="hljs-number">13</span>, <span class="hljs-number">14</span>, <span class="hljs-number">15</span>]</code></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">4</span>):</code></div><div class="block"><code>  A[i] = A[i] + B[i+<span class="hljs-number">1</span>]</code></div></pre>
+      </div>
+      <div class="block">
+        <ol start="4" class="compact">
+          <li>
+            <div class="block">
+              <p>Predict what will be printed when the following lines are executed. Rewrite the last four lines in the following using a <code>for</code> loop.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = [<span class="hljs-number">11</span>, <span class="hljs-number">12</span>, <span class="hljs-number">13</span>, <span class="hljs-number">14</span>, <span class="hljs-number">15</span>]</code><div class="line-number">1</div></div><div class="block"><code>A[<span class="hljs-number">0</span>] = A[<span class="hljs-number">0</span>] + A[<span class="hljs-number">1</span>]</code><div class="line-number">2</div></div><div class="block"><code>A[<span class="hljs-number">1</span>] = A[<span class="hljs-number">1</span>] + A[<span class="hljs-number">2</span>]</code><div class="line-number">3</div></div><div class="block"><code>A[<span class="hljs-number">2</span>] = A[<span class="hljs-number">2</span>] + A[<span class="hljs-number">3</span>]</code><div class="line-number">4</div></div><div class="block"><code>A[<span class="hljs-number">3</span>] = A[<span class="hljs-number">3</span>] + A[<span class="hljs-number">4</span>]</code><div class="line-number">5</div></div><div class="block"><code>print(A)</code><div class="line-number">6</div></div></pre>
+      </div>
+      <div class="block">
+        <p>Answer</p>
+      </div>
+      <div class="block">
+        <p><code>[23, 25, 27, 29, 15]</code> is printed.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = [<span class="hljs-number">11</span>, <span class="hljs-number">12</span>, <span class="hljs-number">13</span>, <span class="hljs-number">14</span>, <span class="hljs-number">15</span>]</code></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">4</span>):</code></div><div class="block"><code>  A[i] = A[i] + A[i+<span class="hljs-number">1</span>]</code></div><div class="block"><code>print(A)</code></div></pre>
+      </div>
+      <div class="block">
+        <ol start="5" class="compact">
+          <li>
+            <div class="block">
+              <p>Write a <code>for</code> loop that adds all of the elements in a list of arbitrary length. Do not use the <code>sum</code> function.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <p>Answer</p>
+      </div>
+      <div class="block">
+        <p>Without a <code>for</code> loop, an algorithm is</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = [<span class="hljs-number">11</span>,<span class="hljs-number">12</span>,<span class="hljs-number">13</span>,<span class="hljs-number">14</span>]</code><div class="line-number">1</div></div><div class="block"><code>s = A[<span class="hljs-number">0</span>] <span class="hljs-comment"># s is sum variable</span></code><div class="line-number">2</div></div><div class="block"><code>s = s + A[<span class="hljs-number">1</span>]</code><div class="line-number">3</div></div><div class="block"><code>s = s + A[<span class="hljs-number">2</span>]</code><div class="line-number">4</div></div><div class="block"><code>s = s + A[<span class="hljs-number">3</span>]</code><div class="line-number">5</div></div></pre>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = [<span class="hljs-number">11</span>,<span class="hljs-number">12</span>,<span class="hljs-number">13</span>,<span class="hljs-number">14</span>]</code><div class="line-number">1</div></div><div class="block"><code>s = <span class="hljs-number">0</span> <span class="hljs-comment"># sum variable</span></code><div class="line-number">2</div></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(A)):</code><div class="line-number">3</div></div><div class="block"><code>  s = s + A[i]</code><div class="line-number">4</div></div><div class="block"><code>print(s)</code><div class="line-number">5</div></div></pre>
+      </div>
+      <div class="block">
+        <ol start="6" class="compact">
+          <li>
+            <div class="block">
+              <p>Re-write the repeated lines with <code>append</code> using a <code>for</code> loop.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = [<span class="hljs-number">11</span>, <span class="hljs-number">12</span>, <span class="hljs-number">13</span>, <span class="hljs-number">14</span>]</code><div class="line-number">1</div></div><div class="block"><code>B = [<span class="hljs-number">20</span>, <span class="hljs-number">21</span>, <span class="hljs-number">22</span>, <span class="hljs-number">23</span>]</code><div class="line-number">2</div></div><div class="block"><code>C = []</code><div class="line-number">3</div></div><div class="block"><code>C.append(A[<span class="hljs-number">1</span>] + B[<span class="hljs-number">0</span>])</code><div class="line-number">4</div></div><div class="block"><code>C.append(A[<span class="hljs-number">2</span>] + B[<span class="hljs-number">1</span>])</code><div class="line-number">5</div></div><div class="block"><code>C.append(A[<span class="hljs-number">3</span>] + B[<span class="hljs-number">2</span>])</code><div class="line-number">6</div></div><div class="block"><code>print(C)</code><div class="line-number">7</div></div></pre>
+      </div>
+      <div class="block">
+        <p>Answer</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = [<span class="hljs-number">11</span>, <span class="hljs-number">12</span>, <span class="hljs-number">13</span>, <span class="hljs-number">14</span>]</code><div class="line-number">1</div></div><div class="block"><code>B = [<span class="hljs-number">20</span>, <span class="hljs-number">21</span>, <span class="hljs-number">22</span>, <span class="hljs-number">23</span>]</code><div class="line-number">2</div></div><div class="block"><code>C = []</code><div class="line-number">3</div></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-number">3</span>): <span class="hljs-comment"># or for in [0, 1, 2]</span></code><div class="line-number">4</div></div><div class="block"><code>  C.append(A[i+<span class="hljs-number">1</span>] + B[i])</code><div class="line-number">5</div></div><div class="block"><code>print(C)</code><div class="line-number">6</div></div></pre>
+      </div>
+      <div class="block">
+        <ol start="7" class="compact">
+          <li>
+            <div class="block">
+              <p>Create the list <code>A = [9, 10, 11, 12]</code> using a <code>for</code> loop.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <p>Answer</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = []</code></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-number">4</span>):</code></div><div class="block"><code>  A.append(i + <span class="hljs-number">9</span>)</code></div><div class="block"><code>print(A)</code></div></pre>
+      </div>
+      <div class="block">
+        <p>or</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = []</code></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">9</span>, <span class="hljs-number">13</span>):</code></div><div class="block"><code>  A.append(i)</code></div><div class="block"><code>print(A)</code></div></pre>
+      </div>
+      <div class="block">
+        <ol start="8" class="compact">
+          <li>
+            <div class="block">
+              <p>Create the list <code>A = [9, 12, 15, 18, 21, 24]</code> using a <code>for</code> loop.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <p>Answer</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = []</code></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">9</span>, <span class="hljs-number">25</span>, <span class="hljs-number">3</span>):</code></div><div class="block"><code>  A.append(i)</code></div><div class="block"><code>print(A)</code></div></pre>
+      </div>
+      <div class="block">
+        <ol start="9" class="compact">
+          <li>
+            <div class="block">
+              <p>Create the list <code>A = [9, 6, 3, 0]</code> using a <code>for</code> loop.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <p>Answer</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = []</code></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-number">4</span>):</code></div><div class="block"><code>  A.append(<span class="hljs-number">9</span>-i*<span class="hljs-number">3</span>)</code></div><div class="block"><code>print(A)</code></div></pre>
+      </div>
+      <div class="block">
+        <p>or</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>A = []</code></div><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">9</span>, <span class="hljs-number">0</span>, -<span class="hljs-number">3</span>):</code></div><div class="block"><code>  A.append(i)</code></div><div class="block"><code>print(A)</code></div></pre>
+      </div>
+      <div class="block">
+        <ol start="10" class="compact">
+          <li>
+            <div class="block">
+              <p>Write a <code>for</code> loop that computes the sum of the squares of all elements in an array. For example, if the array is A = [1,2,3,4,5], the sum should be 1 + 4 + 9 + 16 + 25 = 55. Do not use the functions <code>sum</code> function or functions from external libraries (i.e., no <code>import</code> statements).</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="range" class="anchor hanchor" href="#range"><span class="hnumber">5</span>&nbsp;<span class="htext"><code>range</code></span></a></h1>
+      </div>
+      <div class="block">
+        <p>The notation</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>]:</pre>
+      </div>
+      <div class="block">
+        <p>is acceptable, but most often instead of specifying a list of values for the index variable, the <code>range</code> function is used. This is especially useful when the list would need to be very long.</p>
+      </div>
+      <div class="block">
+        <p>Instead of writing:</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><span class="hljs-keyword">for</span> <span class="hljs-keyword">in</span> [<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>,<span class="hljs-number">5</span>,<span class="hljs-number">6</span>,<span class="hljs-number">7</span>,<span class="hljs-number">8</span>,<span class="hljs-number">9</span>]:</pre>
+      </div>
+      <div class="block">
+        <p>we can write:</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">10</span>):</pre>
+      </div>
+      <div class="block">
+        <p>which is read, “Start at 0 and increment in steps of 1. Stop at 10-1.”.</p>
+      </div>
+      <div class="block">
+        <p>The range function can be used to start counting at a number other than zero and can also be used to count in steps.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="stop-only" class="anchor hanchor" href="#stop-only"><span class="hnumber">5.1</span>&nbsp;<span class="htext">Stop Only</span></a></h2>
+      </div>
+      <div class="block">
+        <pre class="language-python"><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(stop): <span class="hljs-comment"># Equiv. to for i in [0, 1, ..., stop-1]</span></pre>
+      </div>
+      <div class="block">
+        <p>For example,</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>): <span class="hljs-comment"># range(3) -&gt; [0, 1, 2]</span></code></div><div class="block"><code>  print(<span class="hljs-string">"i ="</span>, i)</code></div></pre>
+      </div>
+      <div class="block">
+        <p>will print</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>i = <span class="hljs-number">0</span></code></div><div class="block"><code>i = <span class="hljs-number">1</span></code></div><div class="block"><code>i = <span class="hljs-number">2</span></code></div></pre>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="start-and-stop" class="anchor hanchor" href="#start-and-stop"><span class="hnumber">5.2</span>&nbsp;<span class="htext">Start and Stop</span></a></h2>
+      </div>
+      <div class="block">
+        <pre class="language-python"><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(start, stop):</pre>
+      </div>
+      <div class="block">
+        <p>is equivalent to</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [start, start+<span class="hljs-number">1</span>, start+<span class="hljs-number">2</span>, ..., stop-<span class="hljs-number">1</span>]:</pre>
+      </div>
+      <div class="block">
+        <p>For example,</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>, <span class="hljs-number">6</span>): <span class="hljs-comment"># range(3, 6) -&gt; [3, 4, 5]</span></code></div><div class="block"><code>  print(<span class="hljs-string">"i ="</span>, i)</code></div></pre>
+      </div>
+      <div class="block">
+        <p>will print</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>i = <span class="hljs-number">3</span></code></div><div class="block"><code>i = <span class="hljs-number">4</span></code></div><div class="block"><code>i = <span class="hljs-number">5</span></code></div></pre>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="start-stop-and-step" class="anchor hanchor" href="#start-stop-and-step"><span class="hnumber">5.3</span>&nbsp;<span class="htext">Start, Stop, and Step</span></a></h2>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(start, stop, step):</code></div><div class="block"><code><span class="hljs-comment"># Equiv. to for i in [start, start+step, start+2*step, stop-1]:</span></code></div></pre>
+      </div>
+      <div class="block">
+        <p>is equivalent to</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> [start, start+step, start+<span class="hljs-number">2</span>*step, ..., stop-<span class="hljs-number">1</span>]:</pre>
+      </div>
+      <div class="block">
+        <p>For example,</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>, <span class="hljs-number">9</span>, <span class="hljs-number">2</span>):</code></div><div class="block"><code>  print(<span class="hljs-string">"i ="</span>, i)</code></div></pre>
+      </div>
+      <div class="block">
+        <p>will print</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>i = <span class="hljs-number">3</span></code></div><div class="block"><code>i = <span class="hljs-number">5</span></code></div><div class="block"><code>i = <span class="hljs-number">7</span></code></div></pre>
+      </div>
+      <div class="block">
+        <p><code>step</code> can be a negative number provided that <code>stop &lt;= start</code></p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">9</span>, <span class="hljs-number">0</span>, -<span class="hljs-number">2</span>):</code></div><div class="block"><code>  print(<span class="hljs-string">"i ="</span>, i)</code></div></pre>
+      </div>
+      <div class="block">
+        <p>will print</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>i = <span class="hljs-number">9</span></code><div class="line-number">1</div></div><div class="block"><code>i = <span class="hljs-number">7</span></code><div class="line-number">2</div></div><div class="block"><code>i = <span class="hljs-number">5</span></code><div class="line-number">3</div></div><div class="block"><code>i = <span class="hljs-number">3</span></code><div class="line-number">4</div></div><div class="block"><code>i = <span class="hljs-number">1</span></code><div class="line-number">5</div></div></pre>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">5.4</span>&nbsp;<span class="htext">Problems</span></a></h2>
+      </div>
+      <div class="block">
+        <p>What will happen when these commands are executed?</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>):</code></div><div class="block"><code>  print(i)</code></div></pre>
+      </div>
+      <div class="block">
+        <p>What will happen when these commands are executed?</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>, <span class="hljs-number">6</span>, <span class="hljs-number">1</span>):</code></div><div class="block"><code>  print(i)</code></div></pre>
+      </div>
+      <div class="block">
+        <p>What will happen when these commands are executed?</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">10</span>, <span class="hljs-number">2</span>):</code></div><div class="block"><code>  print(i)</code></div></pre>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="while" class="anchor hanchor" href="#while"><span class="hnumber">6</span>&nbsp;<span class="htext"><code>while</code></span></a></h1>
+      </div>
+      <div class="block">
+        <p>A second method of repeating commands involves the use of the <code>while</code> statement. The loop executes as long as the test condition is true. The general syntax is</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">while</span> test:</code></div><div class="block"><code>  Commands</code></div></pre>
+      </div>
+      <div class="block">
+        <p>In the following example, the commands <code>P=1.1*P</code> and <code>i = i+1</code> are repeated provided that <code>P</code> is less than 1000. The last line of the program displays the last value of <code>P</code>.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>i = <span class="hljs-number">0</span></code><div class="line-number">1</div></div><div class="block"><code>P = <span class="hljs-number">100</span></code><div class="line-number">2</div></div><div class="block"><code><span class="hljs-keyword">while</span> (P &lt; <span class="hljs-number">1000</span>):</code><div class="line-number">3</div></div><div class="block"><code>  P = <span class="hljs-number">1.1</span>*P;</code><div class="line-number">4</div></div><div class="block"><code>  i = i+<span class="hljs-number">1</span>;</code><div class="line-number">5</div></div><div class="block"><code>print(<span class="hljs-string">"Final value of P ="</span>, P)</code><div class="line-number">6</div></div><div class="block"><code>print(<span class="hljs-string">"Final value of i ="</span>, i)</code><div class="line-number">7</div></div></pre>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="break" class="anchor hanchor" href="#break"><span class="hnumber">7</span>&nbsp;<span class="htext"><code>break</code></span></a></h1>
+      </div>
+      <div class="block">
+        <p>The <code>break</code> command can be used to terminate the execution of a <code>while</code> or <code>for</code> loop. In the following program, the value of <code>i</code> is checked before it is printed out. If <code>i &gt; 10</code>, execution of the loop terminates. The result is the numbers 0, 1, …, 10 are printed.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">100</span>):</code><div class="line-number">1</div></div><div class="block"><code>  <span class="hljs-keyword">if</span> i &gt; <span class="hljs-number">10</span>:</code><div class="line-number">2</div></div><div class="block"><code>    <span class="hljs-keyword">break</span></code><div class="line-number">3</div></div><div class="block"><code>  print(i)</code><div class="line-number">4</div></div><div class="block"><code>print(<span class="hljs-string">"Done with loop"</span>)</code><div class="line-number">5</div></div></pre>
+      </div>
+      <div class="block">
+        <p>The result is that the following is displayed.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-number">0</span></code><div class="line-number">1</div></div><div class="block"><code><span class="hljs-number">1</span></code><div class="line-number">2</div></div><div class="block"><code><span class="hljs-number">2</span></code><div class="line-number">3</div></div><div class="block"><code><span class="hljs-number">3</span></code><div class="line-number">4</div></div><div class="block"><code><span class="hljs-number">4</span></code><div class="line-number">5</div></div><div class="block"><code><span class="hljs-number">5</span></code><div class="line-number">6</div></div><div class="block"><code><span class="hljs-number">6</span></code><div class="line-number">7</div></div><div class="block"><code><span class="hljs-number">7</span></code><div class="line-number">8</div></div><div class="block"><code><span class="hljs-number">8</span></code><div class="line-number">9</div></div><div class="block"><code><span class="hljs-number">9</span></code><div class="line-number">10</div></div><div class="block"><code><span class="hljs-number">10</span></code><div class="line-number">11</div></div><div class="block"><code>Done <span class="hljs-keyword">with</span> loop</code><div class="line-number">12</div></div></pre>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="continue" class="anchor hanchor" href="#continue"><span class="hnumber">8</span>&nbsp;<span class="htext"><code>continue</code></span></a></h1>
+      </div>
+      <div class="block">
+        <p>The continue statement can be used to block the execution of code that follows it in the body of a <code>for</code> or <code>while</code> loop. For example</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">20</span>):</code></div><div class="block"><code>  <span class="hljs-keyword">if</span> i &lt; <span class="hljs-number">10</span>:</code></div><div class="block"><code>    <span class="hljs-keyword">continue</span> <span class="hljs-comment"># Don't execute following lines if i &lt; 10</span></code></div><div class="block"><code>  print(<span class="hljs-string">"i = "</span>, i)</code></div></pre>
+      </div>
+      <div class="block">
+        <p>The result is that the following is displayed.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-number">10</span></code><div class="line-number">1</div></div><div class="block"><code><span class="hljs-number">11</span></code><div class="line-number">2</div></div><div class="block"><code><span class="hljs-number">12</span></code><div class="line-number">3</div></div><div class="block"><code><span class="hljs-number">13</span></code><div class="line-number">4</div></div><div class="block"><code><span class="hljs-number">14</span></code><div class="line-number">5</div></div><div class="block"><code><span class="hljs-number">15</span></code><div class="line-number">6</div></div><div class="block"><code><span class="hljs-number">16</span></code><div class="line-number">7</div></div><div class="block"><code><span class="hljs-number">17</span></code><div class="line-number">8</div></div><div class="block"><code><span class="hljs-number">18</span></code><div class="line-number">9</div></div><div class="block"><code><span class="hljs-number">19</span></code><div class="line-number">10</div></div></pre>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -28,9 +28,29 @@ Subtitle: PHYS 251<br>Spring, 2027
 
 # Notes
 
-This list of notes will be extended as topics are covered.
+This list of notes will be extended as topics are covered in class.
 
-[print](notes/print.html) | [math](notes/math.html) | [operators](notes/operators.html) | [if](notes/if.html) | [lists](notes/lists.html) | [functions](notes/functions.html)
+|
+[print](notes/print.html)
+|
+[math](notes/math.html)
+|
+[operators](notes/operators.html)
+|
+[if](notes/if.html)
+|
+[lists](notes/lists.html)
+|
+[functions](notes/functions.html)
+|
+
+Advanced notes not covered in class or on quizzes and exams:
+
+|
+[lists](notes/lists-advanced.html)
+|
+[functions](notes/functions-advanced.html)
+|
 
 # Class Schedule and Log
 

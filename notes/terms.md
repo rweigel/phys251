@@ -2,45 +2,7 @@
 Title: Terminology
 ```
 
-# Copy by {reference, value}
-
-# Terminology
-
-# Comment
-
-# String
-
-# Character
-
-# Command Line
-
-# Interpreter
-
-# Interactive Development Environment (IDE)
-
-# Terminal/Console
-
-# Standard Out
-
-# Data Type
-
-# Data Structure
-
-## List
-
-## Tuple
-
-## Dict
-
-## Class
-
 # Assignment
-
-# Variable
-
-# Function
-
-Take arguments and keyword arguments and possibly return a value.
 
 In programs, one often assigns values to variables.
 
@@ -50,7 +12,7 @@ b = 3
 c = a*b 
 ```
 
-Technically, `a=2` means
+Technically, `a = 2` means
 
 > The value of 2 is assigned to the variable named `a`
 
@@ -71,8 +33,90 @@ a = a + 1
 
 If one uses algebra on the last line, you will conclude `0 = 1`!
 
-See also
-* [Section 1.2.4 of Structure and Interpretation of Computer Programs](https://wizardforcel.gitbooks.io/sicp-in-python/content/2.html)
+See also [Section 1.2.4 of Structure and Interpretation of Computer Programs](https://wizardforcel.gitbooks.io/sicp-in-python/content/2.html).
+
+# Attributes
+
+Some objects and modules have attributes. These are usually constants or quantities that are pre-calculated.
+
+```python
+import math    # Import math module
+print(math.pi) # 3.141592653589793
+print(math.e)  # 2.718281828459045
+```
+
+A key difference in notation when using an attribute versus a method is a method does not take arguments.
+
+```python
+import math        # Import math module
+print(math.pi)     # Correct usage
+print(math.pi())   # Error b/c pi is an attribute and not a method
+print(math.pi(10)) # Error b/c pi is an attribute and not a method
+```
+
+In NumPy, the primary data object is called an `ndarray`, which has attributes that indicate its shape and size.
+
+```python
+import numpy as np
+
+# Create 2x3 ndarray
+A = np.array([[1, 2, 3],[1, 1, 1]])
+print(A)
+# [[1 2 3]
+#  [1 1 1]]
+
+# Use size attribute to find number of elements in A
+print(A.size) # 6
+
+# Use shape attribute to find number of rows and columns in A
+print(A.shape) # (2, 3)
+
+# Use flatten method to create a 1-D ndarray
+B = A.flatten()
+print(B) # [1 2 3 1 1 1]
+print(B.size)  # 6
+print(B.shape) # (6,)
+```
+
+# Broadcasting
+
+# Character
+
+# Class
+
+# Command Line
+
+# Comment
+
+# Data Structure
+
+# Data Type
+
+# Dict
+
+# f-string
+
+# Format specifier
+
+# Functions
+
+Functions take arguments and possibly return a value.
+
+# Interactive Development Environment (IDE)
+
+# Interpreter
+
+# In-place modification
+
+# Indexing
+
+## Off-by-one
+
+## Zero-based
+
+## Negative
+
+# List
 
 # Methods
 
@@ -97,7 +141,7 @@ print(type(x)) # NoneType
 
 # Modules
 
-A **module** is a collection of **functions**. In an advanced command line interface such as IPython or Spyder, _tab completion_ can be used to list all of the functions available in a module (e.g., by entering `math.` and then pressing the `TAB` key.).
+A **module** is a collection of **functions** and **attributes**. In an advanced command line interface such as IPython or Spyder, _tab completion_ can be used to list all of the functions available in a module (e.g., by entering `math.` and then pressing the `TAB` key.).
 
 There are two ways to import the functions in the module. The standard method is to use `import MODULENAME` as in
 
@@ -160,8 +204,7 @@ import matplotlib as mpl
 import numpy as np
 ```
 
-References:
-1. [https://docs.python.org/3/tutorial/modules.html](https://docs.python.org/3/tutorial/modules.html)
+See also [https://docs.python.org/3/tutorial/modules.html](https://docs.python.org/3/tutorial/modules.html).
 
 # Objects
 
@@ -170,17 +213,17 @@ Thus far, I have used the term **variable**, e.g.,
 ```python
 # Assign value 1 to variable named a. 
 # a will have an integer data type.
-a = 1 
+a = 1
 ```
 
-In many programming languages,  **variable** is the correct term, but in Python technically what we commonly refer to as variables are **objects**.
+In many programming languages, **variable** is the correct term, but in Python technically what we commonly refer to as variables are **objects**.
 
 ```python
 a = 1 # a is an object of class 'int'
 print(type(a)) # <class 'int'>
 ```
 
-Every type of object in Python has associated **attributes** and **methods**  (covered previously). In Spyder and IPython, the attributes and methods can be seen by entering a variable name followed by a dot and then pressing the tab key (referred to as "tab completion").
+Every type of object in Python has associated **attributes** and **methods**. In Spyder and IPython, the attributes and methods can be seen by entering a variable name followed by a dot and then pressing the tab key (referred to as "tab completion").
 
 ```python
 a = 1.1 
@@ -209,45 +252,40 @@ b.reverse() # reverse is a method that reverses the order of elements in a list
 print(b) # [10, 9]
 ```
 
-# Attributes
+# Mutable
 
-Some objects and modules have attributes. These are usually constants or quantities that are pre-calculated.
-
-```python
-import math    # Import math module
-print(math.pi) # 3.141592653589793
-print(math.e)  # 2.718281828459045
-```
-
-A key difference in notation when using an attribute versus a method is a method does not take arguments.
+A mutable object is an object whose state or content can be changed after it is created. Lists and dictionaries are common examples of mutable objects in Python.
 
 ```python
-import math        # Import math module
-print(math.pi)     # Correct usage
-print(math.pi())   # Error b/c pi is an attribute and not a method
-print(math.pi(10)) # Error b/c pi is an attribute and not a method
+c = [1, 2, 3] # c is a list object
+c.append(4) # modifies the list in place
+print(c) # [1, 2, 3, 4]
 ```
 
-In NumPy, the primary data object is called an `ndarray`, which has attributes that indicate its shape and size.
+An immutable object is an object whose state or content cannot be changed after it is created. Common examples of immutable objects in Python include integers, floats, strings, and tuples.
 
 ```python
-import numpy as np
-
-# Create 2x3 ndarray
-A = np.array([[1, 2, 3],[1, 1, 1]])
-print(A)
-# [[1 2 3]
-#  [1 1 1]]
-
-# Use size attribute to find number of elements in A
-print(A.size) # 6
-
-# Use shape attribute to find number of rows and columns in A
-print(A.shape) # (2, 3)
-
-# Use flatten method to create a 1-D ndarray
-B = A.flatten()
-print(B) # [1 2 3 1 1 1]
-print(B.size)  # 6
-print(B.shape) # (6,)
+d = 1.1
+# There is no way to change the value 1.1 to something else. I can't say d[0] = 2 to make d = 2.1.
 ```
+
+# Operator precedence
+
+# Shallow Copy
+
+# Deep Copy
+
+# Standard Out
+
+# String
+
+# Syntatic Sugar
+
+https://realpython.com/syntactic-sugar-python/
+
+
+# Terminal/Console
+
+# Tuple
+
+# Variable

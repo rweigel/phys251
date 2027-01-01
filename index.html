@@ -338,16 +338,32 @@
       position: absolute;
       right: 0.2em;
       bottom: 0.2em;
-      background-color: green;
-      opacity: 0.85;
+      box-sizing: border-box;
+      width: 1.75em;
+      height: 1.75em;
+      background-color: rgba(0, 0, 0, 0.55);
       color: white;
       border-width: medium;
       border-style: none;
       border-color: currentcolor;
       border-image: none;
-      border-radius: 3px;
-      padding: 0.15em 0.6em;
+      border-radius: 50%;
+      padding: 0px;
+      overflow: hidden;
+      text-align: start;
+      text-indent: 100%;
+      white-space: nowrap;
       cursor: pointer;
+    }
+
+    .python-run-button::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-block: 0.35em solid transparent;
+      border-left: 0.6em solid;
+      transform: translate(-33.333%, -50%);
     }
 
     .python-run-button:disabled {
@@ -908,10 +924,16 @@
         <h1><a name="notes" class="anchor hanchor" href="#notes"><span class="hnumber">2</span>&nbsp;<span class="htext">Notes</span></a></h1>
       </div>
       <div class="block">
-        <p>This list of notes will be extended as topics are covered.</p>
+        <p>This list of notes will be extended as topics are covered in class.</p>
       </div>
       <div class="block">
-        <p><a href="notes/print.html">print</a> | <a href="notes/math.html">math</a> | <a href="notes/operators.html">operators</a> | <a href="notes/if.html">if</a> | <a href="notes/lists.html">lists</a> | <a href="notes/functions.html">functions</a></p>
+        <p>| <a href="notes/print.html">print</a> | <a href="notes/math.html">math</a> | <a href="notes/operators.html">operators</a> | <a href="notes/if.html">if</a> | <a href="notes/lists.html">lists</a> | <a href="notes/functions.html">functions</a> |</p>
+      </div>
+      <div class="block">
+        <p>Advanced notes not covered in class or on quizzes and exams:</p>
+      </div>
+      <div class="block">
+        <p>| <a href="notes/lists-advanced.html">lists</a> | <a href="notes/functions-advanced.html">functions</a> |</p>
       </div>
     </div>
     <div class="section">
