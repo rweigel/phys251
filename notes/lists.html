@@ -5,7 +5,6 @@
   <meta charset="utf-8">
   <title>lists</title>
   <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%220.9em%22 font-size=%22100%22&gt;📖&lt;/text&gt;&lt;/svg&gt;">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
   <link id="hljs-css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css">
   <style>
     #toc>ol ol {
@@ -867,64 +866,13 @@
   <div id="toc" style="min-width: 5em;">
     <ol>
       <li>
-        <a href="#accessing-and-modifying-elements">
-          <span class="toctext">Accessing and Modifying Elements</span>
+        <a href="#accessing">
+          <span class="toctext">Accessing</span>
         </a>
         <ol class="toc" style="display: none;">
           <li>
-            <a href="#accessing-a-single-element">
-              <span class="toctext">Accessing a Single Element</span>
-            </a>
-          </li>
-          <li>
-            <a href="#problems">
-              <span class="toctext">Problems</span>
-            </a>
-          </li>
-          <li>
-            <a href="#modifying-a-single-element">
-              <span class="toctext">Modifying a Single Element</span>
-            </a>
-            <ol class="toc" style="display: none;">
-              <li>
-                <a href="#problems">
-                  <span class="toctext">Problems</span>
-                </a>
-              </li>
-            </ol>
-          </li>
-          <li>
-            <a href="#accessing-multiple-contiguous-elements-slicing">
-              <span class="toctext">Accessing Multiple Contiguous Elements (slicing)</span>
-            </a>
-          </li>
-          <li>
-            <a href="#examples">
-              <span class="toctext">Examples</span>
-            </a>
-            <ol class="toc" style="display: none;">
-              <li>
-                <a href="#problems">
-                  <span class="toctext">Problems</span>
-                </a>
-              </li>
-            </ol>
-          </li>
-          <li>
-            <a href="#modifying-multiple-contiguous-elements">
-              <span class="toctext">Modifying Multiple Contiguous Elements</span>
-            </a>
-            <ol class="toc" style="display: none;">
-              <li>
-                <a href="#problems">
-                  <span class="toctext">Problems</span>
-                </a>
-              </li>
-            </ol>
-          </li>
-          <li>
-            <a href="#accessing-multiple-non-contiguous-elements">
-              <span class="toctext">Accessing Multiple Non-Contiguous Elements</span>
+            <a href="#single-element">
+              <span class="toctext">Single Element</span>
             </a>
             <ol class="toc" style="display: none;">
               <li>
@@ -940,10 +888,82 @@
             </ol>
           </li>
           <li>
-            <a href="#syntactic-sugar-for-accessing-elements">
-              <span class="toctext">Syntactic Sugar for Accessing Elements<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span></span></span></span></span>
+            <a href="#contiguous-elements">
+              <span class="toctext">Contiguous Elements</span>
             </a>
+            <ol class="toc" style="display: none;">
+              <li>
+                <a href="#examples">
+                  <span class="toctext">Examples</span>
+                </a>
+              </li>
+              <li>
+                <a href="#problems">
+                  <span class="toctext">Problems</span>
+                </a>
+              </li>
+            </ol>
           </li>
+          <li>
+            <a href="#non-contiguous-elements">
+              <span class="toctext">Non-Contiguous Elements</span>
+            </a>
+            <ol class="toc" style="display: none;">
+              <li>
+                <a href="#examples">
+                  <span class="toctext">Examples</span>
+                </a>
+              </li>
+              <li>
+                <a href="#problems">
+                  <span class="toctext">Problems</span>
+                </a>
+              </li>
+            </ol>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <a href="#modifying">
+          <span class="toctext">Modifying</span>
+        </a>
+        <ol class="toc" style="display: none;">
+          <li>
+            <a href="#single-element">
+              <span class="toctext">Single Element</span>
+            </a>
+            <ol class="toc" style="display: none;">
+              <li>
+                <a href="#problems">
+                  <span class="toctext">Problems</span>
+                </a>
+              </li>
+            </ol>
+          </li>
+          <li>
+            <a href="#contiguous-elements">
+              <span class="toctext">Contiguous Elements</span>
+            </a>
+            <ol class="toc" style="display: none;">
+              <li>
+                <a href="#problems">
+                  <span class="toctext">Problems</span>
+                </a>
+              </li>
+            </ol>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <a href="#appending">
+          <span class="toctext">Appending</span>
+        </a>
+      </li>
+      <li>
+        <a href="#aliasing-and-copying">
+          <span class="toctext">Aliasing and Copying</span>
+        </a>
+        <ol class="toc" style="display: none;">
           <li>
             <a href="#examples">
               <span class="toctext">Examples</span>
@@ -956,58 +976,6 @@
           </li>
         </ol>
       </li>
-      <li>
-        <a href="#copy-by-value-vs.-reference">
-          <span class="toctext">Copy by Value vs. Reference</span>
-        </a>
-      </li>
-      <li>
-        <a href="#appending">
-          <span class="toctext">Appending</span>
-        </a>
-      </li>
-      <li>
-        <a href="#other-list-methods">
-          <span class="toctext">Other List Methods<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span></span></span></span></span>
-        </a>
-        <ol class="toc" style="display: none;">
-          <li>
-            <a href="#insert">
-              <span class="toctext"><code>insert</code></span>
-            </a>
-          </li>
-          <li>
-            <a href="#reverse">
-              <span class="toctext"><code>reverse</code></span>
-            </a>
-          </li>
-          <li>
-            <a href="#index">
-              <span class="toctext"><code>index</code></span>
-            </a>
-          </li>
-          <li>
-            <a href="#count">
-              <span class="toctext"><code>count</code></span>
-            </a>
-          </li>
-          <li>
-            <a href="#sort">
-              <span class="toctext"><code>sort</code></span>
-            </a>
-          </li>
-          <li>
-            <a href="#reverse">
-              <span class="toctext"><code>reverse</code></span>
-            </a>
-          </li>
-          <li>
-            <a href="#copy">
-              <span class="toctext"><code>copy</code></span>
-            </a>
-          </li>
-        </ol>
-      </li>
     </ol>
   </div>
   <div id="display">
@@ -1016,16 +984,19 @@
         <p class="title">lists</p>
       </div>
       <div class="block">
-        <p>Sections marked with <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span></span></span></span> are optional and will not be covered on quizzes.</p>
-      </div>
-      <div class="block">
-        <p>A fundamental data structure in Python is the <strong>list</strong>. A list can store heterogeneous elements (elements with different <a href="notes/data-types.html" target="_blank">data types</a>). In this course, we lists will primarily be used for storing numbers.</p>
+        <p>A fundamental data structure in Python is the <strong>list</strong>. A list can store heterogeneous elements (elements with different <a href="data-types.html" target="_blank">data types</a>). In this course, lists will primarily be used for storing numbers.</p>
       </div>
       <div class="block">
         <p>The syntax is</p>
       </div>
-      <div class="block">
-        <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">5</span>]         <span class="hljs-comment"># Stores all ints</span></code></div><div class="block"><code>b = [<span class="hljs-number">1</span>, <span class="hljs-string">'hello'</span>, <span class="hljs-number">2.2</span>] <span class="hljs-comment"># Stores an int, str, and float</span></code></div></pre>
+      <div class="block python-run-block">
+        <div class="python-run-pre">
+          <div class="python-run-static">
+            <div class="block"><code>a = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">5</span>] <span class="hljs-comment"># Stores all ints</span></code></div>
+            <div class="block"><code>b = [<span class="hljs-number">1</span>, <span class="hljs-string">'hello'</span>, <span class="hljs-number">2.2</span>] <span class="hljs-comment"># Stores an int, str, and float</span></code></div>
+          </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">a = [1, 2, 5]         # Stores all ints
+b = [1, 'hello', 2.2] # Stores an int, str, and float</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-9">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-9" readonly="" rows="1" style="display:none"></textarea>
       </div>
       <div class="block">
         <p>Adding a space after a comma is a common convention in Python programs. It is not needed, but you should get in the habit of using this convention. People and code “linters” (grammar and spell checkers for code) will complain otherwise.</p>
@@ -1033,21 +1004,29 @@
       <div class="block">
         <p>To determine how many elements are in a list, use the <code>len()</code> function, which returns an integer, e.g.,</p>
       </div>
-      <div class="block">
-        <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">5</span>]</code></div><div class="block"><code>print(<span class="hljs-built_in">len</span>(a))</code></div><div class="block"><code><span class="hljs-comment"># 3</span></code></div></pre>
+      <div class="block python-run-block">
+        <div class="python-run-pre">
+          <div class="python-run-static">
+            <div class="block"><code>a = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">5</span>]</code></div>
+            <div class="block"><code>print(<span class="hljs-built_in">len</span>(a))</code></div>
+            <div class="block"><code><span class="hljs-comment"># 3</span></code></div>
+          </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">a = [1, 2, 5]
+print(len(a))
+# 3</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-18">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-18" readonly="" rows="1" style="display:none"></textarea>
       </div>
       <div class="block">
-        <p>A related data structure is the <strong>tuple</strong>. Think of it as a list that can’t be changed. Instead of being specified with square braces, e.g., <code>a = [1, 2, 3]</code>, it is specified with parentheses, e.g., <code>a = (1, 2, 3)</code>. A notational nuisance of a tuple is that a single-element tuple must include a trailing comma. That is, <code>a = (1, )</code> defines a single-element tuple. Without the comma, <code>a = (1)</code> is equivalent to <code>a = 1</code>.</p>
+        <p>A related data structure is the <strong>tuple</strong>. Think of it as a list that can’t be changed. Instead of being specified with square braces, e.g., <code>a = [1, 2, 3]</code>, it is specified with parentheses, e.g., <code>a = (1, 2, 3)</code>. A notational nuisance of a tuple is that a single-element tuple must include a trailing comma. That is, <code>a = (1, )</code> defines a single-element tuple. Without the comma, <code>a = (1)</code> is equivalent to <code>a = 1</code>. Another notation oddity is that <code>a = 1, 2, 3</code> is equivalent to <code>a = (1, 2, 3)</code>.</p>
       </div>
     </div>
     <div class="section">
       <div class="block">
-        <h1><a name="accessing-and-modifying-elements" class="anchor hanchor" href="#accessing-and-modifying-elements"><span class="hnumber">1</span>&nbsp;<span class="htext">Accessing and Modifying Elements</span></a></h1>
+        <h1><a name="accessing" class="anchor hanchor" href="#accessing"><span class="hnumber">1</span>&nbsp;<span class="htext">Accessing</span></a></h1>
       </div>
     </div>
     <div class="section">
       <div class="block">
-        <h2><a name="accessing-a-single-element" class="anchor hanchor" href="#accessing-a-single-element"><span class="hnumber">1.1</span>&nbsp;<span class="htext">Accessing a Single Element</span></a></h2>
+        <h2><a name="single-element" class="anchor hanchor" href="#single-element"><span class="hnumber">1.1</span>&nbsp;<span class="htext">Single Element</span></a></h2>
       </div>
       <div class="block">
         <p>To access a single element in a list, use the notation <code>listvar[i]</code>, where <code>listvar</code> is the name of a list variable and <code>i</code> is an integer.</p>
@@ -1070,7 +1049,7 @@
             <div class="block"><code>print(a[<span class="hljs-number">2</span>]) <span class="hljs-comment"># 22 (3rd element in a)</span></code>
               <div class="line-number">4</div>
             </div>
-            <div class="block"><code>print(a[<span class="hljs-number">3</span>]) <span class="hljs-comment"># Error. You will make this error many times</span></code>
+            <div class="block"><code></code>
               <div class="line-number">5</div>
             </div>
             <div class="block"><code>print(<span class="hljs-built_in">len</span>(a)) <span class="hljs-comment"># 3</span></code>
@@ -1079,31 +1058,44 @@
             <div class="block"><code>print(a[<span class="hljs-built_in">len</span>(a)-<span class="hljs-number">1</span>]) <span class="hljs-comment"># 22 (same as a[2])</span></code>
               <div class="line-number">7</div>
             </div>
-          </div><textarea class="python-run-code" rows="7" spellcheck="false" style="display:none">a = [0, 11, 22]
+            <div class="block"><code></code>
+              <div class="line-number">8</div>
+            </div>
+            <div class="block"><code>print(a[<span class="hljs-number">3</span>]) <span class="hljs-comment"># Error. You will make this error many times</span></code>
+              <div class="line-number">9</div>
+            </div>
+          </div><textarea class="python-run-code" rows="9" spellcheck="false" style="display:none">a = [0, 11, 22]
 print(a[0]) # 0  (1st element in a)
 print(a[1]) # 11 (2nd element in a)
 print(a[2]) # 22 (3rd element in a)
-print(a[3]) # Error. You will make this error many times
+
 print(len(a)) # 3
-print(a[len(a)-1]) # 22 (same as a[2])</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-36">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-36" readonly="" rows="1" style="display:none"></textarea>
+print(a[len(a)-1]) # 22 (same as a[2])
+
+print(a[3]) # Error. You will make this error many times</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-34">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-34" readonly="" rows="1" style="display:none"></textarea>
       </div>
       <div class="block">
         <p>Python allows <strong>index-wrapping</strong> (negative indexing) – the last element has an index of <code>-1</code>. Larger negative numbers correspond to elements near the start of the array.</p>
       </div>
       <div class="block">
-        <p>I don’t recommend ever using a negative index other than using <code>-1</code> as a way of of accessing the last element. Reading code with negative indexing takes more effort and there is rarely a benefit.</p>
+        <p>I don’t recommend ever using a negative index other than using <code>-1</code> as a way of accessing the last element. Reading code with negative indexing takes more effort and there is rarely a benefit.</p>
       </div>
       <div class="block">
         <pre class="language-python"><div class="block"><code>x = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>]</code></div><div class="block"><code><span class="hljs-comment"># Python's view of x:</span></code></div><div class="block"><code><span class="hljs-comment">#    [   0    11,    22,    0,    11,  22]</span></code></div><div class="block"><code><span class="hljs-comment">#    x[-3]  x[-2]  x[-1]  x[0]   x[1]  x[2]</span></code></div></pre>
       </div>
+    </div>
+    <div class="section">
       <div class="block">
-        <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>]</code><div class="line-number">1</div></div><div class="block"><code>a[<span class="hljs-built_in">len</span>(a)-<span class="hljs-number">1</span>] <span class="hljs-comment"># 22 (last element in a)</span></code><div class="line-number">2</div></div><div class="block"><code>a[-<span class="hljs-number">1</span>]       <span class="hljs-comment"># 22 (more compact reference to last element)</span></code><div class="line-number">3</div></div><div class="block"><code></code><div class="line-number">4</div></div><div class="block"><code>a[<span class="hljs-built_in">len</span>(a)-<span class="hljs-number">2</span>] <span class="hljs-comment"># 11 (second-to-last element in a)</span></code><div class="line-number">5</div></div><div class="block"><code>a[-<span class="hljs-number">2</span>]       <span class="hljs-comment"># 11 (more compact reference to second-to-last element)</span></code><div class="line-number">6</div></div><div class="block"><code></code><div class="line-number">7</div></div><div class="block"><code>a[<span class="hljs-built_in">len</span>(a)-<span class="hljs-number">4</span>] <span class="hljs-comment"># Error</span></code><div class="line-number">8</div></div><div class="block"><code>a[-<span class="hljs-number">4</span>]       <span class="hljs-comment"># Error</span></code><div class="line-number">9</div></div></pre>
+        <h3><a name="examples" class="anchor hanchor" href="#examples"><span class="hnumber">1.1.1</span>&nbsp;<span class="htext">Examples</span></a></h3>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>]</code><div class="line-number">1</div></div><div class="block"><code>a[<span class="hljs-built_in">len</span>(a)-<span class="hljs-number">1</span>] <span class="hljs-comment"># 22 (last element in a)</span></code><div class="line-number">2</div></div><div class="block"><code>a[-<span class="hljs-number">1</span>]       <span class="hljs-comment"># 22 (more compact reference to last element)</span></code><div class="line-number">3</div></div><div class="block"><code></code><div class="line-number">4</div></div><div class="block"><code>a[<span class="hljs-built_in">len</span>(a)-<span class="hljs-number">2</span>] <span class="hljs-comment"># 11 (second-to-last element in a)</span></code><div class="line-number">5</div></div><div class="block"><code>a[-<span class="hljs-number">2</span>]       <span class="hljs-comment"># 11 (more compact reference to second-to-last element)</span></code><div class="line-number">6</div></div><div class="block"><code></code><div class="line-number">7</div></div><div class="block"><code>a[<span class="hljs-built_in">len</span>(a)-<span class="hljs-number">4</span>] <span class="hljs-comment"># 22 (same as a[-1])</span></code><div class="line-number">8</div></div><div class="block"><code>a[-<span class="hljs-number">4</span>]       <span class="hljs-comment"># Error</span></code><div class="line-number">9</div></div></pre>
       </div>
     </div>
     <div class="section">
       <div class="block">
-        <h2><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">1.2</span>&nbsp;<span class="htext">Problems</span></a></h2>
+        <h3><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">1.1.2</span>&nbsp;<span class="htext">Problems</span></a></h3>
       </div>
       <div class="block">
         <ol class="loose">
@@ -1113,8 +1105,8 @@ print(a[len(a)-1]) # 22 (same as a[2])</textarea><button class="python-run-butto
             </div>
             <div class="block python-run-block">
               <div class="python-run-pre">
-                <div class="python-run-static">b = [<span class="hljs-number">10</span>, <span class="hljs-number">9</span>, <span class="hljs-number">8</span>, <span class="hljs-number">7</span>, <span class="hljs-number">6</span>]</div><textarea class="python-run-code" rows="1" spellcheck="false" style="display:none">b = [10, 9, 8, 7, 6]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-73">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-73" readonly="" rows="1" style="display:none"></textarea>
+                <div class="python-run-static">b = [<span class="hljs-number">10</span>, <span class="hljs-number">9</span>, <span class="hljs-number">8</span>, <span class="hljs-number">7</span>, <span class="hljs-number">6</span>]</div><textarea class="python-run-code" rows="1" spellcheck="false" style="display:none">b = [10, 9, 8, 7, 6]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-75">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-75" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
           <li>
@@ -1127,8 +1119,8 @@ print(a[len(a)-1]) # 22 (same as a[2])</textarea><button class="python-run-butto
                   <div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>]</code></div>
                   <div class="block"><code>print(<span class="hljs-string">f"The last element of a is <span class="hljs-subst">{a[<span class="hljs-number">2</span>]}</span>"</span>)</code></div>
                 </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">a = [0, 1, 2]
-print(f"The last element of a is {a[2]}")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-79">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-79" readonly="" rows="1" style="display:none"></textarea>
+print(f"The last element of a is {a[2]}")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-81">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-81" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
         </ol>
@@ -1136,111 +1128,7 @@ print(f"The last element of a is {a[2]}")</textarea><button class="python-run-bu
     </div>
     <div class="section">
       <div class="block">
-        <h2><a name="modifying-a-single-element" class="anchor hanchor" href="#modifying-a-single-element"><span class="hnumber">1.3</span>&nbsp;<span class="htext">Modifying a Single Element</span></a></h2>
-      </div>
-      <div class="block">
-        <p>A list element can be modified in the way that you expect.</p>
-      </div>
-      <div class="block python-run-block">
-        <div class="python-run-pre">
-          <div class="python-run-static">
-            <div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>]</code>
-              <div class="line-number">1</div>
-            </div>
-            <div class="block"><code></code>
-              <div class="line-number">2</div>
-            </div>
-            <div class="block"><code>a[<span class="hljs-number">0</span>] = <span class="hljs-number">99</span></code>
-              <div class="line-number">3</div>
-            </div>
-            <div class="block"><code>print(a)</code>
-              <div class="line-number">4</div>
-            </div>
-            <div class="block"><code><span class="hljs-comment"># [99, 11, 22]</span></code>
-              <div class="line-number">5</div>
-            </div>
-            <div class="block"><code></code>
-              <div class="line-number">6</div>
-            </div>
-            <div class="block"><code>a[<span class="hljs-number">1</span>] = <span class="hljs-number">88</span></code>
-              <div class="line-number">7</div>
-            </div>
-            <div class="block"><code>print(a)</code>
-              <div class="line-number">8</div>
-            </div>
-            <div class="block"><code><span class="hljs-comment"># [99, 88, 22]</span></code>
-              <div class="line-number">9</div>
-            </div>
-            <div class="block"><code></code>
-              <div class="line-number">10</div>
-            </div>
-            <div class="block"><code>a[<span class="hljs-number">5</span>] = <span class="hljs-number">1</span> <span class="hljs-comment"># Error b/c a does not have a 6th element.</span></code>
-              <div class="line-number">11</div>
-            </div>
-          </div><textarea class="python-run-code" rows="11" spellcheck="false" style="display:none">a = [0, 11, 22]
-
-a[0] = 99
-print(a)
-# [99, 11, 22]
-
-a[1] = 88
-print(a)
-# [99, 88, 22]
-
-a[5] = 1  # Error b/c a does not have a 6th element.</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-88">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-88" readonly="" rows="1" style="display:none"></textarea>
-      </div>
-      <div class="block">
-        <p>In contrast, if <code>a</code> was defined as a tuple, an error would result when we tried to modify one of its elements:</p>
-      </div>
-      <div class="block python-run-block">
-        <div class="python-run-pre">
-          <div class="python-run-static">
-            <div class="block"><code>a = (<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>)</code></div>
-            <div class="block"><code>a[<span class="hljs-number">0</span>] = <span class="hljs-number">99</span> <span class="hljs-comment"># Error. Tuples are 'read only' (can be accessed by not modified)</span></code></div>
-          </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">a = (0, 11, 22)
-a[0] = 99 # Error. Tuples are 'read only' (can be accessed by not modified)</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-104">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-104" readonly="" rows="1" style="display:none"></textarea>
-      </div>
-    </div>
-    <div class="section">
-      <div class="block">
-        <h3><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">1.3.1</span>&nbsp;<span class="htext">Problems</span></a></h3>
-      </div>
-      <div class="block">
-        <ol class="loose">
-          <li>
-            <div class="block">
-              <p>Without modifying the first line, change the last element of <code>b</code> to <code>99</code> in two different ways.</p>
-            </div>
-            <div class="block python-run-block">
-              <div class="python-run-pre">
-                <div class="python-run-static">b = [<span class="hljs-number">10</span>, <span class="hljs-number">9</span>, <span class="hljs-number">8</span>, <span class="hljs-number">7</span>, <span class="hljs-number">6</span>] <span class="hljs-comment"># Do not change</span></div><textarea class="python-run-code" rows="1" spellcheck="false" style="display:none">b = [10, 9, 8, 7, 6] # Do not change</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-113">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-113" readonly="" rows="1" style="display:none"></textarea>
-            </div>
-          </li>
-          <li>
-            <div class="block">
-              <p>Generalize the lines marked <code>Change</code> so that if an arbitrary number of elements are added to <code>a</code>, print statement will be correct. </p>
-            </div>
-            <div class="block python-run-block">
-              <div class="python-run-pre">
-                <div class="python-run-static">
-                  <div class="block"><code>c = [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>] <span class="hljs-comment"># Do not change</span></code></div>
-                  <div class="block"><code>c[<span class="hljs-number">2</span>] = <span class="hljs-number">99</span> <span class="hljs-comment"># Change</span></code></div>
-                  <div class="block"><code>print(<span class="hljs-string">f"The last element of c is <span class="hljs-subst">{c[<span class="hljs-number">2</span>]}</span>"</span>) <span class="hljs-comment"># Changed</span></code></div>
-                </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">c = [0, 1, 2] # Do not change
-c[2] = 99     # Change
-print(f"The last element of c is {c[2]}") # Changed</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-119">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-119" readonly="" rows="1" style="display:none"></textarea>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </div>
-    <div class="section">
-      <div class="block">
-        <h2><a name="accessing-multiple-contiguous-elements-slicing" class="anchor hanchor" href="#accessing-multiple-contiguous-elements-slicing"><span class="hnumber">1.4</span>&nbsp;<span class="htext">Accessing Multiple Contiguous Elements (slicing)</span></a></h2>
+        <h2><a name="contiguous-elements" class="anchor hanchor" href="#contiguous-elements"><span class="hnumber">1.2</span>&nbsp;<span class="htext">Contiguous Elements</span></a></h2>
       </div>
       <div class="block">
         <p>To access multiple elements in a list, the <strong>colon</strong> notation can be used. In Python, use of the colon operator on a list is referred to as “slicing a list”.</p>
@@ -1286,12 +1174,15 @@ print(f"The last element of c is {c[2]}") # Changed</textarea><button class="pyt
         <p><code>start</code>, <code>start + 1</code>, …, <code>len(listvar) - 1</code>.</p>
       </div>
       <div class="block">
-        <p>If <code>start</code> and <code>stop</code> don’t make sense, <code>[]</code> is returned.</p>
+        <p>Negative stop values are interpreted as <code>len(listvar) + stop</code>. For example, <code>a[0:-1]</code> returns all elements of <code>a</code> except the last one.</p>
+      </div>
+      <div class="block">
+        <p>If the slice expression selects no elements (e.g., the start index is greater than or equal to the stop index for a positive step), <code>[]</code> is returned.</p>
       </div>
     </div>
     <div class="section">
       <div class="block">
-        <h2><a name="examples" class="anchor hanchor" href="#examples"><span class="hnumber">1.5</span>&nbsp;<span class="htext">Examples</span></a></h2>
+        <h3><a name="examples" class="anchor hanchor" href="#examples"><span class="hnumber">1.2.1</span>&nbsp;<span class="htext">Examples</span></a></h3>
       </div>
       <div class="block">
         <ol class="loose">
@@ -1350,8 +1241,8 @@ print(f"a[0:2] = {a[0:2]}")
 
 print(f"a[0:10] = {a[0:10]}")
 # a[0:10] = [0, 11, 22, 33, 44]
-# Perhaps unexpected b/c a[10] is an error!</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-152">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-152" readonly="" rows="1" style="display:none"></textarea>
+# Perhaps unexpected b/c a[10] is an error!</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-117">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-117" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
           <li>
@@ -1385,8 +1276,8 @@ print(f"a[1:3] = {a[1:3]}")
 # [11, 22]
 
 print(f"a[3:5] = {a[3:5]}")
-# [33, 44]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-170">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-170" readonly="" rows="1" style="display:none"></textarea>
+# [33, 44]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-135">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-135" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
           <li>
@@ -1432,8 +1323,8 @@ print(f"a[1:1] = {a[1:1]}")
 # []
 
 print(f"a[0:-1] = {a[0:-1]}")
-# [0, 11, 22, 33]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-182">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-182" readonly="" rows="1" style="display:none"></textarea>
+# [0, 11, 22, 33]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-147">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-147" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
           <li>
@@ -1442,8 +1333,8 @@ print(f"a[0:-1] = {a[0:-1]}")
             </div>
             <div class="block python-run-block">
               <div class="python-run-pre">
-                <div class="python-run-static">a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>, <span class="hljs-number">33</span>, <span class="hljs-number">44</span>]</div><textarea class="python-run-code" rows="1" spellcheck="false" style="display:none">a = [0, 11, 22, 33, 44]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-198">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-198" readonly="" rows="1" style="display:none"></textarea>
+                <div class="python-run-static">a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>, <span class="hljs-number">33</span>, <span class="hljs-number">44</span>]</div><textarea class="python-run-code" rows="1" spellcheck="false" style="display:none">a = [0, 11, 22, 33, 44]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-163">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-163" readonly="" rows="1" style="display:none"></textarea>
             </div>
             <div class="block">
               <div class="inline-html">
@@ -1452,11 +1343,13 @@ print(f"a[0:-1] = {a[0:-1]}")
                   <div class="block python-run-block">
                     <div class="python-run-pre">
                       <div class="python-run-static">
+                        <div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>, <span class="hljs-number">33</span>, <span class="hljs-number">44</span>]</code></div>
                         <div class="block"><code>print(<span class="hljs-string">f"a[0:2] = <span class="hljs-subst">{a[<span class="hljs-number">0</span>:<span class="hljs-number">2</span>]}</span>"</span>)</code></div>
                         <div class="block"><code><span class="hljs-comment"># [0, 11]</span></code></div>
-                      </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">print(f"a[0:2] = {a[0:2]}")
-# [0, 11]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-205">▶</button>
-                    </div><textarea class="python-run-output" id="python-run-output-205" readonly="" rows="1" style="display:none"></textarea>
+                      </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">a = [0, 11, 22, 33, 44]
+print(f"a[0:2] = {a[0:2]}")
+# [0, 11]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-170">▶</button>
+                    </div><textarea class="python-run-output" id="python-run-output-170" readonly="" rows="1" style="display:none"></textarea>
                   </div>
                 </details>
               </div>
@@ -1467,7 +1360,7 @@ print(f"a[0:-1] = {a[0:-1]}")
     </div>
     <div class="section">
       <div class="block">
-        <h3><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">1.5.1</span>&nbsp;<span class="htext">Problems</span></a></h3>
+        <h3><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">1.2.2</span>&nbsp;<span class="htext">Problems</span></a></h3>
       </div>
       <div class="block">
         <ol class="loose">
@@ -1477,8 +1370,8 @@ print(f"a[0:-1] = {a[0:-1]}")
             </div>
             <div class="block python-run-block">
               <div class="python-run-pre">
-                <div class="python-run-static">b = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>]</div><textarea class="python-run-code" rows="1" spellcheck="false" style="display:none">b = [1, 2, 3, 4, 5]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-216">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-216" readonly="" rows="1" style="display:none"></textarea>
+                <div class="python-run-static">b = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>]</div><textarea class="python-run-code" rows="1" spellcheck="false" style="display:none">b = [1, 2, 3, 4, 5]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-182">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-182" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
           <li>
@@ -1487,8 +1380,8 @@ print(f"a[0:-1] = {a[0:-1]}")
             </div>
             <div class="block python-run-block">
               <div class="python-run-pre">
-                <div class="python-run-static">b = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>]</div><textarea class="python-run-code" rows="1" spellcheck="false" style="display:none">b = [1, 2, 3, 4, 5]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-222">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-222" readonly="" rows="1" style="display:none"></textarea>
+                <div class="python-run-static">b = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>]</div><textarea class="python-run-code" rows="1" spellcheck="false" style="display:none">b = [1, 2, 3, 4, 5]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-188">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-188" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
         </ol>
@@ -1496,78 +1389,13 @@ print(f"a[0:-1] = {a[0:-1]}")
     </div>
     <div class="section">
       <div class="block">
-        <h2><a name="modifying-multiple-contiguous-elements" class="anchor hanchor" href="#modifying-multiple-contiguous-elements"><span class="hnumber">1.6</span>&nbsp;<span class="htext">Modifying Multiple Contiguous Elements</span></a></h2>
-      </div>
-      <div class="block">
-        <p>There is not a simple syntax for doing an operation using native Python. That is, setting</p>
-      </div>
-      <div class="block">
-        <pre class="language-python"><div class="block"><code><span class="hljs-comment"># Does not work for lists</span></code></div><div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>, <span class="hljs-number">33</span>, <span class="hljs-number">44</span>]</code></div><div class="block"><code>a[<span class="hljs-number">0</span>:<span class="hljs-number">2</span>] = -<span class="hljs-number">99</span> <span class="hljs-comment"># Set first and second elements to -99</span></code></div></pre>
-      </div>
-      <div class="block">
-        <p>The NumPy library allows these types of operations. This will be covered in a later section.</p>
-      </div>
-    </div>
-    <div class="section">
-      <div class="block">
-        <h3><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">1.6.1</span>&nbsp;<span class="htext">Problems</span></a></h3>
-      </div>
-      <div class="block">
-        <p>State what will be printed. If an error message will be printed, write “error”.</p>
-      </div>
-      <div class="block">
-        <ol class="loose">
-          <li>
-            <div class="block python-run-block">
-              <div class="python-run-pre">
-                <div class="python-run-static">
-                  <div class="block"><code>b = [<span class="hljs-number">10</span>, <span class="hljs-number">9</span>, <span class="hljs-number">8</span>, <span class="hljs-number">7</span>, <span class="hljs-number">6</span>]</code></div>
-                  <div class="block"><code>b[<span class="hljs-number">0</span>:<span class="hljs-number">1</span>] = <span class="hljs-number">99</span></code></div>
-                  <div class="block"><code>print(b)</code></div>
-                </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">b = [10, 9, 8, 7, 6]
-b[0:1] = 99
-print(b)</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-244">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-244" readonly="" rows="1" style="display:none"></textarea>
-            </div>
-          </li>
-          <li>
-            <div class="block python-run-block">
-              <div class="python-run-pre">
-                <div class="python-run-static">
-                  <div class="block"><code>b = [<span class="hljs-number">10</span>, <span class="hljs-number">9</span>, <span class="hljs-number">8</span>, <span class="hljs-number">7</span>, <span class="hljs-number">6</span>]</code></div>
-                  <div class="block"><code>b[<span class="hljs-number">4</span>:-<span class="hljs-number">1</span>] = <span class="hljs-number">99</span></code></div>
-                  <div class="block"><code>print(b)</code></div>
-                </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">b = [10, 9, 8, 7, 6]
-b[4:-1] = 99
-print(b)</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-252">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-252" readonly="" rows="1" style="display:none"></textarea>
-            </div>
-          </li>
-          <li>
-            <div class="block python-run-block">
-              <div class="python-run-pre">
-                <div class="python-run-static">
-                  <div class="block"><code>b = [<span class="hljs-number">10</span>, <span class="hljs-number">9</span>, <span class="hljs-number">8</span>, <span class="hljs-number">7</span>, <span class="hljs-number">6</span>]</code></div>
-                  <div class="block"><code>b[<span class="hljs-number">3</span>:-<span class="hljs-number">1</span>] = <span class="hljs-number">99</span></code></div>
-                  <div class="block"><code>print(b)</code></div>
-                </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">b = [10, 9, 8, 7, 6]
-b[3:-1] = 99
-print(b)</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-260">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-260" readonly="" rows="1" style="display:none"></textarea>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </div>
-    <div class="section">
-      <div class="block">
-        <h2><a name="accessing-multiple-non-contiguous-elements" class="anchor hanchor" href="#accessing-multiple-non-contiguous-elements"><span class="hnumber">1.7</span>&nbsp;<span class="htext">Accessing Multiple Non-Contiguous Elements</span></a></h2>
+        <h2><a name="non-contiguous-elements" class="anchor hanchor" href="#non-contiguous-elements"><span class="hnumber">1.3</span>&nbsp;<span class="htext">Non-Contiguous Elements</span></a></h2>
       </div>
       <div class="block">
         <p>A list can be subsetted with gaps between selected elements using two colons:</p>
       </div>
       <div class="block">
-        <pre class="language-python"><div class="block"><code><span class="hljs-comment"># Extract every step element from start through stop-1</span></code></div><div class="block"><code>listvar[start:stop:step]</code></div></pre>
+        <pre class="language-python"><div class="block"><code><span class="hljs-comment"># Start at start and advance by step excluding stop</span></code></div><div class="block"><code>listvar[start:stop:step]</code></div></pre>
       </div>
       <div class="block">
         <p>Negative steps are allowed.</p>
@@ -1575,7 +1403,7 @@ print(b)</textarea><button class="python-run-button" title="Shift+Enter to execu
     </div>
     <div class="section">
       <div class="block">
-        <h3><a name="examples" class="anchor hanchor" href="#examples"><span class="hnumber">1.7.1</span>&nbsp;<span class="htext">Examples</span></a></h3>
+        <h3><a name="examples" class="anchor hanchor" href="#examples"><span class="hnumber">1.3.1</span>&nbsp;<span class="htext">Examples</span></a></h3>
       </div>
       <div class="block">
         <ol class="loose">
@@ -1586,12 +1414,12 @@ print(b)</textarea><button class="python-run-button" title="Shift+Enter to execu
                   <div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>, <span class="hljs-number">33</span>, <span class="hljs-number">44</span>]</code></div>
                   <div class="block"><code>b = a[<span class="hljs-number">0</span>:<span class="hljs-number">5</span>:<span class="hljs-number">2</span>] <span class="hljs-comment"># b = [0, 22, 44]</span></code></div>
                   <div class="block"><code>b = a[<span class="hljs-number">1</span>:<span class="hljs-number">5</span>:<span class="hljs-number">1</span>] <span class="hljs-comment"># same as b = a[1:5]</span></code></div>
-                  <div class="block"><code>b = a[<span class="hljs-number">1</span>:<span class="hljs-number">2</span>:<span class="hljs-number">2</span>] <span class="hljs-comment"># b = [1]</span></code></div>
+                  <div class="block"><code>b = a[<span class="hljs-number">1</span>:<span class="hljs-number">2</span>:<span class="hljs-number">2</span>] <span class="hljs-comment"># b = [11]</span></code></div>
                 </div><textarea class="python-run-code" rows="4" spellcheck="false" style="display:none">a = [0, 11, 22, 33, 44]
 b = a[0:5:2] # b = [0, 22, 44]
 b = a[1:5:1] # same as b = a[1:5]
-b = a[1:2:2] # b = [1]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-280">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-280" readonly="" rows="1" style="display:none"></textarea>
+b = a[1:2:2] # b = [11]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-206">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-206" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
           <li>
@@ -1604,10 +1432,10 @@ b = a[1:2:2] # b = [1]</textarea><button class="python-run-button" title="Shift+
                   <div class="block"><code></code>
                     <div class="line-number">2</div>
                   </div>
-                  <div class="block"><code><span class="hljs-comment"># Start at index 4 and go to index 1 in steps of -1.</span></code>
+                  <div class="block"><code><span class="hljs-comment"># Start at index 3 and go to index 1 in steps of -1.</span></code>
                     <div class="line-number">3</div>
                   </div>
-                  <div class="block"><code>b = a[<span class="hljs-number">4</span>:<span class="hljs-number">0</span>:-<span class="hljs-number">1</span>] </code>
+                  <div class="block"><code>b = a[<span class="hljs-number">3</span>:<span class="hljs-number">0</span>:-<span class="hljs-number">1</span>]</code>
                     <div class="line-number">4</div>
                   </div>
                   <div class="block"><code>print(b) <span class="hljs-comment"># [33, 22, 11]</span></code>
@@ -1616,10 +1444,10 @@ b = a[1:2:2] # b = [1]</textarea><button class="python-run-button" title="Shift+
                   <div class="block"><code></code>
                     <div class="line-number">6</div>
                   </div>
-                  <div class="block"><code><span class="hljs-comment"># Start at index 4 and go to index 1 in steps of -1.</span></code>
+                  <div class="block"><code><span class="hljs-comment"># Start at index 3 and go to index 1 in steps of -2.</span></code>
                     <div class="line-number">7</div>
                   </div>
-                  <div class="block"><code>b = a[<span class="hljs-number">4</span>:<span class="hljs-number">0</span>:-<span class="hljs-number">2</span>] </code>
+                  <div class="block"><code>b = a[<span class="hljs-number">3</span>:<span class="hljs-number">0</span>:-<span class="hljs-number">2</span>]</code>
                     <div class="line-number">8</div>
                   </div>
                   <div class="block"><code>print(b) <span class="hljs-comment"># [33, 11]</span></code>
@@ -1627,14 +1455,14 @@ b = a[1:2:2] # b = [1]</textarea><button class="python-run-button" title="Shift+
                   </div>
                 </div><textarea class="python-run-code" rows="9" spellcheck="false" style="display:none">a = [0, 11, 22, 33]
 
-# Start at index 4 and go to index 1 in steps of -1.
-b = a[4:0:-1] 
+# Start at index 3 and go to index 1 in steps of -1.
+b = a[3:0:-1]
 print(b) # [33, 22, 11]
 
-# Start at index 4 and go to index 1 in steps of -1.
-b = a[4:0:-2] 
-print(b) # [33, 11]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-289">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-289" readonly="" rows="1" style="display:none"></textarea>
+# Start at index 3 and go to index 1 in steps of -2.
+b = a[3:0:-2]
+print(b) # [33, 11]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-215">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-215" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
         </ol>
@@ -1642,7 +1470,7 @@ print(b) # [33, 11]</textarea><button class="python-run-button" title="Shift+Ent
     </div>
     <div class="section">
       <div class="block">
-        <h3><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">1.7.2</span>&nbsp;<span class="htext">Problems</span></a></h3>
+        <h3><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">1.3.2</span>&nbsp;<span class="htext">Problems</span></a></h3>
       </div>
       <div class="block">
         <p>What is printed? Write “error” if an error message will be printed.</p>
@@ -1696,8 +1524,8 @@ print(f"a[0:4:4] = {a[0:4:4]}")
 print(f"a[1:1:2] = {a[1:1:2]}")
 print(f"a[1:2:1] = {a[1:2:1]}")
 
-print(f"a[0:5:1] = {a[0:5:1]}")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-307">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-307" readonly="" rows="1" style="display:none"></textarea>
+print(f"a[0:5:1] = {a[0:5:1]}")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-233">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-233" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
         </ol>
@@ -1705,27 +1533,108 @@ print(f"a[0:5:1] = {a[0:5:1]}")</textarea><button class="python-run-button" titl
     </div>
     <div class="section">
       <div class="block">
-        <h2><a name="syntactic-sugar-for-accessing-elements" class="anchor hanchor" href="#syntactic-sugar-for-accessing-elements"><span class="hnumber">1.8</span>&nbsp;<span class="htext">Syntactic Sugar for Accessing Elements<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span></span></span></span></span></a></h2>
-      </div>
-      <div class="block">
-        <p>Syntactic sugar is a term used for shorthand notation for common operations. Like sugar, use sparingly (code that is too terse or clever can be difficult to read).</p>
-      </div>
-      <div class="block">
-        <p>As a general rule, it is better to be explicit.</p>
-      </div>
-      <div class="block">
-        <pre class="language-python"><div class="block"><code><span class="hljs-comment"># No start given; start = 0 assumed</span></code><div class="line-number">1</div></div><div class="block"><code>listvar[:stop:step]  </code><div class="line-number">2</div></div><div class="block"><code></code><div class="line-number">3</div></div><div class="block"><code><span class="hljs-comment"># No stop given; stop = len(listvar) assumed</span></code><div class="line-number">4</div></div><div class="block"><code>listvar[start::step] </code><div class="line-number">5</div></div><div class="block"><code></code><div class="line-number">6</div></div><div class="block"><code><span class="hljs-comment"># start = 0, stop = len(listvar) assumed</span></code><div class="line-number">7</div></div><div class="block"><code>listvar[::step]</code><div class="line-number">8</div></div><div class="block"><code></code><div class="line-number">9</div></div><div class="block"><code><span class="hljs-comment"># start = 0, stop = len(listvar), step = 1 assumed</span></code><div class="line-number">10</div></div><div class="block"><code>listvar[::]</code><div class="line-number">11</div></div></pre>
+        <h1><a name="modifying" class="anchor hanchor" href="#modifying"><span class="hnumber">2</span>&nbsp;<span class="htext">Modifying</span></a></h1>
       </div>
     </div>
     <div class="section">
       <div class="block">
-        <h2><a name="examples" class="anchor hanchor" href="#examples"><span class="hnumber">1.9</span>&nbsp;<span class="htext">Examples</span></a></h2>
+        <h2><a name="single-element" class="anchor hanchor" href="#single-element"><span class="hnumber">2.1</span>&nbsp;<span class="htext">Single Element</span></a></h2>
+      </div>
+      <div class="block">
+        <p>A list element can be modified in the way that you expect.</p>
+      </div>
+      <div class="block python-run-block">
+        <div class="python-run-pre">
+          <div class="python-run-static">
+            <div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>]</code>
+              <div class="line-number">1</div>
+            </div>
+            <div class="block"><code></code>
+              <div class="line-number">2</div>
+            </div>
+            <div class="block"><code>a[<span class="hljs-number">0</span>] = <span class="hljs-number">99</span></code>
+              <div class="line-number">3</div>
+            </div>
+            <div class="block"><code>print(a)</code>
+              <div class="line-number">4</div>
+            </div>
+            <div class="block"><code><span class="hljs-comment"># [99, 11, 22]</span></code>
+              <div class="line-number">5</div>
+            </div>
+            <div class="block"><code></code>
+              <div class="line-number">6</div>
+            </div>
+            <div class="block"><code>a[<span class="hljs-number">1</span>] = <span class="hljs-number">88</span></code>
+              <div class="line-number">7</div>
+            </div>
+            <div class="block"><code>print(a)</code>
+              <div class="line-number">8</div>
+            </div>
+            <div class="block"><code><span class="hljs-comment"># [99, 88, 22]</span></code>
+              <div class="line-number">9</div>
+            </div>
+            <div class="block"><code></code>
+              <div class="line-number">10</div>
+            </div>
+            <div class="block"><code>a[<span class="hljs-number">5</span>] = <span class="hljs-number">1</span> <span class="hljs-comment"># Error b/c a does not have a 6th element.</span></code>
+              <div class="line-number">11</div>
+            </div>
+          </div><textarea class="python-run-code" rows="11" spellcheck="false" style="display:none">a = [0, 11, 22]
+
+a[0] = 99
+print(a)
+# [99, 11, 22]
+
+a[1] = 88
+print(a)
+# [99, 88, 22]
+
+a[5] = 1  # Error b/c a does not have a 6th element.</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-255">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-255" readonly="" rows="1" style="display:none"></textarea>
+      </div>
+      <div class="block">
+        <p>In contrast, if <code>a</code> was defined as a tuple, an error would result when we tried to modify one of its elements:</p>
+      </div>
+      <div class="block python-run-block">
+        <div class="python-run-pre">
+          <div class="python-run-static">
+            <div class="block"><code>a = (<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>)</code></div>
+            <div class="block"><code>a[<span class="hljs-number">0</span>] = <span class="hljs-number">99</span> <span class="hljs-comment"># Error. Tuples are 'read only' (can be accessed but not modified)</span></code></div>
+          </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">a = (0, 11, 22)
+a[0] = 99 # Error. Tuples are 'read only' (can be accessed but not modified)</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-271">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-271" readonly="" rows="1" style="display:none"></textarea>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h3><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">2.1.1</span>&nbsp;<span class="htext">Problems</span></a></h3>
       </div>
       <div class="block">
         <ol class="loose">
           <li>
             <div class="block">
-              <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">11</span>, <span class="hljs-number">12</span>, <span class="hljs-number">13</span>, <span class="hljs-number">14</span>]</code></div><div class="block"><code>a[:<span class="hljs-number">2</span>:<span class="hljs-number">1</span>] <span class="hljs-comment"># [11, 12]</span></code></div><div class="block"><code>a[<span class="hljs-number">2</span>::<span class="hljs-number">1</span>] <span class="hljs-comment"># [13, 14]</span></code></div><div class="block"><code>a[::<span class="hljs-number">2</span>]  <span class="hljs-comment"># [11, 13]</span></code></div></pre>
+              <p>Without modifying the first line, change the last element of <code>b</code> to <code>99</code> in two different ways.</p>
+            </div>
+            <div class="block python-run-block">
+              <div class="python-run-pre">
+                <div class="python-run-static">b = [<span class="hljs-number">10</span>, <span class="hljs-number">9</span>, <span class="hljs-number">8</span>, <span class="hljs-number">7</span>, <span class="hljs-number">6</span>] <span class="hljs-comment"># Do not change</span></div><textarea class="python-run-code" rows="1" spellcheck="false" style="display:none">b = [10, 9, 8, 7, 6] # Do not change</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-280">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-280" readonly="" rows="1" style="display:none"></textarea>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Generalize the lines marked <code>Change</code> so that if an arbitrary number of elements are added to <code>c</code>, print statement will be correct.</p>
+            </div>
+            <div class="block python-run-block">
+              <div class="python-run-pre">
+                <div class="python-run-static">
+                  <div class="block"><code>c = [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>] <span class="hljs-comment"># Do not change</span></code></div>
+                  <div class="block"><code>c[<span class="hljs-number">2</span>] = <span class="hljs-number">99</span> <span class="hljs-comment"># Change</span></code></div>
+                  <div class="block"><code>print(<span class="hljs-string">f"The last element of c is <span class="hljs-subst">{c[<span class="hljs-number">2</span>]}</span>"</span>) <span class="hljs-comment"># Changed</span></code></div>
+                </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">c = [0, 1, 2] # Do not change
+c[2] = 99     # Change
+print(f"The last element of c is {c[2]}") # Changed</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-286">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-286" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
         </ol>
@@ -1733,10 +1642,30 @@ print(f"a[0:5:1] = {a[0:5:1]}")</textarea><button class="python-run-button" titl
     </div>
     <div class="section">
       <div class="block">
-        <h2><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">1.10</span>&nbsp;<span class="htext">Problems</span></a></h2>
+        <h2><a name="contiguous-elements" class="anchor hanchor" href="#contiguous-elements"><span class="hnumber">2.2</span>&nbsp;<span class="htext">Contiguous Elements</span></a></h2>
       </div>
       <div class="block">
-        <p>Both of the following statments are identical. Which is more explicit, A. or B.</p>
+        <p>Multiple list values can be modified simultaneously using slicing. For example:</p>
+      </div>
+      <div class="block">
+        <pre class="language-python">a [<span class="hljs-number">0</span>:<span class="hljs-number">2</span>] = [-<span class="hljs-number">99</span>, -<span class="hljs-number">99</span>]</pre>
+      </div>
+      <div class="block">
+        <p>There is not a simple syntax for setting multiple contiguous elements of a list to the same value.</p>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>, <span class="hljs-number">33</span>, <span class="hljs-number">44</span>]</code></div><div class="block"><code></code></div><div class="block"><code><span class="hljs-comment"># Error. Does not set first and second elements to -99</span></code></div><div class="block"><code>a[<span class="hljs-number">0</span>:<span class="hljs-number">2</span>] = -<span class="hljs-number">99</span> </code></div></pre>
+      </div>
+      <div class="block">
+        <p>The NumPy library allows these types of operations and calls this “broadcasting”. This will be covered in a later section.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h3><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">2.2.1</span>&nbsp;<span class="htext">Problems</span></a></h3>
+      </div>
+      <div class="block">
+        <p>State what will be printed. If an error message will be printed, write “error”.</p>
       </div>
       <div class="block">
         <ol class="loose">
@@ -1744,98 +1673,42 @@ print(f"a[0:5:1] = {a[0:5:1]}")</textarea><button class="python-run-button" titl
             <div class="block python-run-block">
               <div class="python-run-pre">
                 <div class="python-run-static">
-                  <div class="block"><code>a = [<span class="hljs-number">99</span>, <span class="hljs-number">98</span>, <span class="hljs-number">97</span>, <span class="hljs-number">96</span>]</code>
-                    <div class="line-number">1</div>
-                  </div>
-                  <div class="block"><code></code>
-                    <div class="line-number">2</div>
-                  </div>
-                  <div class="block"><code><span class="hljs-comment"># A.</span></code>
-                    <div class="line-number">3</div>
-                  </div>
-                  <div class="block"><code>print(<span class="hljs-string">f"a[0:2:] = <span class="hljs-subst">{a[<span class="hljs-number">0</span>:<span class="hljs-number">2</span>:]}</span>"</span>)</code>
-                    <div class="line-number">4</div>
-                  </div>
-                  <div class="block"><code></code>
-                    <div class="line-number">5</div>
-                  </div>
-                  <div class="block"><code><span class="hljs-comment"># B.</span></code>
-                    <div class="line-number">6</div>
-                  </div>
-                  <div class="block"><code>print(<span class="hljs-string">f"a[0:2] = <span class="hljs-subst">{a[<span class="hljs-number">0</span>:<span class="hljs-number">2</span>]}</span>"</span>)</code>
-                    <div class="line-number">7</div>
-                  </div>
-                </div><textarea class="python-run-code" rows="7" spellcheck="false" style="display:none">a = [99, 98, 97, 96]
-
-# A.
-print(f"a[0:2:] = {a[0:2:]}")
-
-# B.
-print(f"a[0:2] = {a[0:2]}")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-358">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-358" readonly="" rows="1" style="display:none"></textarea>
+                  <div class="block"><code>b = [<span class="hljs-number">10</span>, <span class="hljs-number">9</span>, <span class="hljs-number">8</span>, <span class="hljs-number">7</span>, <span class="hljs-number">6</span>]</code></div>
+                  <div class="block"><code>b[<span class="hljs-number">0</span>:<span class="hljs-number">1</span>] = <span class="hljs-number">99</span></code></div>
+                  <div class="block"><code>print(b)</code></div>
+                </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">b = [10, 9, 8, 7, 6]
+b[0:1] = 99
+print(b)</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-316">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-316" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
           <li>
             <div class="block python-run-block">
               <div class="python-run-pre">
                 <div class="python-run-static">
-                  <div class="block"><code>a = [<span class="hljs-number">99</span>, <span class="hljs-number">98</span>, <span class="hljs-number">97</span>, <span class="hljs-number">96</span>]</code>
-                    <div class="line-number">1</div>
-                  </div>
-                  <div class="block"><code></code>
-                    <div class="line-number">2</div>
-                  </div>
-                  <div class="block"><code><span class="hljs-comment"># A.</span></code>
-                    <div class="line-number">3</div>
-                  </div>
-                  <div class="block"><code>print(<span class="hljs-string">f"a[::] = <span class="hljs-subst">{a[::]}</span>"</span>)</code>
-                    <div class="line-number">4</div>
-                  </div>
-                  <div class="block"><code></code>
-                    <div class="line-number">5</div>
-                  </div>
-                  <div class="block"><code><span class="hljs-comment"># B.</span></code>
-                    <div class="line-number">6</div>
-                  </div>
-                  <div class="block"><code>print(<span class="hljs-string">f"a = <span class="hljs-subst">{a}</span>"</span>)</code>
-                    <div class="line-number">7</div>
-                  </div>
-                </div><textarea class="python-run-code" rows="7" spellcheck="false" style="display:none">a = [99, 98, 97, 96]
-
-# A.
-print(f"a[::] = {a[::]}")
-
-# B.
-print(f"a = {a}")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-368">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-368" readonly="" rows="1" style="display:none"></textarea>
+                  <div class="block"><code>b = [<span class="hljs-number">10</span>, <span class="hljs-number">9</span>, <span class="hljs-number">8</span>, <span class="hljs-number">7</span>, <span class="hljs-number">6</span>]</code></div>
+                  <div class="block"><code>b[<span class="hljs-number">4</span>:-<span class="hljs-number">1</span>] = <span class="hljs-number">99</span></code></div>
+                  <div class="block"><code>print(b)</code></div>
+                </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">b = [10, 9, 8, 7, 6]
+b[4:-1] = 99
+print(b)</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-324">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-324" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
           <li>
-            <div class="block">
-              <p>Create a very confusing statement that uses syntactic sugar.</p>
+            <div class="block python-run-block">
+              <div class="python-run-pre">
+                <div class="python-run-static">
+                  <div class="block"><code>b = [<span class="hljs-number">10</span>, <span class="hljs-number">9</span>, <span class="hljs-number">8</span>, <span class="hljs-number">7</span>, <span class="hljs-number">6</span>]</code></div>
+                  <div class="block"><code>b[<span class="hljs-number">3</span>:-<span class="hljs-number">1</span>] = <span class="hljs-number">99</span></code></div>
+                  <div class="block"><code>print(b)</code></div>
+                </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">b = [10, 9, 8, 7, 6]
+b[3:-1] = 99
+print(b)</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-332">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-332" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
         </ol>
-      </div>
-    </div>
-    <div class="section">
-      <div class="block">
-        <h1><a name="copy-by-value-vs.-reference" class="anchor hanchor" href="#copy-by-value-vs.-reference"><span class="hnumber">2</span>&nbsp;<span class="htext">Copy by Value vs. Reference</span></a></h1>
-      </div>
-      <div class="block">
-        <p>When a new list variable is defined based on an existing list, changes to the existing list variable will result in changes to the new list. For example,</p>
-      </div>
-      <div class="block">
-        <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>, <span class="hljs-number">33</span>, <span class="hljs-number">44</span>]</code><div class="line-number">1</div></div><div class="block"><code>b = a       <span class="hljs-comment"># b is a copy-by-reference of a</span></code><div class="line-number">2</div></div><div class="block"><code>b[<span class="hljs-number">0</span>] = <span class="hljs-number">88</span></code><div class="line-number">3</div></div><div class="block"><code>print(b[<span class="hljs-number">0</span>]) <span class="hljs-comment"># b[0] is 88, as expected</span></code><div class="line-number">4</div></div><div class="block"><code>a[<span class="hljs-number">0</span>] = <span class="hljs-number">99</span></code><div class="line-number">5</div></div><div class="block"><code>print(b[<span class="hljs-number">0</span>]) <span class="hljs-comment"># b[0] is 99!</span></code><div class="line-number">6</div></div></pre>
-      </div>
-      <div class="block">
-        <p>Internally, Python stored <code>b</code> as a statement “b is the same as a”. For very large arrays, this can save memory. For example, if <code>a</code> has 10,000 elements and <code>b=a</code>, then internally Python only needs to allocate memory for the statement “b is the same as a” instead of actually storing 10,000 new values in memory.</p>
-      </div>
-      <div class="block">
-        <p>If you don’t want a variable to be copied by reference, one can use the notation <code>b = a.copy()</code> or more compactly, <code>b = a[:]</code> to copy by value:</p>
-      </div>
-      <div class="block">
-        <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>, <span class="hljs-number">33</span>, <span class="hljs-number">44</span>]</code><div class="line-number">1</div></div><div class="block"><code>b = a.copy() <span class="hljs-comment"># b is a copy-by-value of a</span></code><div class="line-number">2</div></div><div class="block"><code>b[<span class="hljs-number">0</span>] = <span class="hljs-number">88</span></code><div class="line-number">3</div></div><div class="block"><code>print(b[<span class="hljs-number">0</span>])  <span class="hljs-comment"># b[0] is 88</span></code><div class="line-number">4</div></div><div class="block"><code>a[<span class="hljs-number">0</span>] = <span class="hljs-number">99</span></code><div class="line-number">5</div></div><div class="block"><code>print(b[<span class="hljs-number">0</span>])  <span class="hljs-comment"># b[0] is 88</span></code><div class="line-number">6</div></div></pre>
       </div>
     </div>
     <div class="section">
@@ -1857,108 +1730,63 @@ print(f"a = {a}")</textarea><button class="python-run-button" title="Shift+Enter
       <div class="block">
         <p>and expect <code>b = [1, 2, 3, 99]</code>.</p>
       </div>
+    </div>
+    <div class="section">
       <div class="block">
-        <p><code>append</code> can be used to create multi-dimensional lists</p>
+        <h1><a name="aliasing-and-copying" class="anchor hanchor" href="#aliasing-and-copying"><span class="hnumber">4</span>&nbsp;<span class="htext">Aliasing and Copying</span></a></h1>
       </div>
       <div class="block">
-        <pre class="language-python"><div class="block"><code>a = []             <span class="hljs-comment"># Create an empty list</span></code><div class="line-number">1</div></div><div class="block"><code>a.append([<span class="hljs-number">11</span>, <span class="hljs-number">22</span>]) <span class="hljs-comment"># a = [[11, 22]]</span></code><div class="line-number">2</div></div><div class="block"><code>a.append([<span class="hljs-number">33</span>, <span class="hljs-number">44</span>]) <span class="hljs-comment"># a = [[11, 22], [33, 44]]</span></code><div class="line-number">3</div></div><div class="block"><code>a[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>] <span class="hljs-comment"># 11</span></code><div class="line-number">4</div></div><div class="block"><code>a[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>] <span class="hljs-comment"># 22</span></code><div class="line-number">5</div></div><div class="block"><code>a[<span class="hljs-number">1</span>][<span class="hljs-number">0</span>] <span class="hljs-comment"># 33</span></code><div class="line-number">6</div></div><div class="block"><code>a[<span class="hljs-number">1</span>][<span class="hljs-number">1</span>] <span class="hljs-comment"># 44</span></code><div class="line-number">7</div></div></pre>
+        <p><code>b = a</code> gives the list pointed to by <code>a</code> second name, called an <em marker="*">alias</em>. If you change an element through either name, you’ll see the change through both. Thus, <code>b</code> is not a copy of <code>a</code>.</p>
+      </div>
+      <div class="block python-run-block">
+        <div class="python-run-pre">
+          <div class="python-run-static">
+            <div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>]</code>
+              <div class="line-number">1</div>
+            </div>
+            <div class="block"><code>b = a</code>
+              <div class="line-number">2</div>
+            </div>
+            <div class="block"><code></code>
+              <div class="line-number">3</div>
+            </div>
+            <div class="block"><code><span class="hljs-comment"># Modify the index 0 element of list pointed to by both a and b</span></code>
+              <div class="line-number">4</div>
+            </div>
+            <div class="block"><code>b[<span class="hljs-number">0</span>] = <span class="hljs-number">99</span> </code>
+              <div class="line-number">5</div>
+            </div>
+            <div class="block"><code>print(a) <span class="hljs-comment"># [99, 11, 22]</span></code>
+              <div class="line-number">6</div>
+            </div>
+          </div><textarea class="python-run-code" rows="6" spellcheck="false" style="display:none">a = [0, 11, 22]
+b = a
+
+# Modify the index 0 element of list pointed to by both a and b
+b[0] = 99 
+print(a)  # [99, 11, 22]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-365">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-365" readonly="" rows="1" style="display:none"></textarea>
+      </div>
+      <div class="block">
+        <div class="blockquote">
+          <p><strong>General rule:</strong> If you want to change <code>b</code> without changing <code>a</code>, use <code>b = copy.deepcopy(a)</code> after <code>import copy</code>. This works for the lists in this course, even if a list contains other lists.</p>
+        </div>
+      </div>
+      <div class="block">
+        <pre class="language-python"><div class="block"><code><span class="hljs-keyword">import</span> copy</code><div class="line-number">1</div></div><div class="block"><code>a = [<span class="hljs-number">11</span>, <span class="hljs-number">22</span>]</code><div class="line-number">2</div></div><div class="block"><code>b = copy.deepcopy(a)</code><div class="line-number">3</div></div><div class="block"><code>b[<span class="hljs-number">0</span>] = <span class="hljs-number">99</span>  <span class="hljs-comment"># Change the first element in b only</span></code><div class="line-number">4</div></div><div class="block"><code>print(a)  <span class="hljs-comment"># [11, 22]</span></code><div class="line-number">5</div></div><div class="block"><code>print(b)  <span class="hljs-comment"># [99, 22]</span></code><div class="line-number">6</div></div></pre>
+      </div>
+      <div class="block">
+        <p>For a list of numbers or strings, <code>b = a.copy()</code> or <code>b = a[:]</code> is enough. If you’re unsure what the list contains, stick with the general rule. See also <a href="lists-advanced.html#copy">the advanced list page</a>.</p>
       </div>
     </div>
     <div class="section">
       <div class="block">
-        <h1><a name="other-list-methods" class="anchor hanchor" href="#other-list-methods"><span class="hnumber">4</span>&nbsp;<span class="htext">Other List Methods<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span></span></span></span></span></a></h1>
+        <h2><a name="examples" class="anchor hanchor" href="#examples"><span class="hnumber">4.1</span>&nbsp;<span class="htext">Examples</span></a></h2>
       </div>
     </div>
     <div class="section">
       <div class="block">
-        <h2><a name="insert" class="anchor hanchor" href="#insert"><span class="hnumber">4.1</span>&nbsp;<span class="htext"><code>insert</code></span></a></h2>
-      </div>
-      <div class="block">
-        <p>The <code>insert</code> method inserts a value at a specified position in a list. <code>listvar.insert(i, val)</code> inserts value <code>val</code> before element <code>i</code> in <code>listvar</code>.</p>
-      </div>
-      <div class="block">
-        <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>, <span class="hljs-number">33</span>]</code></div><div class="block"><code>a.insert(<span class="hljs-number">1</span>,<span class="hljs-number">55</span>) <span class="hljs-comment"># a = [0, 55, 11, 22, 33]</span></code></div></pre>
-      </div>
-      <div class="block">
-        <p>Caution: if the value of <code>i</code> is larger than <code>len(listvar)</code>, Python assumes you meant <code>i = len(listvar)</code>. This can lead to code that runs without error that produces unexpected results.</p>
-      </div>
-      <div class="block">
-        <p>In the following,</p>
-      </div>
-      <div class="block">
-        <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>, <span class="hljs-number">33</span>]</code></div><div class="block"><code>a.insert(<span class="hljs-number">99</span>, -<span class="hljs-number">7</span>) <span class="hljs-comment"># a = [0, 11, 22, 33, -7]</span></code></div></pre>
-      </div>
-      <div class="block">
-        <p><code>a.insert(99,3)</code> means insert <code>-7</code> before the 99th element in <code>a</code>. This does not make sense because <code>a</code> has only four elements, but Python allows it.</p>
-      </div>
-    </div>
-    <div class="section">
-      <div class="block">
-        <h2><a name="reverse" class="anchor hanchor" href="#reverse"><span class="hnumber">4.2</span>&nbsp;<span class="htext"><code>reverse</code></span></a></h2>
-      </div>
-      <div class="block">
-        <p>The <code>reverse</code> method reverses the order of elements in a list.</p>
-      </div>
-      <div class="block">
-        <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>, <span class="hljs-number">33</span>]</code></div><div class="block"><code>a.reverse() <span class="hljs-comment"># a = [33, 22, 11 ,0]</span></code></div></pre>
-      </div>
-    </div>
-    <div class="section">
-      <div class="block">
-        <h2><a name="index" class="anchor hanchor" href="#index"><span class="hnumber">4.3</span>&nbsp;<span class="htext"><code>index</code></span></a></h2>
-      </div>
-      <div class="block">
-        <p>The <code>index</code> method returns the index of the first occurrence of a value in a list.</p>
-      </div>
-      <div class="block">
-        <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>, <span class="hljs-number">33</span>]</code></div><div class="block"><code>a.index(<span class="hljs-number">22</span>) <span class="hljs-comment"># 2</span></code></div></pre>
-      </div>
-    </div>
-    <div class="section">
-      <div class="block">
-        <h2><a name="count" class="anchor hanchor" href="#count"><span class="hnumber">4.4</span>&nbsp;<span class="htext"><code>count</code></span></a></h2>
-      </div>
-      <div class="block">
-        <p>The <code>count</code> method returns the number of occurrences of a value in a list.</p>
-      </div>
-      <div class="block">
-        <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>, <span class="hljs-number">33</span>]</code></div><div class="block"><code>a.count(<span class="hljs-number">22</span>) <span class="hljs-comment"># 1</span></code></div></pre>
-      </div>
-    </div>
-    <div class="section">
-      <div class="block">
-        <h2><a name="sort" class="anchor hanchor" href="#sort"><span class="hnumber">4.5</span>&nbsp;<span class="htext"><code>sort</code></span></a></h2>
-      </div>
-      <div class="block">
-        <p>The <code>sort</code> method sorts the elements of a list in ascending order.</p>
-      </div>
-      <div class="block">
-        <pre class="language-python"><div class="block"><code>x = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>, <span class="hljs-number">33</span>]</code></div><div class="block"><code>x.sort() <span class="hljs-comment"># x = [0, 11, 22, 33]</span></code></div><div class="block"><code><span class="hljs-comment"># Alternative (does not modify x):</span></code></div><div class="block"><code><span class="hljs-comment">#   y = sorted(x)</span></code></div></pre>
-      </div>
-    </div>
-    <div class="section">
-      <div class="block">
-        <h2><a name="reverse" class="anchor hanchor" href="#reverse"><span class="hnumber">4.6</span>&nbsp;<span class="htext"><code>reverse</code></span></a></h2>
-      </div>
-      <div class="block">
-        <p>The <code>reverse</code> method reverses the order of elements in a list.</p>
-      </div>
-      <div class="block">
-        <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>, <span class="hljs-number">33</span>]</code></div><div class="block"><code>a.reverse() <span class="hljs-comment"># a = [33, 22, 11, 0]</span></code></div></pre>
-      </div>
-    </div>
-    <div class="section">
-      <div class="block">
-        <h2><a name="copy" class="anchor hanchor" href="#copy"><span class="hnumber">4.7</span>&nbsp;<span class="htext"><code>copy</code></span></a></h2>
-      </div>
-      <div class="block">
-        <p>The <code>copy</code> method creates a shallow copy of a list.</p>
-      </div>
-      <div class="block">
-        <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>, <span class="hljs-number">33</span>]</code></div><div class="block"><code>b = a <span class="hljs-comment"># Copy by reference</span></code></div><div class="block"><code>a[<span class="hljs-number">0</span>] = <span class="hljs-number">99</span></code></div><div class="block"><code>print(b[<span class="hljs-number">0</span>])  <span class="hljs-comment"># b[0] is 99</span></code></div></pre>
-      </div>
-      <div class="block">
-        <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>, <span class="hljs-number">33</span>]</code></div><div class="block"><code>b = a.copy() <span class="hljs-comment"># Copy by value</span></code></div><div class="block"><code>a[<span class="hljs-number">0</span>] = <span class="hljs-number">99</span></code></div><div class="block"><code>print(b[<span class="hljs-number">0</span>])  <span class="hljs-comment"># b[0] is 0</span></code></div></pre>
+        <h2><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">4.2</span>&nbsp;<span class="htext">Problems</span></a></h2>
       </div>
     </div>
   </div>

@@ -28,9 +28,9 @@ Subtitle: PHYS 251<br>Spring, 2027
 
 # Notes
 
-This list will be extended as topics are covered.
+This list of notes will be extended as topics are covered.
 
-[print](notes/print.html) | [math](notes/math.html)
+[print](notes/print.html) | [math](notes/math.html) | [operators](notes/operators.html) | [if](notes/if.html) | [lists](notes/lists.html) | [functions](notes/functions.html)
 
 # Class Schedule and Log
 
@@ -101,6 +101,7 @@ This list will be extended as topics are covered.
 ## Wednesday, February 3rd
 
 * Cover [iteration](notes/iteration.html)
+```
 
 ## Monday, February 1st
 
@@ -110,7 +111,6 @@ This list will be extended as topics are covered.
 ## Wednesday, January 27th
 
 * Cover [lists](notes/lists.html)
-```
 
 ## Monday, January 25th
 

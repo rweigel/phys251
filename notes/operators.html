@@ -1,0 +1,1192 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Operators</title>
+  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%220.9em%22 font-size=%22100%22&gt;📖&lt;/text&gt;&lt;/svg&gt;">
+  <link id="hljs-css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css">
+  <style>
+    #toc>ol ol {
+      display: none
+    }
+
+    body {
+      background-image: url("https://rweigel.github.io/biedit/biedit/ui/img/paper.png")
+    }
+
+    .body {
+      display: flex;
+      min-width: 50%;
+      max-height: 100%;
+      position: absolute;
+      background-image: url("https://rweigel.github.io/biedit/biedit/ui/img/paper.png");
+    }
+
+    #toc {
+      flex: 0 1 auto;
+      margin-top: 0em;
+      margin-right: 1em;
+      max-width: 12em;
+      overflow: hidden auto;
+    }
+
+    #toc .toctext {
+      color: darkblue;
+    }
+
+    #toc .toctext-empty {
+      min-width: 1em;
+      border-bottom: 1px solid blue;
+    }
+
+    #toc ol {
+      margin: 0.25em 0em 0em 0.5em;
+      list-style-type: decimal;
+      padding-inline-start: 1em;
+    }
+
+    #toc a {
+      text-decoration: none;
+    }
+
+    #display {
+      flex: 1 1 80%;
+      overflow: hidden auto;
+      overflow-wrap: break-word;
+    }
+
+    #display .abstract {
+      text-align: center;
+      font-size: 100%;
+      font-weight: bold;
+      color: black;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display .title {
+      text-align: center;
+      font-size: 150%;
+      font-weight: bold;
+      color: black;
+      margin-top: 0.2em;
+      margin-bottom: 0.2em;
+    }
+
+    #display .subtitle {
+      text-align: center;
+      font-size: 120%;
+      font-weight: bold;
+      color: black;
+      margin-top: 0.2em;
+    }
+
+    #display .date {
+      text-align: right;
+      color: black;
+    }
+
+    #display .block {
+      display: flex;
+      flex: 1 1 auto;
+    }
+
+    #display .block>.comment {
+      display: none;
+    }
+
+    #display .hr {
+      width: 100%;
+      height: 1px;
+      display: block;
+      margin: 0.5em;
+      border-top: 1px solid black;
+    }
+
+    #display a {
+      text-decoration-line: none;
+      text-decoration-color: black;
+      color: darkblue;
+    }
+
+    #display a.broken-internal-link {
+      text-decoration-line: underline;
+      text-decoration-style: wavy;
+      text-underline-offset: 2px;
+      text-decoration-color: red;
+    }
+
+    #display span.broken-internal-link {
+      font-size: 0.75em;
+      color: red;
+    }
+
+    #display a:focus-visible {
+      outline: none;
+      background-color: yellow;
+    }
+
+    #display p {
+      width: 100%;
+      display: block;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display pre {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      width: 100%;
+      text-decoration: none;
+      color: inherit;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display h1 {
+      color: darkblue;
+      border-bottom: 2px solid darkblue;
+    }
+
+    #display h2 {
+      border-bottom: 1px solid black;
+    }
+
+    #display h3 {
+      border-bottom: 1px dotted black;
+    }
+
+    #display img {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      max-width: 100%;
+    }
+
+    figure {
+      display: block;
+      margin-block: 0em;
+      margin-inline: 0px;
+    }
+
+    details>summary {
+      font-weight: bold;
+      position: relative;
+    }
+
+    details>summary::marker {
+      color: transparent;
+    }
+
+    details>summary::-webkit-details-marker {
+      color: transparent;
+    }
+
+    details>summary::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -0.2em;
+      top: 0.5lh;
+      border: solid transparent;
+      border-block-width: 0.3em;
+      border-inline-width: 0.6em 0px;
+      border-inline-start-color: currentcolor;
+      transform: translateY(-50%);
+    }
+
+    details[open]>summary::before {
+      border-width: 0.6em 0.3em 0px;
+      border-color: currentcolor transparent transparent;
+    }
+
+    details {
+      padding-left: 0.5em;
+    }
+
+    details[open] {
+      border: 1px solid black;
+      padding: 0em 0em 0em 0.5em;
+    }
+
+    table {
+      padding: 0px;
+      display: block;
+      width: 100%;
+    }
+
+    table tr {
+      border-top: 1px solid rgb(204, 204, 204);
+      background-color: white;
+      margin: 0px;
+      padding: 0px;
+    }
+
+    table tr:nth-child(2n) {
+      background-color: rgb(248, 248, 248);
+    }
+
+    table tr th {
+      font-weight: bold;
+      border: 1px solid rgb(204, 204, 204);
+      text-align: left;
+      margin: 0px;
+      padding: 6px 13px;
+    }
+
+    table tr td {
+      border: 1px solid rgb(204, 204, 204);
+      text-align: left;
+      margin: 0px;
+      padding: 6px 13px;
+    }
+
+    table tr th :first-child,
+    table tr td :first-child {
+      margin-top: 0px;
+    }
+
+    table tr th :last-child,
+    table tr td :last-child {
+      margin-bottom: 0px;
+    }
+
+    #display code {
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.03);
+      border-radius: 0px;
+      white-space: pre-wrap;
+    }
+
+    #display code~.line-number,
+    .python-run-static>.block>.line-number {
+      margin-top: 3px;
+      margin-right: 3px;
+      user-select: none;
+    }
+
+    .python-run-pre {
+      position: relative;
+      width: 100%;
+    }
+
+    #display .python-run-pre.active,
+    #display .python-run-pre .active {
+      background: transparent;
+    }
+
+    .python-run-static {
+      width: 100%;
+      box-sizing: border-box;
+      cursor: text;
+      padding-left: 0.75em;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      border-left: 3px solid black;
+      background-color: rgba(0, 0, 0, 0.03);
+      font-family: monospace;
+      line-height: 1.25;
+      overflow-x: clip;
+    }
+
+    .python-run-static>.block>code {
+      flex: 1 1 0%;
+      min-width: 0px;
+    }
+
+    .python-run-static>.block>.line-number {
+      margin-inline-start: auto;
+    }
+
+    .python-run-code {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0.5em 0px;
+      padding: 0.25em 2em 0.25em 0.5em;
+      border-width: medium medium medium 3px;
+      border-style: none none none solid;
+      border-color: currentcolor currentcolor currentcolor black;
+      border-image: none;
+      background-color: rgba(0, 0, 0, 0.03);
+      font-family: monospace;
+      font-size: 1em;
+      line-height: 1.25;
+      white-space: pre;
+      overflow-x: auto;
+      resize: none;
+      outline: none;
+    }
+
+    .python-run-code:focus {
+      outline: rgb(45, 122, 45) solid 2px;
+      outline-offset: -1px;
+      background-color: rgba(0, 0, 0, 0.07);
+    }
+
+    .python-run-block {
+      flex-wrap: wrap;
+    }
+
+    .python-run-button {
+      position: absolute;
+      right: 0.2em;
+      bottom: 0.2em;
+      box-sizing: border-box;
+      width: 1.75em;
+      height: 1.75em;
+      background-color: rgba(0, 0, 0, 0.55);
+      color: white;
+      border-width: medium;
+      border-style: none;
+      border-color: currentcolor;
+      border-image: none;
+      border-radius: 50%;
+      padding: 0px;
+      overflow: hidden;
+      text-align: start;
+      text-indent: 100%;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .python-run-button::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-block: 0.35em solid transparent;
+      border-left: 0.6em solid;
+      transform: translate(-33.333%, -50%);
+    }
+
+    .python-run-button:disabled {
+      cursor: default;
+      opacity: 0.6;
+    }
+
+    .python-run-output {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 0.25em;
+      font-family: monospace;
+      white-space: pre;
+      overflow-y: auto;
+      resize: none;
+    }
+
+    .python-run-output::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .python-run-output::-webkit-scrollbar-track:vertical {
+      background-color: rgb(240, 240, 240);
+    }
+
+    .python-run-output::-webkit-scrollbar-thumb:vertical {
+      background-color: rgb(136, 136, 136);
+      border-radius: 5px;
+    }
+
+    .block>pre,
+    .python-run-static {
+      min-height: 1lh;
+    }
+
+    #display pre {
+      width: 100%;
+      text-indent: 0.75em;
+      margin: 0.5em 0px;
+      white-space: pre-wrap;
+      border-left: 3px solid black;
+      background-color: rgba(0, 0, 0, 0.03);
+      line-height: 1.25;
+      overflow-x: clip;
+    }
+
+    #display pre code {
+      background-color: rgba(0, 0, 0, 0);
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display pre.language-python {}
+
+    #display li>div {
+      display: flex;
+    }
+
+    #display li {
+      min-height: 1em;
+      width: 100%;
+    }
+
+    #display ul {
+      width: 100%;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      margin-left: 1em;
+      padding-left: 0.35em;
+    }
+
+    #display ul.compact {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ol {
+      width: 100%;
+      margin-left: 1em;
+      padding-left: 0.5em;
+    }
+
+    #display>.section>.block &>ol.compact {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display>.section>.block>ol.loose {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display>.section>.block>ol.compact {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ol.compact p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ol.loose p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ul.compact p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ul.loose p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    .inline-html .block .block-info {
+      display: none;
+    }
+
+    .inline-html {
+      width: 100%;
+    }
+
+    .section>.block ol~.block-info {}
+
+    .section>.block ul~.block-info {}
+
+    .section>.block pre~.block-info {}
+
+    .section>.block code~.block-info {}
+
+    pre .block-info {
+      font-size: 8px;
+      text-align: right;
+      text-indent: 0px;
+    }
+
+    .block-info {
+      text-align: right;
+      width: 24px;
+      font-family: monospace;
+      white-space: pre-line;
+      overflow-wrap: break-word;
+      font-size: 8px;
+      border-top: 1px solid black;
+      border-bottom: 1px solid black;
+      border-right: 1px solid black;
+    }
+
+    .blockquote {
+      width: 100%;
+      display: block;
+      margin: 1em;
+      border: 1px solid black;
+      padding: 1em;
+      border-radius: 0.5em;
+    }
+
+    .inline {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    .latex-underline {
+      text-decoration: underline;
+    }
+
+    .katex {
+      font-size: inherit !important;
+    }
+
+    .katex-display {
+      text-align: center;
+      margin: 0em;
+      font-size: 1em !important;
+    }
+
+    .katex-display.fleqn>.katex {
+      padding-left: 0em;
+      margin: 0em;
+    }
+
+    .katex-warning {
+      border-right: 0.5em solid red;
+    }
+
+    .katex-error-expression {}
+
+    .katex-error-message {
+      color: red;
+    }
+
+    .page-break {
+      break-after: page;
+      width: 100%;
+      font-size: 0px;
+      border-top: 1px dotted black;
+    }
+
+    .solutionsfalse {
+      display: none;
+    }
+
+    .solutionstrue {
+      display: block;
+    }
+
+    @media print {
+      * {
+        overflow: visible !important;
+      }
+
+      details:not([open]) {
+        display: none;
+      }
+
+      .python-run-button {
+        display: none;
+      }
+
+      @page {
+        size: auto;
+        margin: 0.5in 0.75in 0.75in;
+      }
+
+      body,
+      html {
+        margin: 0px;
+        padding: 0px;
+        color: rgb(0, 0, 0);
+        background-color: rgb(255, 255, 255);
+        overflow: auto;
+        display: inline;
+      }
+
+      .page-break {
+        border-top-width: medium;
+        border-top-style: none;
+        border-top-color: currentcolor;
+      }
+
+      .body {
+        display: inline;
+        position: relative;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        width: 100%;
+        margin-block: 0.1em;
+      }
+
+      h1 {
+        font-size: 1.25em;
+        color: black;
+        border-bottom: 2px solid black;
+      }
+
+      h2 {
+        font-size: 1.15em;
+        border-bottom: 1px solid black;
+      }
+
+      h3 {
+        font-size: 1.1em;
+      }
+
+      h4,
+      h5,
+      h6 {
+        font-size: 1.05em;
+      }
+
+      .md-toc {
+        break-inside: avoid;
+        font-size: 14px;
+      }
+
+      pre {
+        break-inside: avoid;
+      }
+
+      p {
+        margin-top: 0.5em;
+        margin-bottom: 0.5em;
+      }
+
+      #toc {
+        display: none;
+        font-size: 100%;
+        margin: 0px;
+        width: 100%;
+        overflow-y: hidden;
+        padding-left: 0px;
+        padding-right: 0px;
+      }
+
+      #display {
+        margin-left: 0em;
+        width: 100%;
+        padding-left: 0px;
+        padding-right: 0px;
+        border-width: medium;
+        border-style: none;
+        border-color: currentcolor;
+        border-image: none;
+        overflow-wrap: break-word;
+      }
+
+      .katex .hide-tail {
+        overflow: hidden !important;
+      }
+
+      .katex {
+        font: 1em / 1.1 KaTeX_Main, "Times New Roman", serif;
+        white-space: nowrap;
+        text-indent: 0px;
+        text-rendering: auto;
+      }
+
+      .katex-display {
+        margin-top: 0px !important;
+        font-size: 1em !important;
+      }
+    }
+  </style>
+  <script>
+    function tocClickListen() {
+      let hs = document.querySelectorAll('#toc > ol ol');
+      let el, ns;
+      for (let i = 0; i < hs.length; i++) {
+        if (hs[i].previousElementSibling) {
+          el = hs[i].previousElementSibling.firstElementChild;
+          if (el.length == 0) {
+            continue;
+          }
+          el.addEventListener('click', event => {
+            ns = event.target.parentNode.nextElementSibling;
+            if (!ns) return;
+            if (ns.style.display === 'none') {
+    ns.style.display = 'block';
+            } else
+            {
+    ns.style.display = 'none';}
+          });
+        }
+      }
+    }
+    if (
+        document.readyState === "complete" ||
+        (document.readyState !== "loading" && 
+          !document.documentElement.doScroll)
+    ) {
+      tocClickListen();
+    } else {
+      document.addEventListener("DOMContentLoaded", tocClickListen);
+    }
+  </script>
+</head>
+
+<body class="body">
+  <div id="toc" style="min-width: 5em;">
+    <ol>
+      <li>
+        <a href="#comparison-operators">
+          <span class="toctext">Comparison operators</span>
+        </a>
+        <ol class="toc" style="display: none;">
+          <li>
+            <a href="#examples">
+              <span class="toctext">Examples</span>
+            </a>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <a href="#logical-operators">
+          <span class="toctext">Logical operators</span>
+        </a>
+        <ol class="toc" style="display: none;">
+          <li>
+            <a href="#examples">
+              <span class="toctext">Examples</span>
+            </a>
+          </li>
+          <li>
+            <a href="#problems">
+              <span class="toctext">Problems</span>
+            </a>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <a href="#order-of-operations">
+          <span class="toctext">Order of Operations</span>
+        </a>
+        <ol class="toc" style="display: none;">
+          <li>
+            <a href="#examples">
+              <span class="toctext">Examples</span>
+            </a>
+          </li>
+          <li>
+            <a href="#problems">
+              <span class="toctext">Problems</span>
+            </a>
+          </li>
+        </ol>
+      </li>
+    </ol>
+  </div>
+  <div id="display">
+    <div class="section">
+      <div class="block">
+        <p class="title">Operators</p>
+      </div>
+      <div class="block">
+        <p>Besides mathematical operators, there are comparison and logical operators.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="comparison-operators" class="anchor hanchor" href="#comparison-operators"><span class="hnumber">1</span>&nbsp;<span class="htext">Comparison operators</span></a></h1>
+      </div>
+      <div class="block">
+        <p><code>x</code> and <code>y</code> are numeric (<code>int</code>, <code>float</code>, or <code>complex</code>).</p>
+      </div>
+      <div class="block">
+        <table>
+          <thead>
+            <tr>
+              <th>Test</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>x &lt; y</code></td>
+              <td><code>True</code> if <code>x</code> less than <code>y</code></td>
+            </tr>
+            <tr>
+              <td><code>x &gt; y</code></td>
+              <td><code>True</code> if <code>x</code> greater than <code>y</code></td>
+            </tr>
+            <tr>
+              <td><code>x == y</code></td>
+              <td><code>True</code> if <code>x</code> equal to <code>y</code></td>
+            </tr>
+            <tr>
+              <td><code>x &lt;= y</code></td>
+              <td><code>True</code> if <code>x</code> less than or equal to <code>y</code></td>
+            </tr>
+            <tr>
+              <td><code>x &gt;= y</code></td>
+              <td><code>True</code> if <code>x</code> greater than or equal to <code>y</code></td>
+            </tr>
+            <tr>
+              <td><code>x != y</code></td>
+              <td><code>True</code> if <code>x</code> not equal to <code>y</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <p>Chained comparisons are allowed in Python. For example, <code>x &lt; y &lt; z</code> is equivalent to <code>(x &lt; y) and (y &lt; z)</code>.</p>
+      </div>
+      <div class="block">
+        <p>The operators also apply to non-numeric values. For example, <code>"b" &gt; "a"</code> is <code>True</code> and <code>True &gt; False</code> is <code>True</code>. Such use is generally not needed in scientific programs. Also, code is usually easier to read if this use is avoided.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="examples" class="anchor hanchor" href="#examples"><span class="hnumber">1.1</span>&nbsp;<span class="htext">Examples</span></a></h2>
+      </div>
+      <div class="block">
+        <p>What is displayed when these comparisons are made?</p>
+      </div>
+      <div class="block">
+        <ol class="loose">
+          <li>
+            <div class="block">
+              <pre class="language-python"><div class="block"><code>x = <span class="hljs-number">3</span></code><div class="line-number">1</div></div><div class="block"><code>y = <span class="hljs-number">5</span></code><div class="line-number">2</div></div><div class="block"><code>print(<span class="hljs-string">f"1. x &lt; y: <span class="hljs-subst">{x &lt; y}</span>"</span>)</code><div class="line-number">3</div></div><div class="block"><code>print(<span class="hljs-string">f"2. x &gt; y: <span class="hljs-subst">{x &gt; y}</span>"</span>)</code><div class="line-number">4</div></div><div class="block"><code>print(<span class="hljs-string">f"3. x == y: <span class="hljs-subst">{x == y}</span>"</span>)</code><div class="line-number">5</div></div><div class="block"><code>print(<span class="hljs-string">f"4. x &lt;= y: <span class="hljs-subst">{x &lt;= y}</span>"</span>)</code><div class="line-number">6</div></div><div class="block"><code>print(<span class="hljs-string">f"5. x &gt;= y: <span class="hljs-subst">{x &gt;= y}</span>"</span>)</code><div class="line-number">7</div></div><div class="block"><code>print(<span class="hljs-string">f"6. x != y: <span class="hljs-subst">{x != y}</span>"</span>)</code><div class="line-number">8</div></div></pre>
+            </div>
+            <div class="block">
+              <div class="inline-html">
+                <details open="">
+                  <summary>Answer</summary>
+                  <div class="block">
+                    <pre class="language-text"><div class="block"><code>1. x &lt; y: True</code><div class="line-number">1</div></div><div class="block"><code>2. x &gt; y: False</code><div class="line-number">2</div></div><div class="block"><code>3. x == y: False</code><div class="line-number">3</div></div><div class="block"><code>4. x &lt;= y: True</code><div class="line-number">4</div></div><div class="block"><code>5. x &gt;= y: False</code><div class="line-number">5</div></div><div class="block"><code>6. x != y: True</code><div class="line-number">6</div></div></pre>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="logical-operators" class="anchor hanchor" href="#logical-operators"><span class="hnumber">2</span>&nbsp;<span class="htext">Logical operators</span></a></h1>
+      </div>
+      <div class="block">
+        <p>When <code>x</code> and <code>y</code> are either <code>True</code> or <code>False</code>.</p>
+      </div>
+      <div class="block">
+        <table>
+          <thead>
+            <tr>
+              <th>Test</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>x and y</code></td>
+              <td><code>True</code> if <code>x</code> and <code>y</code> are both <code>True</code></td>
+            </tr>
+            <tr>
+              <td><code>x or y</code></td>
+              <td><code>True</code> if <code>x</code>, <code>y</code>, or both are <code>True</code></td>
+            </tr>
+            <tr>
+              <td><code>not x</code></td>
+              <td><code>True</code> if <code>x</code> is <code>False</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <p>These operators also apply to non-boolean values. For example, <code>"" or "hello"</code> is <code>hello</code>. Such use is generally not needed in scientific programs. Also, code is usually easier to read if this use is avoided.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="examples" class="anchor hanchor" href="#examples"><span class="hnumber">2.1</span>&nbsp;<span class="htext">Examples</span></a></h2>
+      </div>
+      <div class="block">
+        <p>What is displayed when these logical operations are performed?</p>
+      </div>
+      <div class="block">
+        <ol class="loose">
+          <li>
+            <div class="block">
+              <pre class="language-python"><div class="block"><code>x = <span class="hljs-literal">True</span></code><div class="line-number">1</div></div><div class="block"><code>y = <span class="hljs-literal">False</span></code><div class="line-number">2</div></div><div class="block"><code>print(<span class="hljs-string">f"1. x and y: <span class="hljs-subst">{x <span class="hljs-keyword">and</span> y}</span>"</span>)</code><div class="line-number">3</div></div><div class="block"><code>print(<span class="hljs-string">f"2. x or y: <span class="hljs-subst">{x <span class="hljs-keyword">or</span> y}</span>"</span>)</code><div class="line-number">4</div></div><div class="block"><code>print(<span class="hljs-string">f"3. not x: <span class="hljs-subst">{<span class="hljs-keyword">not</span> x}</span>"</span>)</code><div class="line-number">5</div></div></pre>
+            </div>
+            <div class="block">
+              <div class="inline-html">
+                <details open="">
+                  <summary>Answer</summary>
+                  <div class="block">
+                    <pre class="language-text"><div class="block"><code>1. x and y: False</code></div><div class="block"><code>2. x or y: True</code></div><div class="block"><code>3. not x: False</code></div></pre>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <pre class="language-python"><div class="block"><code>x = <span class="hljs-number">1</span></code><div class="line-number">1</div></div><div class="block"><code>y = <span class="hljs-number">2</span></code><div class="line-number">2</div></div><div class="block"><code>print(<span class="hljs-string">f"1. (x &gt; 0) and (y &gt; 0): <span class="hljs-subst">{(x &gt; <span class="hljs-number">0</span>) <span class="hljs-keyword">and</span> (y &gt; <span class="hljs-number">0</span>)}</span>"</span>)</code><div class="line-number">3</div></div><div class="block"><code>print(<span class="hljs-string">f"2. (x &gt; 0) and (y &gt; 3): <span class="hljs-subst">{(x &gt; <span class="hljs-number">0</span>) <span class="hljs-keyword">and</span> (y &gt; <span class="hljs-number">3</span>)}</span>"</span>)</code><div class="line-number">4</div></div><div class="block"><code>print(<span class="hljs-string">f"3. (x &gt; 0) or (y &gt; 0): <span class="hljs-subst">{(x &gt; <span class="hljs-number">0</span>) <span class="hljs-keyword">or</span> (y &gt; <span class="hljs-number">0</span>)}</span>"</span>)</code><div class="line-number">5</div></div><div class="block"><code>print(<span class="hljs-string">"4. (x &gt; 0) or (y &gt; 10): {(x &gt; 0) or (y &gt; 10)}"</span>)</code><div class="line-number">6</div></div><div class="block"><code>print(<span class="hljs-string">f"5. not (x &gt; 0): <span class="hljs-subst">{<span class="hljs-keyword">not</span> (x &gt; <span class="hljs-number">0</span>)}</span>"</span>)</code><div class="line-number">7</div></div><div class="block"><code>print(<span class="hljs-string">f"6. not (x != 1): <span class="hljs-subst">{<span class="hljs-keyword">not</span> (x != <span class="hljs-number">1</span>)}</span>"</span>)</code><div class="line-number">8</div></div></pre>
+            </div>
+            <div class="block">
+              <div class="inline-html">
+                <details open="">
+                  <summary>Answer</summary>
+                  <div class="block">
+                    <pre class="language-text"><div class="block"><code>1. (x &gt; 0) and (y &gt; 0): True</code><div class="line-number">1</div></div><div class="block"><code>2. (x &gt; 0) and (y &gt; 3): False</code><div class="line-number">2</div></div><div class="block"><code>3. (x &gt; 0) or (y &gt; 0): True</code><div class="line-number">3</div></div><div class="block"><code>4. (x &gt; 0) or (y &gt; 10): {(x &gt; 0) or (y &gt; 10)} # Trick question! Missing "f".</code><div class="line-number">4</div></div><div class="block"><code>5. not (x &gt; 0): False</code><div class="line-number">5</div></div><div class="block"><code>6. not (x != 1): True</code><div class="line-number">6</div></div></pre>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">2.2</span>&nbsp;<span class="htext">Problems</span></a></h2>
+      </div>
+      <div class="block">
+        <ol class="compact">
+          <li>
+            <div class="block">
+              <pre class="language-python"><div class="block"><code>x = -<span class="hljs-number">10</span></code><div class="line-number">1</div></div><div class="block"><code>y = <span class="hljs-number">0</span></code><div class="line-number">2</div></div><div class="block"><code>print(<span class="hljs-string">f"1. (x &gt; 0) and (y &gt; 0): <span class="hljs-subst">{(x &gt; <span class="hljs-number">0</span>) <span class="hljs-keyword">and</span> (y &gt; <span class="hljs-number">0</span>)}</span>"</span>)</code><div class="line-number">3</div></div><div class="block"><code>print(<span class="hljs-string">f"2. (x &gt; 0) and (y &gt; 3): <span class="hljs-subst">{(x &gt; <span class="hljs-number">0</span>) <span class="hljs-keyword">and</span> (y &gt; <span class="hljs-number">3</span>)}</span>"</span>)</code><div class="line-number">4</div></div><div class="block"><code>print(<span class="hljs-string">f"3. (x &gt; 0) or (y &gt; 0): <span class="hljs-subst">{(x &gt; <span class="hljs-number">0</span>) <span class="hljs-keyword">or</span> (y &gt; <span class="hljs-number">0</span>)}</span>"</span>)</code><div class="line-number">5</div></div><div class="block"><code>print(<span class="hljs-string">"4. (x &gt; 0) or (y &gt; 10): {(x &gt; 0) or (y &gt; 10)}"</span>)</code><div class="line-number">6</div></div><div class="block"><code>print(<span class="hljs-string">f"5. not (x &gt; 0): <span class="hljs-subst">{<span class="hljs-keyword">not</span> (x &gt; <span class="hljs-number">0</span>)}</span>"</span>)</code><div class="line-number">7</div></div><div class="block"><code>print(<span class="hljs-string">f"6. not (x != 1): <span class="hljs-subst">{<span class="hljs-keyword">not</span> (x != <span class="hljs-number">1</span>)}</span>"</span>)</code><div class="line-number">8</div></div></pre>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="order-of-operations" class="anchor hanchor" href="#order-of-operations"><span class="hnumber">3</span>&nbsp;<span class="htext">Order of Operations</span></a></h1>
+      </div>
+      <div class="block">
+        <p>Conditional operators have precedence over logical operators. The precedence order, from highest to lowest, is:</p>
+      </div>
+      <div class="block">
+        <ol class="compact">
+          <li>
+            <div class="block">
+              <p><a href="notes/math.html">mathematical operators</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code> (left to right)</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><code>not</code></p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><code>and</code></p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><code>or</code></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <p>(A mnemonic for <code>not</code>, <code>and</code>, <code>or</code> as in Nice And Old, like grandparents. Maybe.)</p>
+      </div>
+      <div class="block">
+        <p>Not all programmers remember the order of operations. Always use parentheses to disambiguate.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="examples" class="anchor hanchor" href="#examples"><span class="hnumber">3.1</span>&nbsp;<span class="htext">Examples</span></a></h2>
+      </div>
+      <div class="block">
+        <ol class="loose">
+          <li>
+            <div class="block">
+              <p>Should parentheses be used to clarify the order of operations?</p>
+            </div>
+            <div class="block">
+              <ol class="compact">
+                <li>
+                  <div class="block">
+                    <p>True</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="block">
+                    <p>False</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <div class="block">
+              <div class="inline-html">
+                <details open="">
+                  <summary>Answer</summary>
+                  <div class="block">
+                    <p>True. Clarity matters more than parsimony.</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <p>What is displayed when these logical operations are performed?</p>
+      </div>
+      <div class="block">
+        <ol class="loose">
+          <li>
+            <div class="block">
+              <pre class="language-python"><div class="block"><code>x = <span class="hljs-literal">True</span></code></div><div class="block"><code>y = <span class="hljs-literal">False</span></code></div><div class="block"><code>print(<span class="hljs-string">f"x != False and y: <span class="hljs-subst">{x != <span class="hljs-literal">False</span> <span class="hljs-keyword">and</span> y}</span>"</span>)</code></div></pre>
+            </div>
+            <div class="block">
+              <div class="inline-html">
+                <details open="">
+                  <summary>Answer</summary>
+                  <div class="block">
+                    <pre class="language-text">x != False and y: False</pre>
+                  </div>
+                  <div class="block">
+                    <p>Comparison operators have precedence over logical operators, so the expression is evaluated as <code>(x != False) and y</code>, which simplifies to <code>(True) and False</code>.</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Evaluate <code>True and False or False or True</code>:</p>
+            </div>
+            <div class="block">
+              <div class="inline-html">
+                <details open="">
+                  <summary>Answer</summary>
+                  <div class="block">
+                    <p>Logical operators are evaluated from left to right, with <code>and</code> having higher precedence than <code>or</code>. So <code>True and False or False or True</code> is evaluated as <code>((True and False) or False) or True</code>, which simplifies to <code>(False or False) or True</code>, and finally to <code>True</code>.</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">3.2</span>&nbsp;<span class="htext">Problems</span></a></h2>
+      </div>
+      <div class="block">
+        <ol class="loose">
+          <li>
+            <div class="block">
+              <p>Should parentheses be used to clarify the order of operations?</p>
+            </div>
+            <div class="block">
+              <ol class="compact">
+                <li>
+                  <div class="block">
+                    <p>True</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="block">
+                    <p>False</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Should parentheses be used to clarify the order of operations?</p>
+            </div>
+            <div class="block">
+              <ol class="compact">
+                <li>
+                  <div class="block">
+                    <p>True</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="block">
+                    <p>False</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>For emphasis, problems 1. and 2. are intentionally identical:</p>
+            </div>
+            <div class="block">
+              <ol class="compact">
+                <li>
+                  <div class="block">
+                    <p>True</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="block">
+                    <p>False</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Which statements are equivalent to <code>x != y and y == z</code>?</p>
+            </div>
+            <div class="block">
+              <ol class="compact">
+                <li>
+                  <div class="block">
+                    <p><code>(x != y) and (y == z)</code></p>
+                  </div>
+                </li>
+                <li>
+                  <div class="block">
+                    <p><code>x != (y and y) == z</code></p>
+                  </div>
+                </li>
+                <li>
+                  <div class="block">
+                    <p><code>x != (y and y == z)</code></p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Evaluate <code>2 &gt; 1 and 3 &gt; 1 or 10 == 11</code>.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Evaluate <code>not 1 == 2 or True</code>.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Evaluate <code>True or False and False</code>.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

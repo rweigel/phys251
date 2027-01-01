@@ -2,11 +2,11 @@
 Title: Functions
 ```
 
-A **function** in Python is similar to a function in mathematics. In general, it takes inputs and returns an output.
+A **function** in Python is similar to a function in mathematics. In general, it takes zero or more input **arguments** and returns an output.
 
-In the following the input to the built-in function `sum()` is a list and the output is a numeric **data type** (integer, float, etc.)
+In the following the input to the built-in function `sum()` is a `list` and the output is a numeric [data type](data-types.html) (integer, float, etc.)
 
-```Python
+```python-run
 s = sum([1, 2]) # One input.
 print(s)
 # 3
@@ -14,19 +14,19 @@ print(s)
 
 Creating a function:
 
-```python
+```python-run
 def add_numbers(a, b):
-  # Content must be indented by the same amount
+  # Content inside must be indented by the same amount
   return a + b
 
-# The function definiton ends at non-indented content (this line)
+# The function definition ends at non-indented content (this line)
 print(add_numbers(3, 4))
 # 7
 ```
 
-Functions can take optional **keyword arguments** (which have default values, in contrast to non-keyword arguments, e.g., `a` and `b` in the previous example).
+Functions arguments can have optional **optional arguments** (which have default values, in contrast to positional arguments, e.g., `a` and `b` in the previous example).
 
-```python
+```python-run
 def add_numbers(a, b, print_result=False):
   c = a + b
   if print_result:
@@ -40,7 +40,7 @@ s = add_numbers(3, 4)
 s = add_numbers(3, 4, print_result=False)
 
 # Prints the result
-s = print(add_numbers(3, 4, print_result=True))
+s = add_numbers(3, 4, print_result=True)
 # 7
 ```
 
@@ -48,7 +48,7 @@ Functions are commonly used to simplify code. Whenever you see code that is repe
 
 In the following program, the call to `print()` is repeated three times and the arguments to print are similar.
 
-```python
+```python-run
 a = 3
 b = 4
 print(f"The sum of {a} and {b} is: {a + b}")
@@ -64,7 +64,7 @@ print(f"The sum of {e} and {f} is: {e + f}")
 
 This program can be simplified:
 
-```python
+```python-run
 def print_sum(a, b):
   print(f"The sum of {a} and {b} is: {a + b}")
 
@@ -77,9 +77,12 @@ print_sum(7, 8)
 
 1. Write a function named `multiply_numbers` that multiplies two numbers and optionally prints the result depending on the value of a keyword argument.
 
+   ```python-run
+   ```
+
 2. What is printed when the following is executed?
 
-   ```python
+   ```python-run
    def print_sum(a, b, sum_word="sum"):
      print(f"The {sum_word} of {a} and {b} is: {a + b}")
 
@@ -88,3 +91,34 @@ print_sum(7, 8)
    print_sum(3, 4, sum_word="total")
    ```
 
+3. Write a function named `sum_ends` that takes an input of a list and returns the sum of the first and last element. If the has list zero or one element, return `None`.
+
+   ```python-run
+   ```
+
+4. Reduce the repeated code in this program using a function.
+
+   ```python-run
+   a = 1
+   b = 5
+   c = 6
+   r1 = (-b + (b**2 - 4*a*c)**0.5) / (2*a)
+   r2 = (-b - (b**2 - 4*a*c)**0.5) / (2*a)
+   print(f"The roots of ax^2 + bx + c = 0 are {r1:.2f} and {r2:.2f}")
+   if r1 == r2:
+     print("The equation has a repeated root.")
+
+   a = 3
+   b = 6
+   c = 2
+   r1 = (-b + (b**2 - 4*a*c)**0.5) / (2*a)
+   r2 = (-b - (b**2 - 4*a*c)**0.5) / (2*a)
+   print(f"The roots of ax^2 + bx + c = 0 are {r1:.2f} and {r2:.2f}")
+   if r1 == r2:
+     print("The equation has a repeated root.")
+   ```
+
+5. Modify your answer to 4. so that if `a=0` it prints the correct solution to the linear equation `bx + c = 0`. Assume $b \neq 0$.
+
+   ```python-run
+   ```
