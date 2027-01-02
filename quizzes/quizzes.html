@@ -339,16 +339,32 @@
       position: absolute;
       right: 0.2em;
       bottom: 0.2em;
-      background-color: green;
-      opacity: 0.85;
+      box-sizing: border-box;
+      width: 1.75em;
+      height: 1.75em;
+      background-color: rgba(0, 0, 0, 0.55);
       color: white;
       border-width: medium;
       border-style: none;
       border-color: currentcolor;
       border-image: none;
-      border-radius: 3px;
-      padding: 0.15em 0.6em;
+      border-radius: 50%;
+      padding: 0px;
+      overflow: hidden;
+      text-align: start;
+      text-indent: 100%;
+      white-space: nowrap;
       cursor: pointer;
+    }
+
+    .python-run-button::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-block: 0.35em solid transparent;
+      border-left: 0.6em solid;
+      transform: translate(-33.333%, -50%);
     }
 
     .python-run-button:disabled {
@@ -717,11 +733,79 @@
 </head>
 
 <body class="body">
-  <div id="toc" style="display: block; min-width: 5em;">
+  <div id="toc" style="min-width: 5em;">
     <ol>
       <li>
         <a href="#quiz-1">
           <span class="toctext">Quiz 1</span>
+        </a>
+        <ol class="toc" style="display: none;">
+          <li>
+            <a href="#notes">
+              <span class="toctext">Notes</span>
+            </a>
+          </li>
+          <li>
+            <a href="#quiz">
+              <span class="toctext">Quiz</span>
+            </a>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <a href="#quiz-2">
+          <span class="toctext">Quiz 2</span>
+        </a>
+        <ol class="toc" style="display: none;">
+          <li>
+            <a href="#notes">
+              <span class="toctext">Notes</span>
+            </a>
+          </li>
+          <li>
+            <a href="#quiz">
+              <span class="toctext">Quiz</span>
+            </a>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <a href="#quiz-3">
+          <span class="toctext">Quiz 3</span>
+        </a>
+        <ol class="toc" style="display: none;">
+          <li>
+            <a href="#notes">
+              <span class="toctext">Notes</span>
+            </a>
+          </li>
+          <li>
+            <a href="#quiz">
+              <span class="toctext">Quiz</span>
+            </a>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <a href="#quiz-4">
+          <span class="toctext">Quiz 4</span>
+        </a>
+        <ol class="toc" style="display: none;">
+          <li>
+            <a href="#notes">
+              <span class="toctext">Notes</span>
+            </a>
+          </li>
+          <li>
+            <a href="#quiz">
+              <span class="toctext">Quiz</span>
+            </a>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <a href="#quiz-5">
+          <span class="toctext">Quiz 5</span>
         </a>
         <ol class="toc" style="display: none;">
           <li>
@@ -754,13 +838,62 @@
         <p>Closed book, note, etc. You are expected to know the basic and f-string <code>print()</code> syntax covered in the <a href="notes/print.html"><code>print()</code> Function notes</a> and the operators, functions, attributes, and syntax covered in the <a href="notes/math.html">Basic Math notes</a>.</p>
       </div>
       <div class="block">
-        <p>To prepare, print the notes, isolate yourself from distraction, and solve the problems on a separate sheet of paper. Mark the problems you did not get correct. Re-attempt the problems that you did not get correct. After you can solve all of the problems without error, attempt again 24 hours later.</p>
+        <p>To prepare, print the notes,</p>
       </div>
       <div class="block">
-        <p><strong>Understanding a solution does not mean you can write a solution!</strong> </p>
+        <ol class="loose">
+          <li>
+            <div class="block">
+              <p>Isolate yourself from distraction</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Attempt to solve the examples and problems on a separate sheet of paper.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Mark the problems you did not get correct</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Re-attempt the problems that you did not get correct. After you can solve all of the problems without error, attempt again 24 hours later.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Attempt to explain your solution to another student on a whiteboard and without referring to your notes.</p>
+            </div>
+          </li>
+        </ol>
       </div>
       <div class="block">
-        <p>We all convice ourselves the opposite because writing solutions requires much more effort.</p>
+        <p>In my experience, exam scores are directly proportional to the amount of active problem-solving practice a student engages in.</p>
+      </div>
+      <div class="block">
+        <p>How to ensure a low quiz score:</p>
+      </div>
+      <div class="block">
+        <ol class="compact">
+          <li>
+            <div class="block">
+              <p>Read the notes and solutions until the solutions make sense.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Don’t attempt to solve problem on your own without notes.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <p><strong>Understanding a solution does not mean you can write a solution!</strong></p>
+      </div>
+      <div class="block">
+        <p>We all convince ourselves the opposite because writing solutions requires much more effort.</p>
       </div>
     </div>
     <div class="section">
@@ -778,6 +911,78 @@
             </div>
           </li>
         </ol>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="quiz-2" class="anchor hanchor" href="#quiz-2"><span class="hnumber">2</span>&nbsp;<span class="htext">Quiz 2</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="notes" class="anchor hanchor" href="#notes"><span class="hnumber">2.1</span>&nbsp;<span class="htext">Notes</span></a></h2>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="quiz" class="anchor hanchor" href="#quiz"><span class="hnumber">2.2</span>&nbsp;<span class="htext">Quiz</span></a></h2>
+      </div>
+      <div class="block">
+        <p>Administered quiz will be posted here for reference.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="quiz-3" class="anchor hanchor" href="#quiz-3"><span class="hnumber">3</span>&nbsp;<span class="htext">Quiz 3</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="notes" class="anchor hanchor" href="#notes"><span class="hnumber">3.1</span>&nbsp;<span class="htext">Notes</span></a></h2>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="quiz" class="anchor hanchor" href="#quiz"><span class="hnumber">3.2</span>&nbsp;<span class="htext">Quiz</span></a></h2>
+      </div>
+      <div class="block">
+        <p>Administered quiz will be posted here for reference.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="quiz-4" class="anchor hanchor" href="#quiz-4"><span class="hnumber">4</span>&nbsp;<span class="htext">Quiz 4</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="notes" class="anchor hanchor" href="#notes"><span class="hnumber">4.1</span>&nbsp;<span class="htext">Notes</span></a></h2>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="quiz" class="anchor hanchor" href="#quiz"><span class="hnumber">4.2</span>&nbsp;<span class="htext">Quiz</span></a></h2>
+      </div>
+      <div class="block">
+        <p>Administered quiz will be posted here for reference.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="quiz-5" class="anchor hanchor" href="#quiz-5"><span class="hnumber">5</span>&nbsp;<span class="htext">Quiz 5</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="notes" class="anchor hanchor" href="#notes"><span class="hnumber">5.1</span>&nbsp;<span class="htext">Notes</span></a></h2>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="quiz" class="anchor hanchor" href="#quiz"><span class="hnumber">5.2</span>&nbsp;<span class="htext">Quiz</span></a></h2>
+      </div>
+      <div class="block">
+        <p>Administered quiz will be posted here for reference.</p>
       </div>
     </div>
   </div>

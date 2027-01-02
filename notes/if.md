@@ -16,7 +16,7 @@ if x:
   statement 2
 ```
 
-Which reads "If the variable or statement `x` is true, evaluate the indented statements". For example, using `x = 2 > 1`,
+This reads: "If the condition `x` is true, run the indented statements." For example, using `x = 2 > 1`:
 
 ```Python
 x = 2 > 1 # Variable x takes on the value True
@@ -26,9 +26,9 @@ if x:
 ```
 
 ```Python
-if 2 > 1: # Statement 2 > 1 is True
+if 2 > 1: # The condition 2 > 1 is True
   print("2 > 1 is True")
-# x is True
+# 2 > 1 is True
 ```
 
 
@@ -45,10 +45,12 @@ What is printed when the following statements are executed?
    ```
 
    <details closed><summary>Answer</summary>
+
    ```text
    a = 1
    a = 1 > 0
    ```
+
    </details>
 
 2. 
@@ -61,10 +63,12 @@ What is printed when the following statements are executed?
    ```
 
    <details closed><summary>Answer</summary>
+
    ```text
    a = 1; b = 0
    a > b
    ```
+
    </details>
 
 3. 
@@ -73,14 +77,16 @@ What is printed when the following statements are executed?
    b = 2
    c = b < a
    print(f"a = {a}; b = {b}; c = {c}")
-   if c == True: # Omitting the `== True` is optional
+   if c:
       print(f"b < a")
    ```
 
    <details closed><summary>Answer</summary>
+
    ```text
-       a = 1; b = 2; c = False
+   a = 1; b = 2; c = False
    ```
+
    </details>
 
 4. 
@@ -92,9 +98,11 @@ What is printed when the following statements are executed?
    ```
 
    <details closed><summary>Answer</summary>
+
    ```text
    True != False
    ```
+
    </details>
 
 ## Problems
@@ -110,10 +118,12 @@ What is printed when the following statements are executed?
    ```
 
    <details closed><summary>Answer</summary>
+
    ```text
    a = 1
-   a = 1 > 0
+   1 > 0
    ```
+
    </details>
 
 2. 
@@ -127,10 +137,12 @@ What is printed when the following statements are executed?
    ```
 
    <details closed><summary>Answer</summary>
+
    ```text
    a = 1; b = 99; c = True
    c is True because 99 > 1
    ```
+
    </details>
 
 # `if/else`
@@ -189,7 +201,7 @@ else:
   # Evaluated if none of the tests were true
 ```
 
-The statements associated with the `else` are called "fall-through" statements.
+Python checks the conditions from top to bottom. It runs the first branch whose condition is true and skips the rest of the chain. If no condition is true, it runs the `else` branch, if one is present.
 
 For example, when the following is executed
 
@@ -220,9 +232,11 @@ else:
    ```
 
    <details closed><summary>Answer</summary>
+
    ```text
    2 is positive
    ```
+
    </details>
 
 2. What is printed when the following statements are executed?
@@ -236,10 +250,13 @@ else:
    ```
 
    <details closed><summary>Answer</summary>
+
    Recall that `a % 2` is the remainder of `a` divided by 2.
+
    ```text
    3 is odd
    ```
+
    </details>
 
 3. What is printed when the following statements are executed?
@@ -255,9 +272,11 @@ else:
    ```
 
    <details closed><summary>Answer</summary>
+
    ```text
    8 is divisible by 4
    ```
+
    </details>
 
 ## Problems
@@ -268,7 +287,7 @@ else:
 
 3. Write an `if/else` statement that prints "Divisible by 3" if a variable `x` is divisible by 3, and "Not divisible by 3" otherwise.
 
-4. Write and `if/elif/else` statement that prints `Divisible by 7` if a variable `x` is divisible by 7, `Divisible by 5 but not by 7` if it is divisible by 5 and not by 7, and `Not divisible by 7 or 5` otherwise.
+4. Write an `if/elif/else` statement that prints `Divisible by 7` if a variable `x` is divisible by 7, `Divisible by 5 but not by 7` if it is divisible by 5 and not by 7, and `Not divisible by 7 or 5` otherwise.
 
 # Nested `if` Statements
 

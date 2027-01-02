@@ -1,17 +1,15 @@
 ```mdextension
-Title: The `print()` function
+Title: The `print` function
 ```
 
-The function `print()` takes an argument and displays it on the screen (or "in the console/terminal window" or "to standard out").
+The `print` function takes one or more arguments and displays them on the screen (or "in the console/terminal window" or "to standard out").
 
 In the following code blocks,
 
 * comments about the print statement are shown in parentheses after a `#`
 * what is printed to the screen is shown after a `#` at the start of a line
 
-In Python, the `#` is called a "comment character"; everything after a `#` is ignored by the Python interpreter. (There are exceptions -- for example, when a `#` is in a string; see examples.)
-
-Clicking the play button will execute the code in a Python interpreter and standard out will appear below the code. To modify code, click anywhere in the code.
+In Python, `#` is called a "comment character"; everything on the line after a `#` is ignored by the Python interpreter. (There are exceptions -- for example, when a `#` is in a string; see examples.)
 
 # Basic Usage
 
@@ -28,7 +26,7 @@ print(z)
 # 2.0
 ```
 
-Printing a [list](notes/notes.html)
+Printing a [list](lists.html)
 
 ```python-run
 print([1, 2]) # (The values 1 and 2 are stored in a list)
@@ -82,7 +80,7 @@ print("A # in a string")
 
 ## Problems
 
-1. Write one or more commands that results in the following being displayed:
+1. Write one or more commands that result in the following being displayed:
 
    ```text
    123
@@ -144,7 +142,7 @@ print("A # in a string")
 
 # f-strings
 
-A f-string is a formatted string. It allows you to create a string with values that are given by a previously defined variable.
+An f-string is a formatted string. Python evaluates expressions inside braces and inserts their values into the string.
 
 References:
 * [Real Python](https://realpython.com/python-f-strings/)
@@ -159,7 +157,7 @@ print(f"The value of z is {z}")
 # The value of z is 2.0
 ```
 
-If you change the value of `z` and re-run the program, you will get a different result without needed to change the print statement.
+If you change the value of `z` and re-run the program, you will get a different result without needing to change the print statement.
 
 Other data types such as lists can be used:
 
@@ -177,7 +175,6 @@ print(f"The value of z is {z:.2f}")
 # The value of z is 3.14
 ```
 
-
 ## Problems
 
 1. Add a print statement using an f-string that prints `q = 123`.
@@ -191,21 +188,21 @@ print(f"The value of z is {z:.2f}")
 
    If you modify the first line to be `q = 456` and execute, you should see `q = 456` printed without needing to modify your added print statement.
 
-2. Syntax error: Fix this program so that it prints `The value of z is [1, 2]`
+2. This program runs, but the prints the wrong text. Fix it so that it prints `The value of z is [1, 2]`.
 
    ```python-run
    z = [1, 2]
    print(f"The value of z is z")
    ```
 
-4. Syntax error: Fix this program so that it prints `The value of z is [1, 2]`
+3. This program runs, but it prints the wrong text. Fix it so that it prints `The value of z is [1, 2]`.
 
    ```python-run
    z = [1, 2]
    print("The value of z is {z}")
    ```
 
-5. Write exactly what is displayed when this program is executed.
+4. Write exactly what is displayed when this program is executed.
 
    ```python-run
    q = 12
@@ -217,7 +214,7 @@ print(f"The value of z is {z:.2f}")
 
    \vspace{1in}
 
-6. Add a print statement using an f-string so that the program displays `The measurements are [3, 6]`. Your statement must use `measurements`.
+5. Add a print statement using an f-string so that the program displays `The measurements are [3, 6]`. Your statement must use `measurements`.
 
    ```python-run
    measurements = [3, 6]
@@ -226,7 +223,7 @@ print(f"The value of z is {z:.2f}")
 
    \vspace{1in}
 
-7. This program runs, but it does not display the desired output of `The value of z is 8.0`. Correct only the print statement, using an f-string that includes the value stored in `z`.
+6. This program runs, but it does not display the desired output of `The value of z is 8.0`. Correct only the print statement, using an f-string that includes the value stored in `z`.
 
    ```python-run
    z = 8.0
@@ -235,7 +232,7 @@ print(f"The value of z is {z:.2f}")
 
    \vspace{1in}
 
-8. In the following program, identify the function name, the function argument, the variable receiving an assignment, and the comment.
+7. In the following program, identify the function name, the function argument, the variable receiving an assignment, and the comment.
 
    ```python
    message = "Ready"

@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <title>Functions</title>
   <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%220.9em%22 font-size=%22100%22&gt;📖&lt;/text&gt;&lt;/svg&gt;">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
   <link id="hljs-css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css">
   <style>
     #toc>ol ol {
@@ -882,6 +883,16 @@
   <div id="toc" style="min-width: 5em;">
     <ol>
       <li>
+        <a href="#overview">
+          <span class="toctext">Overview</span>
+        </a>
+      </li>
+      <li>
+        <a href="#examples">
+          <span class="toctext">Examples</span>
+        </a>
+      </li>
+      <li>
         <a href="#problems">
           <span class="toctext">Problems</span>
         </a>
@@ -892,6 +903,11 @@
     <div class="section">
       <div class="block">
         <p class="title">Functions</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="overview" class="anchor hanchor" href="#overview"><span class="hnumber">1</span>&nbsp;<span class="htext">Overview</span></a></h1>
       </div>
       <div class="block">
         <p>A <strong>function</strong> in Python is similar to a function in mathematics. In general, it takes zero or more input <strong>arguments</strong> and returns an output.</p>
@@ -907,8 +923,8 @@
             <div class="block"><code><span class="hljs-comment"># 3</span></code></div>
           </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">s = sum([1, 2]) # One input.
 print(s)
-# 3</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-9">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-9" readonly="" rows="1" style="display:none"></textarea>
+# 3</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-10">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-10" readonly="" rows="1" style="display:none"></textarea>
       </div>
       <div class="block">
         <p>Creating a function:</p>
@@ -928,7 +944,7 @@ print(s)
             <div class="block"><code></code>
               <div class="line-number">4</div>
             </div>
-            <div class="block"><code><span class="hljs-comment"># The function definiton ends at non-indented content (this line)</span></code>
+            <div class="block"><code><span class="hljs-comment"># The function definition ends at non-indented content (this line)</span></code>
               <div class="line-number">5</div>
             </div>
             <div class="block"><code>print(add_numbers(<span class="hljs-number">3</span>, <span class="hljs-number">4</span>))</code>
@@ -941,13 +957,13 @@ print(s)
   # Content inside must be indented by the same amount
   return a + b
 
-# The function definiton ends at non-indented content (this line)
+# The function definition ends at non-indented content (this line)
 print(add_numbers(3, 4))
-# 7</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-17">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-17" readonly="" rows="1" style="display:none"></textarea>
+# 7</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-18">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-18" readonly="" rows="1" style="display:none"></textarea>
       </div>
       <div class="block">
-        <p>Functions can take optional <strong>keyword arguments</strong> (which have default values, in contrast to non-keyword arguments, e.g., <code>a</code> and <code>b</code> in the previous example).</p>
+        <p>A parameter with a default value is <strong>optional</strong>. In the function below, <code>a</code> and <code>b</code> are required, and <code>print_result</code> defaults to <code>False</code>. All three parameters can be passed by position or by name.</p>
       </div>
       <div class="block python-run-block">
         <div class="python-run-pre">
@@ -991,7 +1007,7 @@ print(add_numbers(3, 4))
             <div class="block"><code><span class="hljs-comment"># Prints the result</span></code>
               <div class="line-number">13</div>
             </div>
-            <div class="block"><code>s = print(add_numbers(<span class="hljs-number">3</span>, <span class="hljs-number">4</span>, print_result=<span class="hljs-literal">True</span>))</code>
+            <div class="block"><code>s = add_numbers(<span class="hljs-number">3</span>, <span class="hljs-number">4</span>, print_result=<span class="hljs-literal">True</span>)</code>
               <div class="line-number">14</div>
             </div>
             <div class="block"><code><span class="hljs-comment"># 7</span></code>
@@ -1010,9 +1026,9 @@ s = add_numbers(3, 4)
 s = add_numbers(3, 4, print_result=False)
 
 # Prints the result
-s = print(add_numbers(3, 4, print_result=True))
-# 7</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-29">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-29" readonly="" rows="1" style="display:none"></textarea>
+s = add_numbers(3, 4, print_result=True)
+# 7</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-30">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-30" readonly="" rows="1" style="display:none"></textarea>
       </div>
       <div class="block">
         <p>Functions are commonly used to simplify code. Whenever you see code that is repeated, consider creating a function to encapsulate the repeated calculation, statement, or action.</p>
@@ -1066,8 +1082,8 @@ print(f"The sum of {c} and {d} is: {c + d}")
 
 e = 7
 f = 8
-print(f"The sum of {e} and {f} is: {e + f}")</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-51">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-51" readonly="" rows="1" style="display:none"></textarea>
+print(f"The sum of {e} and {f} is: {e + f}")</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-52">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-52" readonly="" rows="1" style="display:none"></textarea>
       </div>
       <div class="block">
         <p>This program can be simplified:</p>
@@ -1098,24 +1114,29 @@ print(f"The sum of {e} and {f} is: {e + f}")</textarea><button class="python-run
 
 print_sum(3, 4)
 print_sum(5, 6)
-print_sum(7, 8)</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-67">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-67" readonly="" rows="1" style="display:none"></textarea>
+print_sum(7, 8)</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-68">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-68" readonly="" rows="1" style="display:none"></textarea>
       </div>
     </div>
     <div class="section">
       <div class="block">
-        <h1><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">1</span>&nbsp;<span class="htext">Problems</span></a></h1>
+        <h1><a name="examples" class="anchor hanchor active" href="#examples"><span class="hnumber">2</span>&nbsp;<span class="htext">Examples</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">3</span>&nbsp;<span class="htext">Problems</span></a></h1>
       </div>
       <div class="block">
         <ol class="loose">
           <li>
             <div class="block">
-              <p>Write a function named <code>multiply_numbers</code> that multiplies two numbers and optionally prints the result depending on the value of a keyword argument.</p>
+              <p>Write a function named <code>multiply_numbers</code> that takes two numbers and always returns their product. Add an optional parameter <code>print_result</code> that defaults to <code>False</code>. If <code>print_result</code> is <code>True</code>, also print the product.</p>
             </div>
             <div class="block python-run-block">
               <div class="python-run-pre">
-                <div class="python-run-static"></div><textarea class="python-run-code" rows="1" spellcheck="false" style="display:none"></textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-80">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-80" readonly="" rows="1" style="display:none"></textarea>
+                <div class="python-run-static"></div><textarea class="python-run-code" rows="1" spellcheck="false" style="display:none"></textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-82">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-82" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
           <li>
@@ -1148,32 +1169,109 @@ print_sum(7, 8)</textarea><button class="python-run-button" title="Execute (or S
 
 print_sum(3, 4)
 print_sum(3, 4, sum_word="sum")
-print_sum(3, 4, sum_word="total")</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-85">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-85" readonly="" rows="1" style="display:none"></textarea>
+print_sum(3, 4, sum_word="total")</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-87">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-87" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
           <li>
             <div class="block">
-              <p>Write a function named <code>sum_ends</code> that takes an input of a list and returns the sum of the first and last element. If the has list zero or one element, return <code>None</code>.</p>
+              <p>Write a function named <code>sum_ends</code> that takes a list and returns the sum of its first and last elements. If the list has zero or one element, return <code>None</code>.</p>
             </div>
             <div class="block python-run-block">
               <div class="python-run-pre">
-                <div class="python-run-static"></div><textarea class="python-run-code" rows="1" spellcheck="false" style="display:none"></textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-96">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-96" readonly="" rows="1" style="display:none"></textarea>
+                <div class="python-run-static"></div><textarea class="python-run-code" rows="1" spellcheck="false" style="display:none"></textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-98">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-98" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
           <li>
             <div class="block">
               <p>Reduce the repeated code in this program using a function.</p>
             </div>
+            <div class="block python-run-block">
+              <div class="python-run-pre">
+                <div class="python-run-static">
+                  <div class="block"><code>a = <span class="hljs-number">1</span></code>
+                    <div class="line-number">1</div>
+                  </div>
+                  <div class="block"><code>b = <span class="hljs-number">5</span></code>
+                    <div class="line-number">2</div>
+                  </div>
+                  <div class="block"><code>c = <span class="hljs-number">6</span></code>
+                    <div class="line-number">3</div>
+                  </div>
+                  <div class="block"><code>r1 = (-b + (b**<span class="hljs-number">2</span> - <span class="hljs-number">4</span>*a*c)**<span class="hljs-number">0.5</span>) / (<span class="hljs-number">2</span>*a)</code>
+                    <div class="line-number">4</div>
+                  </div>
+                  <div class="block"><code>r2 = (-b - (b**<span class="hljs-number">2</span> - <span class="hljs-number">4</span>*a*c)**<span class="hljs-number">0.5</span>) / (<span class="hljs-number">2</span>*a)</code>
+                    <div class="line-number">5</div>
+                  </div>
+                  <div class="block"><code>print(<span class="hljs-string">f"The roots of ax^2 + bx + c = 0 are <span class="hljs-subst">{r1:<span class="hljs-number">.2</span>f}</span> and <span class="hljs-subst">{r2:<span class="hljs-number">.2</span>f}</span>"</span>)</code>
+                    <div class="line-number">6</div>
+                  </div>
+                  <div class="block"><code><span class="hljs-keyword">if</span> r1 == r2:</code>
+                    <div class="line-number">7</div>
+                  </div>
+                  <div class="block"><code> print(<span class="hljs-string">"The equation has a repeated root."</span>)</code>
+                    <div class="line-number">8</div>
+                  </div>
+                  <div class="block"><code></code>
+                    <div class="line-number">9</div>
+                  </div>
+                  <div class="block"><code>a = <span class="hljs-number">3</span></code>
+                    <div class="line-number">10</div>
+                  </div>
+                  <div class="block"><code>b = <span class="hljs-number">6</span></code>
+                    <div class="line-number">11</div>
+                  </div>
+                  <div class="block"><code>c = <span class="hljs-number">3</span></code>
+                    <div class="line-number">12</div>
+                  </div>
+                  <div class="block"><code>r1 = (-b + (b**<span class="hljs-number">2</span> - <span class="hljs-number">4</span>*a*c)**<span class="hljs-number">0.5</span>) / (<span class="hljs-number">2</span>*a)</code>
+                    <div class="line-number">13</div>
+                  </div>
+                  <div class="block"><code>r2 = (-b - (b**<span class="hljs-number">2</span> - <span class="hljs-number">4</span>*a*c)**<span class="hljs-number">0.5</span>) / (<span class="hljs-number">2</span>*a)</code>
+                    <div class="line-number">14</div>
+                  </div>
+                  <div class="block"><code>print(<span class="hljs-string">f"The roots of ax^2 + bx + c = 0 are <span class="hljs-subst">{r1:<span class="hljs-number">.2</span>f}</span> and <span class="hljs-subst">{r2:<span class="hljs-number">.2</span>f}</span>"</span>)</code>
+                    <div class="line-number">15</div>
+                  </div>
+                  <div class="block"><code><span class="hljs-keyword">if</span> r1 == r2:</code>
+                    <div class="line-number">16</div>
+                  </div>
+                  <div class="block"><code> print(<span class="hljs-string">"The equation has a repeated root."</span>)</code>
+                    <div class="line-number">17</div>
+                  </div>
+                </div><textarea class="python-run-code" rows="17" spellcheck="false" style="display:none">a = 1
+b = 5
+c = 6
+r1 = (-b + (b**2 - 4*a*c)**0.5) / (2*a)
+r2 = (-b - (b**2 - 4*a*c)**0.5) / (2*a)
+print(f"The roots of ax^2 + bx + c = 0 are {r1:.2f} and {r2:.2f}")
+if r1 == r2:
+  print("The equation has a repeated root.")
+
+a = 3
+b = 6
+c = 3
+r1 = (-b + (b**2 - 4*a*c)**0.5) / (2*a)
+r2 = (-b - (b**2 - 4*a*c)**0.5) / (2*a)
+print(f"The roots of ax^2 + bx + c = 0 are {r1:.2f} and {r2:.2f}")
+if r1 == r2:
+  print("The equation has a repeated root.")</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-103">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-103" readonly="" rows="1" style="display:none"></textarea>
+            </div>
+          </li>
+          <li>
             <div class="block">
-              <p>```python a = 1 b = 2 c = 3 r1 = r2 = print(f”The roots of ax^2 + bx + c = 0 are {)</p>
+              <p>Modify your answer to 4. so that if <code>a=0</code> it prints the correct solution to the linear equation <code>bx + c = 0</code>. Assume <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel"><span class="mord vbox"><span class="thinbox"><span class="rlap"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="inner"><span class="mord"><span class="mrel"></span></span></span><span class="fix"></span></span></span></span></span><span class="mrel">=</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>.</p>
+            </div>
+            <div class="block python-run-block">
+              <div class="python-run-pre">
+                <div class="python-run-static"></div><textarea class="python-run-code" rows="1" spellcheck="false" style="display:none"></textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-125">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-125" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
         </ol>
-      </div>
-      <div class="block">
-        <p>```</p>
       </div>
     </div>
   </div>

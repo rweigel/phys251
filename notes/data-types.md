@@ -2,6 +2,8 @@
 Title: Data Types
 ```
 
+# Numeric
+
 In Python, variables are assigned the values of other variables or the result of calculations involving other variables and values.
 
 ```Python
@@ -10,7 +12,7 @@ b = 2
 c = a + 33
 ```
 
-The numeric data types in Python are `int`, `float`, `long`, and `complex`. The type of a value or variable determines:
+The numeric data types in Python are `int`, `float`, and `complex`. The type of a value or variable determines:
 
 1. how the value is stored internally as a bit pattern and
 2. the limits on the values a variable may take.
@@ -37,3 +39,15 @@ To test the limits, consider
 * Moler's lecture notes on [floating point](http://pages.cs.wisc.edu/~smoler/x86text/lect.notes/arith.flpt.html) and [integer](http://pages.cs.wisc.edu/~smoler/x86text/lect.notes/arith.int.html) arithmetic
 * [What every computer scientist should know about floating-point arithmetic](https://www.itu.dk/~sestoft/bachelor/IEEE754_article.pdf)
 * [Python 3 documentation on floating point numbers](https://docs.python.org/3/tutorial/floatingpoint.html)
+
+# Other
+
+Python also has several other built-in data types, including:
+
+* `str` for text (strings), e.g., `"abc"`
+* `bool` for boolean values, either `True` or `False`
+* `list` for ordered collections of values, e.g., `[1, 2, 3]`
+* `tuple` for ordered, immutable collections of values, e.g., `(1, 2, 3)`
+* `dict` for key-value mappings, e.g., `{"key": "value"}`
+* `set` for unordered collections of unique values, e.g., `{1, 2, 3}`
+* `NoneType` for the absence of a value, represented by `None`

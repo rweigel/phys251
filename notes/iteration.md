@@ -2,9 +2,7 @@
 Title: Iteration
 ```
 
-# Motivation
-
-Almost all simulations of physical models require repeating calculations.
+# Overview
 
 In computing, iteration means "repeat calculation". Simulating a model of a physical system usually requires iteration.
 
@@ -15,7 +13,7 @@ P = 10
 P = 2*P
 ```
 
-To compute the population in year 5, the following could be entered
+To compute the population in year 5, we could use
 
 ```python-run
 P = 10   # Year 1
@@ -30,49 +28,59 @@ The command `P = 2*P` has been repeated four times.
 
 Suppose that you want to compute the population in year `1000`, don't want to type all the commands required to do the computation, and don't recognize that the geometric sequence formula can be used.
 
-There are several types of short-hand syntax for iteration  The most commonly used is the `for` loop syntax.  (In programming, the word "loop" means repeat).  The `while` loop can also be used for iteration.  The key task in programming with iteration is finding the parts of the program that can be repeated and re-written using short-hand syntax.
+Two options for iteration are
 
-# Basic Pattern
+1. the `for` loop
+2. the `while` loop
+
+In programming, the word "loop" means repeat.
+
+# Basic `for`
 
 ## Overview
 
-A `for` loop is short-hand syntax that allows you to re-write a set of statements as something that (usually) requires fewer lines.
+A `for` loop allows you to rewrite a set of statements with fewer lines (usually).
 
-Part with repeated pattern:
+The part with repeated pattern for the calculation of the rabbit populations is `P = 2*P`:
 
 ```python
+P = 10
 P = 2*P
 P = 2*P
 P = 2*P
 P = 2*P
+print(f"The population in year 5 is {P}")
 ```
 
-Rewrite using `for loop`:
+Rewritten using a `for` loop, this is
 
-```python
+```python-run
 P = 10
 for i in [0,1,2,3]: # Line A.
   P = 2*P           # Line B.
 print(f"The population in year 5 is {P}")
 ```
 
-The lines in this statement are interpreted as:
+The interpretation is
 
-* Line A: Set an index variable `i` to the first value in the array `[0,1,2,3]`. Note that an index variable does not always have to be `i`. As long as it is a valid variable, it can be used as an index variable. For example, `m, n, b1, J, etc.` would all be valid names for an index variable.
-* Line B: Do the computation `P = 2*P`. If all of the possible values of `i` in the list `[0,1,2,3]` have been used, continue to the next unindented line.  Otherwise, repeat line B again with the next value of `i` in the list (which is `1`).
+* Line A: Set an index variable `i` to the first value in the list `[0,1,2,3]`.
+* Line B: Do the computation `P = 2*P`.
+* If all of the possible values of `i` in the list `[0,1,2,3]` have been used, continue to the next unindented line (the `print` statement).  Otherwise, repeat lines A. and B. again with the next value of `i` in the list.
 
-In this example, there was only one indented line after the `for` line. This is not required.  Later, there will be multiple indented lines.
+In this example, there was only one indented line after the `for` line. Later, there will be multiple indented lines.
 
 What will happen if you replace `i in [0,1,2,3]` with `i in [7,8,9,10]` or `i in [1,3,5,7]`?
 
 In this case, you will get the same result. The indented part (the body of the `for` loop) after the `for` line is repeated as many times as there are numbers in the list associated with `i`.  Because the body of the `for` loop does not reference the index variable `i`, it does not matter what numbers are in the square brackets, only that there are four numbers.
 
-As we will see, if the body of the `for` loop includes a reference to `i`, the result will depend on the list associated with the index variable. This is covered in the [lists section](#lists).
+Problems where the body of the `for` loop includes the index variable is covered in the following two sections.
+
+An index variable does not have to be named `i`. Provided it is a valid variable name, it can be used as an index variable. For example, `m, n, b1, J, etc.` would all be valid names for an index variable.
 
 ## Syntax
 
 * The code after the `for` line that is to be iterated must be indented.
-* The `for` statement must be lower case.
+* `for` and `in` must be lower case (they are "case sensitive").
 * The line that starts with `for` must end with a colon. The most common syntax error is missing colon.
 
 ## Examples
@@ -93,7 +101,7 @@ As we will see, if the body of the `for` loop includes a reference to `i`, the r
    The two lines `b = b+1` and `c = 2*b` appear three times. These two lines could be placed in a `for` loop.
    </details>
 
-2. Use a `for` loop to re-write
+2. Use a `for` loop to rewrite
 
    ```python-run
    x = 10
@@ -106,7 +114,7 @@ As we will see, if the body of the `for` loop includes a reference to `i`, the r
    ```
 
    <details><summary>Answer</summary>
-   The middle `x=x+1` statements are repeated four times, so they can be re-written using a `for` loop:
+   `x = x + 1` is repeated four times, so we can write:
 
    ```python-run
    x = 10
@@ -120,7 +128,7 @@ As we will see, if the body of the `for` loop includes a reference to `i`, the r
 
    Note that the list following `in` can contain any four elements and the result will be the same.
 
-3. Use a `for` loop to re-write
+3. Use a `for` loop to rewrite
 
    ```python-run
    a = 0
@@ -134,9 +142,9 @@ As we will see, if the body of the `for` loop includes a reference to `i`, the r
 
    <details><summary>Answer</summary>
 
-   In this case, there are pairs of repeated lines, so there are two lines in the body of the `for` loop: 
+   In this case, there are pairs of repeated lines, so we need two lines in the body of the `for` loop: 
 
-   ```python
+   ```python-run
    a = 0
    for i in [1, 2]:
      z = a+1
@@ -145,9 +153,9 @@ As we will see, if the body of the `for` loop includes a reference to `i`, the r
    print(f"The final value of z is {z}")
    ```
 
-   A change in values of list associated with the index variable will give the same result:
+   A change in values in list associated with the index variable will give the same result:
 
-   ```python
+   ```python-run
    a = 0
    for i in [99, 101]:
      z = a+1
@@ -169,74 +177,56 @@ As we will see, if the body of the `for` loop includes a reference to `i`, the r
    b = b+1
    ```
 
-   Answer
+   <details><summary>Answer</summary>
 
    The line `b = b+1` is repeated three times, so these three lines can be re-written using a `for` loop.
 
-2. What is the syntax error in each of the following `for` loops?
+   </details>
+
+2. What error does each of the following examples produce?
 
    ```python-run
    for i = [1,2]:
      a = i
    ```
 
-   Answer
+   <details><summary>Answer</summary>
 
-   The line `for i = [1,2]` should be `for i in [1,2]`.
+   The line `for i` **=** `[1,2]` should be `for i` **in** `[1,2]`.
+
+   </details>
 
    ```python-run
    for i in [1,2]:
    a = i
    ```
 
-   Answer
+   <details><summary>Answer</summary>
 
    The `for` has no body. Execution of this code will lead to an error "IndentationError: expected an indented block".
+
+   </details>
 
    ```python-run
    for j in [1,2,3]:
      c = a + j
    ```
 
-   Answer
-
-   The variable `a` was never defined.
-
-3. Are these two sets of commands equivalent?
-
-   ```python
-   i = 1
-   b = 3+i
-   i = 2
-   b = 4+i
-   ```
-
-   ```python-run
-   for i in [1,2]:
-     b = 3+i
-   ```
-
    <details><summary>Answer</summary>
-   These two sets of commands are not equivalent. To make them equivalent, the statements on the left should have read:
 
-   ```text
-   i = 1
-   b = 3+i
-   i = 2
-   b = 3+i
-   ```
+   The variable `a` was never defined, so Python raises a `NameError` when the loop runs.
 
    </details>
 
-4. What will happen when these commands are executed?
+3. What will the following code print?
 
    ```python-run
-   for i in [3,4]:
+   for i in [3, 4]:
      b = 3+i
      print(i, b)
    ```
 
-   Answer
+   <details><summary>Answer</summary>
 
    The following will be displayed
 
@@ -245,26 +235,33 @@ As we will see, if the body of the `for` loop includes a reference to `i`, the r
    4 7
    ```
 
-5. What will happen when these commands are executed?
+   </details>
+
+4. What will the following code print?
 
    ```python-run
    b = 0
    for i in [3, 4]:
-     print(i, b)
+     print(f"i = {i}, b = {b}")
      b = 3+i
      print(f"i = {i}, b = {b}")
+     print("")
    ```
 
-   Answer
+   <details><summary>Answer</summary>
 
    ```python-run
    i = 3, b = 0
    i = 3, b = 6
+
    i = 4, b = 6
    i = 4, b = 7
+
    ```
 
-6. Re-write the repeated commands using a `for` loop.
+   </details>
+
+5. Rewrite the repeated commands using a `for` loop.
 
    ```python-run
    b = 1.0
@@ -275,7 +272,7 @@ As we will see, if the body of the `for` loop includes a reference to `i`, the r
    print(f"b = {b}")
    ```
 
-   Answer
+   <details><summary>Answer</summary>
 
    ```python-run
    b = 1.0
@@ -284,63 +281,67 @@ As we will see, if the body of the `for` loop includes a reference to `i`, the r
    print(f"b = {b}")
    ```
 
-7. An object travels at a constant velocity of 10 m/s in the $x$ direction. Assume the initial position is $x = 0$ and the initial time is $t = 0$.
+   </details>
 
-   **Without** using a `for` loop, for the computation of the first three values of `x` at times `t=0, 0.1, 0.2`.
+6. An object travels at a constant velocity of 11 m/s in the $x$ direction. Assume the initial position is $x = 0$ and the initial time is $t = 0$.
+
+   **Without** using a `for` loop, compute the first three values of `x` at times `t=0, 0.1, 0.2`.
 
    When executed, your program should display the values of `t` and `x` in the form
 
    ```text
    time position
-   0.0 0.0
-   0.1 1.1
-   0.2 2.2
+   0.0  0.0
+   0.1  1.1
+   0.2  2.2
    ```
 
-   Answer
+   <details><summary>Answer</summary>
 
    For more complex problems, it is often easier to write a solution without a for loop before attempting to write a solution using a for loop.
 
    ```python-run
    # Without a a for loop for first few steps
    x = 0.0    # Initial position
-   v = 10.0   # Object's velocity
+   v = 11.0   # Object's velocity
 
    print('time position')
 
    t = 0.0
    x = v*t
-   print(f'{t:.1f} {x:.1f}')
+   print(f'{t:.1f}  {x:.1f}')
 
    # Compute and print position at t = 0.1
    t = 0.1
    x = v*t
-   print(f'{t:.1f} {x:.1f}')
+   print(f'{t:.1f}  {x:.1f}')
 
    t = 0.2
    x = v*t
-   print(f'{t:.1f} {x:.1f}')
-
-   t = 0.2
-   x = v*t
-   print(f'{t:.1f} {x:.1f}')
+   print(f'{t:.1f}  {x:.1f}')
    ```
 
-8. Modify your answer to problem 7. to use a for loop.
+   </details>
+
+7. Modify your answer to problem 6 to use a `for` loop.
+
+   <details><summary>Answer</summary>
 
    ```python-run
    x = 0.0    # Initial position
-   v = 10.0   # Object's velocity
+   v = 11.0   # Object's velocity
 
    print('time position')
-   for t in [0.0, 0.1, 0.2, 0.3]:
+   for t in [0.0, 0.1, 0.2]:
       x = v*t
-      print(f'{t:.1f} {x:.1f}')
+      print(f'{t:.1f}  {x:.1f}')
    ```
 
-9. Your bank balance grows by an amount of 5% compounded on the last day of each year.  Your initial deposit is $100.
+   </details>
 
-   When executed, your program should display the year and balance.
+8. Your bank balance grows by an amount of 5% compounded on the last day of each year.  Your initial deposit is $100.
+
+   When executed, your program should display
 
    ```text
    year balance
@@ -350,14 +351,12 @@ As we will see, if the body of the `for` loop includes a reference to `i`, the r
    4    121.6
    ```
 
-   with the `...` replaced with values for years 1-8.
-
-   Answer
+   <details><summary>Answer</summary>
 
    For more complex problems, it is often easier to write a solution without a `for` loop before attempting to write a solution using a `for` loop.
 
    ```python-run
-   # Without a list or a for loop for first 4 years
+   # Without a for loop for first 4 years
    r = 0.05 # Interest rate
    b = 100  # Initial account balance
 
@@ -380,24 +379,30 @@ As we will see, if the body of the `for` loop includes a reference to `i`, the r
    print(f'{y}    {b:.1f}')
    ```
 
-10. Modify problem 9. to use a for loop.
+   </details>
+
+9. Modify problem 8 to use a `for` loop.
+
+   <details><summary>Answer</summary>
 
    ```python-run
    r = 0.05 # Interest rate
    b = 100  # Initial account balance
 
    print('year balance')
-   for y in [1,2,3,4,5,6,7,8]:
+   for y in [1,2,3,4]:
       b = b + b*r # At end of year y (after compounding)
       print(f'{y}    {b:.1f}')
    ```
 
-# General Pattern
+   </details>
 
-Thus far, we have used the number of values between the square brackets as an indicator of how many times the repeated part should be repeated.  What is actually happening when we enter
+# General `for`
+
+Thus far, we have used the number of values in list as an indicator of how many times the repeated part should be repeated.  What is actually happening when we enter
 
 ```python
-for i in [1,2]
+for i in [1,2]:
   P = 2*P
 ```
 
@@ -414,12 +419,14 @@ That is, prior to executing the commands in the body of the `for` loop, Python i
 
 ## Examples
 
-1. The set of commands on the left are equivalent to the set of commands on the right.
+1. Write the equivalent set of statements without a `for` loop.
 
    ```python
    for i in [1,2,3,4]:
      a = i*i
    ```
+
+   <details><summary>Answer</summary>
 
    ```python
    i = 1
@@ -450,9 +457,11 @@ That is, prior to executing the commands in the body of the `for` loop, Python i
    a = i*i
    ```
 
-2. In this example, the first two lines do not fit a pattern, but the rest follows the pattern of an index variable being assigned a value and then a statement using the index variable.
+   </details>
 
-   ```python
+2. Rewrite using a `for` loop.
+
+   ```python-run
    i = 1
    a = 13
    i = 2
@@ -461,25 +470,24 @@ That is, prior to executing the commands in the body of the `for` loop, Python i
    a = i*i
    i = 4
    a = i*i
+   print(f"i = {i} a = {a}")
    ```
 
-   ```python
+   <details><summary>Answer</summary>
+
+   ```python-run
    i = 1
    a = 13
-   for i = [2,3,4]
+   for i in [2, 3, 4]:
      a = i*i
+   print(f"i = {i} a = {a}")
    ```
 
-3. In this example, only the part after the first two lines fits the basic pattern and the repeated part takes up two lines.  That is, the statements
+   </details>
 
-   ```python
-   a = i*i
-   a = a+1
-   ```
+3. Rewrite using a `for` loop.
 
-   are repeated three times.
-
-   ```python
+   ```python-run
    i = 1
    a = 13
    i = 2
@@ -489,21 +497,53 @@ That is, prior to executing the commands in the body of the `for` loop, Python i
    a = i*i
    a = a+1
    i = 4
-   a = a+1
    a = i*i
+   a = a+1
+   print(f"i = {i} a = {a}")
    ```
 
-   ```python
+   <details><summary>Answer</summary>
+
+   ```python-run
    i = 1
    a = 13
-   for i in [2,3,4]:
+   for i in [2, 3, 4]:
      a = i*i
      a = a+1
+   print(f"i = {i} a = {a}")
    ```
+
+   </details>
 
 ## Problems
 
-# Lists
+1. Are these two sets of commands equivalent?
+
+   ```python
+   i = 1
+   b = 3+i
+   i = 2
+   b = 4+i
+   ```
+
+   ```python-run
+   for i in [1, 2]:
+     b = 3+i
+   ```
+
+   <details><summary>Answer</summary>
+   These two sets of commands are not equivalent. This for loop evaluates:
+
+   ```text
+   i = 1
+   b = 3+i
+   i = 2
+   b = 3+i
+   ```
+
+   </details>
+
+# Populating Lists
 
 The index variable can be used to populate elements of a list:
 
@@ -525,6 +565,8 @@ print(A) # [0, 1, 4]
 
 1. Create the list `A = [2,3,4,5]` and then display it
 
+   <details><summary>Answer</summary>
+
    ```python
    A = [] # Declare A to be a list variable
    for i in [2,3,4,5]:
@@ -532,9 +574,11 @@ print(A) # [0, 1, 4]
    print(A)
    ```
 
+   </details>
+
 2. Create the lists `A = [2,3,4,5]` and `B = [0,1,2,3]` and then display them.
 
-   Answer:
+   <details><summary>Answer</summary>
 
    In this problem, `A` and `B` each have four elements. We could create them using two `for` loops
 
@@ -562,7 +606,11 @@ print(A) # [0, 1, 4]
    print(B)
    ```
 
-2. Create the array `A = [5,4,3,2,1]` using `for i in [0,1,2,3,4]:`
+   </details>
+
+3. Create the array `A = [5,4,3,2,1]` using `for i in [0,1,2,3,4]:`
+
+   <details><summary>Answer</summary>
 
    ```python
    A = []
@@ -571,11 +619,13 @@ print(A) # [0, 1, 4]
    print(A) # [5, 4, 3, 2, 1]
    ```
 
-3. Rewrite problem 8. in the Basic Pattern section so that it stores the values of `x` in a list.
+   </details>
+
+4. Rewrite problem 7 in the Basic `for` section so that it stores the values of `x` in a list.
 
 ## Problems
 
-1. What will be displayed when the following programs are executed? If an error message is displayed, describe the reason for the error.
+1. What will each of the following programs print? If a program raises an error, explain why.
 
    ```python
    A = []
@@ -604,7 +654,7 @@ print(A) # [0, 1, 4]
    A[3] = A[3] + 3
    ```
 
-   Answer
+   <details><summary>Answer</summary>
 
    ```python
    A = [1,2,3,4]
@@ -612,7 +662,9 @@ print(A) # [0, 1, 4]
      A[i] = A[i] + i
    ```
 
-3. Predict what will be printed when the following lines are executed. Rewrite the last four lines in the following using a `for` loop.
+   </details>
+
+3. What will the following code print? Rewrite the last four lines using a `for` loop.
 
    ```python
    A = [1, 2, 3, 4]
@@ -624,16 +676,21 @@ print(A) # [0, 1, 4]
    print(A)
    ```
 
-   Answer
+   <details><summary>Answer</summary>
+
+   `[13, 15, 17, 19]` is printed.
 
    ```python
    A = [1, 2, 3, 4]
    B = [11, 12, 13, 14, 15]
    for i in range(4):
      A[i] = A[i] + B[i+1]
+   print(A)
    ```
 
-4. Predict what will be printed when the following lines are executed. Rewrite the last four lines in the following using a `for` loop.
+   </details>
+
+4. What will the following code print? Rewrite the last four lines using a `for` loop.
 
    ```python
    A = [11, 12, 13, 14, 15]
@@ -644,7 +701,7 @@ print(A) # [0, 1, 4]
    print(A)
    ```
 
-   Answer
+   <details><summary>Answer</summary>
 
    `[23, 25, 27, 29, 15]` is printed.
 
@@ -655,9 +712,11 @@ print(A) # [0, 1, 4]
    print(A)
    ```
 
+   </details>
+
 5. Write a `for` loop that adds all of the elements in a list of arbitrary length. Do not use the `sum` function.
 
-   Answer
+   <details><summary>Answer</summary>
 
    Without a `for` loop, an algorithm is
 
@@ -677,7 +736,9 @@ print(A) # [0, 1, 4]
    print(s)
    ```
 
-6. Re-write the repeated lines with `append` using a `for` loop.
+   </details>
+
+6. Rewrite the repeated lines with `append` using a `for` loop.
 
    ```python
    A = [11, 12, 13, 14]
@@ -689,7 +750,7 @@ print(A) # [0, 1, 4]
    print(C)
    ```
 
-   Answer
+   <details><summary>Answer</summary>
 
    ```python
    A = [11, 12, 13, 14]
@@ -700,9 +761,11 @@ print(A) # [0, 1, 4]
    print(C)
    ```
 
+   </details>
+
 7. Create the list `A = [9, 10, 11, 12]` using a `for` loop.
 
-   Answer
+   <details><summary>Answer</summary>
 
    ```python
    A = []
@@ -720,9 +783,11 @@ print(A) # [0, 1, 4]
    print(A)
    ```
 
+   </details>
+
 8. Create the list `A = [9, 12, 15, 18, 21, 24]` using a `for` loop.
 
-   Answer
+   <details><summary>Answer</summary>
 
    ```python
    A = []
@@ -731,9 +796,11 @@ print(A) # [0, 1, 4]
    print(A)
    ```
 
+   </details>
+
 9. Create the list `A = [9, 6, 3, 0]` using a `for` loop.
 
-   Answer
+   <details><summary>Answer</summary>
 
    ```python
    A = []
@@ -746,26 +813,36 @@ print(A) # [0, 1, 4]
 
    ```python
    A = []
-   for i in range(9, 0, -3):
+   for i in range(9, -1, -3):
      A.append(i)
    print(A)
    ```
 
-10. Write a `for` loop that computes the sum of the squares of all elements in an array.  For example, if the array is A = [1,2,3,4,5], the sum should be 1 + 4 + 9 + 16 + 25 = 55.  Do not use the functions `sum` function or functions from external libraries (i.e., no `import` statements).
+   </details>
 
-11. Rewrite problem 9. in the Basic Pattern section so that it stores the values of `b` in a list.
+10. Write a `for` loop that computes the sum of the squares of all elements in a list.  For example, if the list is `[1,2,3,4,5]`, the sum should be 1 + 4 + 9 + 16 + 25 = 55.  Do not use the functions `sum` function or functions from external libraries (i.e., no `import` statements).
+
+11. Modify problem 9 in the Basic `for` section so that it stores the values of `b` in a list named `b_list`. When the loop is finished, print `b_list`.
+
+12. What will the following code print?
+
+   ```python-raw
+   A = [1, 2, 3, 4]
+   for i in A[1:3]:
+     print(i)
+   ```
 
 # `range`
 
 The notation
 
 ```python
-for i in [0,1,2,3,4]:
+for i in [0, 1, 2, 3, 4]:
 ```
 
 is acceptable, but most often instead of specifying a list of values for the index variable, the `range` function is used. This is especially useful when the list would need to be very long.
 
-Instead of writing:
+For example, instead of writing:
 
 ```python
 for i in [0,1,2,3,4,5,6,7,8,9]:
@@ -777,155 +854,324 @@ we can write:
 for i in range(10):
 ```
 
-which is read, "Start at 0 and increment in steps of 1. Stop at 10-1.".
+which is read, "Start at `0` and increment in steps of `1`. Stop at `10-1`.".
 
-The range function can be used to start counting at a number other than zero and can also be used to count in steps.
-
-## Stop Only
+The range function can be used to start counting at a number other than zero and can also be used to count in steps. The syntax options are
 
 ```python
-# Equiv. to for i in [0, 1, ..., stop-1]:
-for i in range(stop): 
+# Begin at 0 and count up by 1; end before stop
+range(stop)
+
+# Begin at start and count up by 1; end before stop
+range(start, stop)
+
+# Begin at start and add step each time; end before stop
+range(start, stop, step)
 ```
 
-For example,
+The range function can be used to generate a list of numbers:
 
 ```python
-for i in range(3): # range(3) -> [0, 1, 2]
-  print(f"i = {i}")
+list(range(5))        # [0, 1, 2, 3, 4]
+list(range(2, 6))     # [2, 3, 4, 5]
+list(range(1, 10, 2)) # [1, 3, 5, 7, 9]
+list(range(9, 0, -2)) # [9, 7, 5, 3, 1]
 ```
 
-will print
+If the given values for `start`, `stop`, and `step` are such that the sequence cannot progress towards `stop`, the range will be empty.
 
 ```python
-i = 0
-i = 1
-i = 2
+list(range(5, 0, 1))  # []
+list(range(0, 5, -1)) # []
 ```
 
-## Start and Stop
+The `list()` function converts the output of `range`, which is an "iterable", into a `list`.
 
-```python
-for i in range(start, stop):
-```
+## Examples
 
-is equivalent to
+1. What will the following code print?
 
-```python
-for i in [start, start+1, start+2, ..., stop-1]:
-```
+   ```python-run
+   for i in range(3): # range(3) -> [0, 1, 2]
+     print(f"i = {i}")
+   ```
 
-For example,
+   <details><summary>Answer</summary>
 
-```python
-for i in range(3, 6): # range(3, 6) -> [3, 4, 5]
-  print("i =", i)
-```
+   The notation `->` means results in iteration over the specified sequence.
 
-will print
+   ```text
+   i = 0
+   i = 1
+   i = 2
+   ```
 
-```python
-i = 3
-i = 4
-i = 5
-```
+   </details>
 
-## Start, Stop, and Step
+2. What will the following code print?
 
-```python
-for i in range(start, stop, step):
-# Equiv. to for i in [start, start+step, start+2*step, stop-1]:
-```
+   ```python-run
+   for i in range(3, 6): # range(3, 6) -> [3, 4, 5]
+     print(f"i = {i}")
+   ```
 
-is equivalent to
+   <details><summary>Answer</summary>
 
-```python
-for i in [start, start+step, start+2*step, ..., stop-1]:
-```
+   ```text
+   i = 3
+   i = 4
+   i = 5
+   ```
 
-For example,
+   </details>
 
-```python
-for i in range(3, 9, 2):
-  print("i =", i)
-```
+3. What will the following code print?
 
-will print
+   ```python-run
+   for i in range(3, 9, 2):
+     print(f"i = {i}")
+   ```
 
-```python
-i = 3
-i = 5
-i = 7
-```
+   <details><summary>Answer</summary>
 
-`step` can be a negative number provided that `stop <= start`
+   ```text
+   i = 3
+   i = 5
+   i = 7
+   ```
 
-```python
-for i in range(9, 0, -2):
-  print("i =", i)
-```
+   </details>
 
-will print
+4. What will the following code print?
 
-```python
-i = 9
-i = 7
-i = 5
-i = 3
-i = 1
-```
+   ```python-run
+   for i in range(9, 0, -2):
+     print(f"i = {i}")
+   ```
+
+   <details><summary>Answer</summary>
+
+   ```text
+   i = 9
+   i = 7
+   i = 5
+   i = 3
+   i = 1
+   ```
+
+   </details>
 
 ## Problems
 
-What will happen when these commands are executed?
+1. What will the following code print?
 
-```python
-for i in range(3):
-  print(i)
-```
+   ```python-run
+   for i in range(3):
+     print(f"i = {i}")
+   ```
 
-What will happen when these commands are executed?
+2. What will the following code print?
 
-```python
-for i in range(3, 6, 1):
-  print(i)
-```
+   ```python-run
+   for i in range(3, 6, 1):
+     print(f"i = {i}")
+   ```
 
-What will happen when these commands are executed?
+3. What will the following code print?
 
-```python
-for i in range(1, 10, 2):
-  print(i)
-```
+   ```python-run
+   for i in range(1, 10, 2):
+     print(f"i = {i}")
+   ```
+
+4. What will the following code print?
+
+   ```python-run
+   for i in range(100, 0, -10):
+     print(f"i = {i}")
+   ```
 
 # `while`
 
-A second method of repeating commands involves the use of the `while` statement.  The loop executes as long as the test condition is true. The general syntax is
+A second way of looping uses the `while` statement.  The loop executes as long as the `test` condition is true. The general syntax is
 
 ```python
 while test:
   Commands
 ```
 
-In the following example, the commands `P=1.1*P` and `i = i+1` are repeated provided that `P` is less than 1000.  The last line of the program displays the last value of `P`.
+The following program prints "Here" indefinitely.
 
 ```python
-i = 0
-P = 100
-while (P < 1000):
-  P = 1.1*P;
-  i = i+1;
-print("Final value of P =", P)
-print("Final value of i =", i)
+while True:
+  print("Here")
 ```
+
+A common pattern with `while` loops is to use a counter variable. The counter variable is initialized before the loop and updated inside the loop. The program
+
+```python-run
+i = 0
+while i < 3:
+  print(f"i = {i}")
+  i = i + 1
+```
+
+prints
+
+```text
+i = 0
+i = 1
+i = 2
+```
+
+Written without the `while` loop, an equivalent program is
+
+```python-run
+i = 0
+if i < 3:
+  print(f"i = {i}")
+  i = i + 1 # i is now 1
+
+if i < 3:
+  print(f"i = {i}")
+  i = i + 1 # i is now 2
+
+if i < 3:
+  print(f"i = {i}")
+  i = i + 1 # i is now 3
+
+if i < 3: # i < 3 is False, so the block will not execute
+  print(f"i = {i}")
+  i = i + 1 # i is now 4
+```
+
+## Examples
+
+1. Rewrite the repeated commands using a `while` loop.
+
+   ```python-run
+   b = 1.0
+   b = b + b*0.1
+   b = b + b*0.1
+   b = b + b*0.1
+   b = b + b*0.1
+   print(f"b = {b}")
+   ```
+
+   <details><summary>Answer</summary>
+
+   With a `while` loop, we need the stopping condition to be based on something that changes in the loop. We don't know the value of `b` that we want to stop at. However, we know that the line `b = b + b*0.1` needs to be executed four times. We can count the number of times this statement is executed using the following technique:
+
+   ```python-run
+   b = 1.0
+   i = 0    # Counter variable
+   while i < 4:
+      b = b + b*0.1
+      i = i + 1      # Increment counter
+   print(f"b = {b}")
+   ```
+
+   </details>
+
+2. Write an equivalent program without a `while` loop.
+
+   ```python
+   i = 0
+   P = 100
+   while (P < 2):
+     P = 1.1*P
+     i = i+1
+   print("Final value of P =", P)
+   print("Final value of i =", i)
+   ```
+
+3. Rewrite the following using a `while` loop.
+
+   ```python-run
+   A = []
+   for i in [2,3,4,5]:
+     A.append(i)
+   print(A)
+   ```
+
+   <details><summary>Answer</summary>
+
+   ```python-run
+   A = []
+   i = 2
+   while i <= 5:
+     A.append(i)
+     i = i + 1
+   print(A)
+   ```
+
+   </details>
+
+4. Rewrite the following using a `while` loop.
+
+   ```python-run
+   for i in range(3, 9, 2):
+     print(f"i = {i}")
+   ```
+
+   <details><summary>Answer</summary>
+
+   ```python-run
+   i = 3
+   while i < 9:
+     print(f"i = {i}")
+     i = i + 2
+   ```
+
+   </details>
+
+## Problems
+
+1. Rewrite the following using a `while` loop.
+
+   ```python-run
+   b = 1.0
+   b = b + b*0.1
+   b = b + b*0.1
+   b = b + b*0.1
+   b = b + b*0.1
+   print(f"b = {b}")
+   ```
+
+2. Rewrite the following using a `while` loop.
+
+   ```python-run
+   A = []
+   for i in [0, 1, 2, 3, 4]:
+     A.append(i**2)
+   print(A)
+   ```
+
+3. Rewrite the following using a `while` loop.
+
+   ```python-run
+   for i in range(5):
+     print(f"i = {i}")
+   ```
+
+   <details><summary>Answer</summary>
+
+   ```python-run
+   i = 0
+   while i < 5:
+     print(f"i = {i}")
+     i = i + 1
+   ```
+
+   </details>
 
 # `break`
 
-The `break` command can be used to terminate the execution of a `while` or `for` loop. In the following program, the value of `i` is checked before it is printed out. If `i > 10`, execution of the loop terminates. The result is the numbers 0, 1, ..., 10 are printed.
+The `break` command can be used to terminate the execution of a `while` or `for` loop. In the following program, the value of `i` is checked before it is printed. When `i > 4`, the loop ends. The program prints the numbers 0 through 4, then prints `Done with loop`.
 
 ```python
 for i in range(100):
-  if i > 10:
+  if i > 4:
     break
   print(i)
 print("Done with loop")
@@ -939,37 +1185,28 @@ The result is that the following is displayed.
 2
 3
 4
-5
-6
-7
-8
-9
-10
 Done with loop
 ```
+
+## Problems
 
 # `continue`
 
 The continue statement can be used to block the execution of code that follows it in the body of a `for` or `while` loop. For example
 
 ```python
-for i in range(20):
-  if i < 10:
-    continue # Don't execute following lines if i < 10
-  print("i = ", i)
+for i in range(10):
+  if i < 5:
+    continue # Don't execute following lines if i < 5
+  print(i)
 ```
 
 The result is that the following is displayed.
 
 ```python
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
+5
+6
+7
+8
+9
 ```

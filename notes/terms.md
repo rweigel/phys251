@@ -80,6 +80,8 @@ print(B.shape) # (6,)
 
 # Broadcasting
 
+# Case Sensitive
+
 # Character
 
 # Class
@@ -102,9 +104,15 @@ print(B.shape) # (6,)
 
 Functions take arguments and possibly return a value.
 
+# Hard-coded value
+
+Or hard-wired value
+
 # Interactive Development Environment (IDE)
 
 # Interpreter
+
+# Iterable
 
 # In-place modification
 

@@ -797,7 +797,7 @@
         <h1><a name="comparison-operators" class="anchor hanchor" href="#comparison-operators"><span class="hnumber">1</span>&nbsp;<span class="htext">Comparison operators</span></a></h1>
       </div>
       <div class="block">
-        <p><code>x</code> and <code>y</code> are numeric (<code>int</code>, <code>float</code>, or <code>complex</code>).</p>
+        <p>In this table, <code>x</code> and <code>y</code> are integers (<code>int</code>) or floating-point numbers (<code>float</code>). Complex numbers support equality (<code>==</code>) and inequality (<code>!=</code>), but not ordering with <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, or <code>&gt;=</code>.</p>
       </div>
       <div class="block">
         <table>
@@ -836,7 +836,7 @@
         </table>
       </div>
       <div class="block">
-        <p>Chained comparisons are allowed in Python. For example, <code>x &lt; y &lt; z</code> is equivalent to <code>(x &lt; y) and (y &lt; z)</code>.</p>
+        <p>Python allows chained comparisons. For example, <code>x &lt; y &lt; z</code> means <code>(x &lt; y) and (y &lt; z)</code>, except that Python evaluates <code>y</code> only once.</p>
       </div>
       <div class="block">
         <p>The operators also apply to non-numeric values. For example, <code>"b" &gt; "a"</code> is <code>True</code> and <code>True &gt; False</code> is <code>True</code>. Such use is generally not needed in scientific programs. Also, code is usually easier to read if this use is avoided.</p>
@@ -937,7 +937,10 @@
                 <details open="">
                   <summary>Answer</summary>
                   <div class="block">
-                    <pre class="language-text"><div class="block"><code>1. (x &gt; 0) and (y &gt; 0): True</code><div class="line-number">1</div></div><div class="block"><code>2. (x &gt; 0) and (y &gt; 3): False</code><div class="line-number">2</div></div><div class="block"><code>3. (x &gt; 0) or (y &gt; 0): True</code><div class="line-number">3</div></div><div class="block"><code>4. (x &gt; 0) or (y &gt; 10): {(x &gt; 0) or (y &gt; 10)} # Trick question! Missing "f".</code><div class="line-number">4</div></div><div class="block"><code>5. not (x &gt; 0): False</code><div class="line-number">5</div></div><div class="block"><code>6. not (x != 1): True</code><div class="line-number">6</div></div></pre>
+                    <pre class="language-text"><div class="block"><code>1. (x &gt; 0) and (y &gt; 0): True</code><div class="line-number">1</div></div><div class="block"><code>2. (x &gt; 0) and (y &gt; 3): False</code><div class="line-number">2</div></div><div class="block"><code>3. (x &gt; 0) or (y &gt; 0): True</code><div class="line-number">3</div></div><div class="block"><code>4. (x &gt; 0) or (y &gt; 10): {(x &gt; 0) or (y &gt; 10)}</code><div class="line-number">4</div></div><div class="block"><code>5. not (x &gt; 0): False</code><div class="line-number">5</div></div><div class="block"><code>6. not (x != 1): True</code><div class="line-number">6</div></div></pre>
+                  </div>
+                  <div class="block">
+                    <p>The fourth <code>print()</code> call is missing the <code>f</code> prefix, so it prints the braces and their contents literally.</p>
                   </div>
                 </details>
               </div>
@@ -951,8 +954,11 @@
         <h2><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">2.2</span>&nbsp;<span class="htext">Problems</span></a></h2>
       </div>
       <div class="block">
-        <ol class="compact">
+        <ol class="loose">
           <li>
+            <div class="block">
+              <p>What will the following code print?</p>
+            </div>
             <div class="block">
               <pre class="language-python"><div class="block"><code>x = -<span class="hljs-number">10</span></code><div class="line-number">1</div></div><div class="block"><code>y = <span class="hljs-number">0</span></code><div class="line-number">2</div></div><div class="block"><code>print(<span class="hljs-string">f"1. (x &gt; 0) and (y &gt; 0): <span class="hljs-subst">{(x &gt; <span class="hljs-number">0</span>) <span class="hljs-keyword">and</span> (y &gt; <span class="hljs-number">0</span>)}</span>"</span>)</code><div class="line-number">3</div></div><div class="block"><code>print(<span class="hljs-string">f"2. (x &gt; 0) and (y &gt; 3): <span class="hljs-subst">{(x &gt; <span class="hljs-number">0</span>) <span class="hljs-keyword">and</span> (y &gt; <span class="hljs-number">3</span>)}</span>"</span>)</code><div class="line-number">4</div></div><div class="block"><code>print(<span class="hljs-string">f"3. (x &gt; 0) or (y &gt; 0): <span class="hljs-subst">{(x &gt; <span class="hljs-number">0</span>) <span class="hljs-keyword">or</span> (y &gt; <span class="hljs-number">0</span>)}</span>"</span>)</code><div class="line-number">5</div></div><div class="block"><code>print(<span class="hljs-string">"4. (x &gt; 0) or (y &gt; 10): {(x &gt; 0) or (y &gt; 10)}"</span>)</code><div class="line-number">6</div></div><div class="block"><code>print(<span class="hljs-string">f"5. not (x &gt; 0): <span class="hljs-subst">{<span class="hljs-keyword">not</span> (x &gt; <span class="hljs-number">0</span>)}</span>"</span>)</code><div class="line-number">7</div></div><div class="block"><code>print(<span class="hljs-string">f"6. not (x != 1): <span class="hljs-subst">{<span class="hljs-keyword">not</span> (x != <span class="hljs-number">1</span>)}</span>"</span>)</code><div class="line-number">8</div></div></pre>
             </div>
@@ -965,18 +971,18 @@
         <h1><a name="order-of-operations" class="anchor hanchor" href="#order-of-operations"><span class="hnumber">3</span>&nbsp;<span class="htext">Order of Operations</span></a></h1>
       </div>
       <div class="block">
-        <p>Conditional operators have precedence over logical operators. The precedence order, from highest to lowest, is:</p>
+        <p>Comparison operators have precedence over logical operators. The precedence order, from highest to lowest, is:</p>
       </div>
       <div class="block">
         <ol class="compact">
           <li>
             <div class="block">
-              <p><a href="notes/math.html">mathematical operators</a></p>
+              <p><a href="math.html">mathematical operators</a></p>
             </div>
           </li>
           <li>
             <div class="block">
-              <p><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code> (left to right)</p>
+              <p><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></p>
             </div>
           </li>
           <li>
@@ -1072,7 +1078,7 @@
                 <details open="">
                   <summary>Answer</summary>
                   <div class="block">
-                    <p>Logical operators are evaluated from left to right, with <code>and</code> having higher precedence than <code>or</code>. So <code>True and False or False or True</code> is evaluated as <code>((True and False) or False) or True</code>, which simplifies to <code>(False or False) or True</code>, and finally to <code>True</code>.</p>
+                    <p><code>and</code> has higher precedence than <code>or</code>, so the expression groups as <code>((True and False) or False) or True</code>. Its result is <code>True</code>. Python evaluates the left operand first and skips the right operand if the left operand determines the result: <code>and</code> skips it when the left operand is false, and <code>or</code> skips it when the left operand is true. This is called <em>short-circuiting</em>.</p>
                   </div>
                 </details>
               </div>

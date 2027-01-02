@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <title>The <code type="md">print()</code> function</title>
+  <title>The <code type="md">print</code> function</title>
   <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%220.9em%22 font-size=%22100%22&gt;📖&lt;/text&gt;&lt;/svg&gt;">
   <link id="hljs-css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css">
   <style>
@@ -179,6 +179,32 @@
 
     details>summary {
       font-weight: bold;
+      position: relative;
+    }
+
+    details>summary::marker {
+      color: transparent;
+    }
+
+    details>summary::-webkit-details-marker {
+      color: transparent;
+    }
+
+    details>summary::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -0.2em;
+      top: 0.5lh;
+      border: solid transparent;
+      border-block-width: 0.3em;
+      border-inline-width: 0.6em 0px;
+      border-inline-start-color: currentcolor;
+      transform: translateY(-50%);
+    }
+
+    details[open]>summary::before {
+      border-width: 0.6em 0.3em 0px;
+      border-color: currentcolor transparent transparent;
     }
 
     details {
@@ -239,7 +265,8 @@
       white-space: pre-wrap;
     }
 
-    #display code~.line-number {
+    #display code~.line-number,
+    .python-run-static>.block>.line-number {
       margin-top: 3px;
       margin-right: 3px;
       user-select: none;
@@ -257,8 +284,9 @@
 
     .python-run-static {
       width: 100%;
+      box-sizing: border-box;
       cursor: text;
-      text-indent: 0.75em;
+      padding-left: 0.75em;
       margin-top: 0.5em;
       margin-bottom: 0.5em;
       border-left: 3px solid black;
@@ -266,6 +294,15 @@
       font-family: monospace;
       line-height: 1.25;
       overflow-x: clip;
+    }
+
+    .python-run-static>.block>code {
+      flex: 1 1 0%;
+      min-width: 0px;
+    }
+
+    .python-run-static>.block>.line-number {
+      margin-inline-start: auto;
     }
 
     .python-run-code {
@@ -302,16 +339,32 @@
       position: absolute;
       right: 0.2em;
       bottom: 0.2em;
-      background-color: green;
-      opacity: 0.85;
+      box-sizing: border-box;
+      width: 1.75em;
+      height: 1.75em;
+      background-color: rgba(0, 0, 0, 0.55);
       color: white;
       border-width: medium;
       border-style: none;
       border-color: currentcolor;
       border-image: none;
-      border-radius: 3px;
-      padding: 0.15em 0.6em;
+      border-radius: 50%;
+      padding: 0px;
+      overflow: hidden;
+      text-align: start;
+      text-indent: 100%;
+      white-space: nowrap;
       cursor: pointer;
+    }
+
+    .python-run-button::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-block: 0.35em solid transparent;
+      border-left: 0.6em solid;
+      transform: translate(-33.333%, -50%);
     }
 
     .python-run-button:disabled {
@@ -326,9 +379,26 @@
       margin-top: 0.25em;
       font-family: monospace;
       white-space: pre;
-      min-height: 3em;
-      max-height: 12em;
       overflow-y: auto;
+      resize: none;
+    }
+
+    .python-run-output::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .python-run-output::-webkit-scrollbar-track:vertical {
+      background-color: rgb(240, 240, 240);
+    }
+
+    .python-run-output::-webkit-scrollbar-thumb:vertical {
+      background-color: rgb(136, 136, 136);
+      border-radius: 5px;
+    }
+
+    .block>pre,
+    .python-run-static {
+      min-height: 1lh;
     }
 
     #display pre {
@@ -508,6 +578,10 @@
     @media print {
       * {
         overflow: visible !important;
+      }
+
+      details:not([open]) {
+        display: none;
       }
 
       .python-run-button {
@@ -832,6 +906,27 @@
           content: string(h2_title);
         }
       }
+    }
+
+    @page :first {
+      @top-left {
+        content: none;
+      }
+
+      @top-right {
+        content: none;
+      }
+    }
+
+    .pagedjs_page:not(.pagedjs_first_page) .pagedjs_margin-top {
+      position: relative;
+    }
+
+    .pagedjs_page:not(.pagedjs_first_page) .pagedjs_margin-top::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0.5em;
+      border-bottom: 1px solid lightgray;
     }
   </style>
   <style>
@@ -33680,34 +33775,34 @@
   <div id="toc" style="min-width: 5em;">
     <ol>
       <li>
-        <a href="#basic-usage" raw="# Basic Usage" lo="16">
+        <a href="#basic-usage" raw="# Basic Usage" lo="14">
           <span class="toctext">Basic Usage</span>
         </a>
         <ol class="toc" style="display: none;">
           <li>
-            <a href="#examples" raw="## Examples" lo="18">
+            <a href="#examples" raw="## Examples" lo="16">
               <span class="toctext">Examples</span>
             </a>
           </li>
           <li>
-            <a href="#problems" raw="## Problems" lo="83">
+            <a href="#problems" raw="## Problems" lo="81">
               <span class="toctext">Problems</span>
             </a>
           </li>
         </ol>
       </li>
       <li>
-        <a href="#f-strings" raw="# f-strings" lo="145">
+        <a href="#f-strings" raw="# f-strings" lo="143">
           <span class="toctext">f-strings</span>
         </a>
         <ol class="toc" style="display: none;">
           <li>
-            <a href="#examples" raw="## Examples" lo="152">
+            <a href="#examples" raw="## Examples" lo="150">
               <span class="toctext">Examples</span>
             </a>
           </li>
           <li>
-            <a href="#problems" raw="## Problems" lo="181">
+            <a href="#problems" raw="## Problems" lo="178">
               <span class="toctext">Problems</span>
             </a>
           </li>
@@ -33718,11 +33813,11 @@
   <div id="display">
     <div class="section">
       <div class="block">
-        <p padlength="0" lo="2" lf="2" class="title">The <code type="md">print()</code> function</p>
+        <p padlength="0" lo="2" lf="2" class="title">The <code type="md">print</code> function</p>
         <div class="block-info" style="display: none;"><span class="line-numbers">2</span></div>
       </div>
       <div class="block">
-        <p padlength="0" lo="5" lf="5">The function <code type="md">print()</code> takes an argument and displays it on the screen (or “in the console/terminal window” or “to standard out”).</p>
+        <p padlength="0" lo="5" lf="5">The <code type="md">print</code> function takes one or more arguments and displays them on the screen (or “in the console/terminal window” or “to standard out”).</p>
         <div class="block-info" style="display: none;"><span class="line-numbers">5</span></div>
       </div>
       <div class="block">
@@ -33739,7 +33834,7 @@
           </li>
           <li markerlength="2" padlength="0" lo="10" lf="12">
             <div class="block">
-              <p padlength="0" lo="10" lf="10" class="active">what is printed to the screen is shown after a <code type="md">#</code> at the start of a line</p>
+              <p padlength="0" lo="10" lf="10">what is printed to the screen is shown after a <code type="md">#</code> at the start of a line</p>
               <div class="block-info" style="display: none;"><span class="line-numbers">10</span></div>
             </div>
           </li>
@@ -33747,48 +33842,44 @@
         <div class="block-info" style="display: none;"><span class="line-numbers">9-10</span></div>
       </div>
       <div class="block">
-        <p padlength="0" lo="12" lf="12">In Python, the <code type="md">#</code> is called a “comment character”; everything after a <code type="md">#</code> is ignored by the Python interpreter. (There are exceptions – for example, when a <code type="md">#</code> is in a string; see examples.)</p>
+        <p padlength="0" lo="12" lf="12">In Python, <code type="md">#</code> is called a “comment character”; everything on the line after a <code type="md">#</code> is ignored by the Python interpreter. (There are exceptions – for example, when a <code type="md">#</code> is in a string; see examples.)</p>
         <div class="block-info" style="display: none;"><span class="line-numbers">12</span></div>
       </div>
+    </div>
+    <div class="section">
       <div class="block">
-        <p padlength="0" lo="14" lf="14">Clicking the play button will execute the code in a Python interpreter and standard out will appear below the code. To modify code, click anywhere in the code.</p>
+        <h1 lo="14" lf="14"><a name="basic-usage" number="1" lo="14" raw="# Basic Usage" class="anchor hanchor" href="#basic-usage"><span class="hnumber">1</span>&nbsp;<span class="htext">Basic Usage</span></a></h1>
         <div class="block-info" style="display: none;"><span class="line-numbers">14</span></div>
       </div>
     </div>
     <div class="section">
       <div class="block">
-        <h1 lo="16" lf="16"><a name="basic-usage" number="1" lo="16" raw="# Basic Usage" class="anchor hanchor" href="#basic-usage"><span class="hnumber">1</span>&nbsp;<span class="htext">Basic Usage</span></a></h1>
+        <h2 lo="16" lf="16"><a name="examples" number="1.1" lo="16" raw="## Examples" class="anchor hanchor" href="#examples"><span class="hnumber">1.1</span>&nbsp;<span class="htext">Examples</span></a></h2>
         <div class="block-info" style="display: none;"><span class="line-numbers">16</span></div>
       </div>
-    </div>
-    <div class="section">
       <div class="block">
-        <h2 lo="18" lf="18"><a name="examples" number="1.1" lo="18" raw="## Examples" class="anchor hanchor" href="#examples"><span class="hnumber">1.1</span>&nbsp;<span class="htext">Examples</span></a></h2>
+        <p padlength="0" lo="18" lf="18">Printing a number</p>
         <div class="block-info" style="display: none;"><span class="line-numbers">18</span></div>
       </div>
-      <div class="block">
-        <p padlength="0" lo="20" lf="20">Printing a number</p>
-        <div class="block-info" style="display: none;"><span class="line-numbers">20</span></div>
-      </div>
       <div class="block python-run-block">
-        <div class="python-run-pre" lo="22" lf="29">
+        <div class="python-run-pre" lo="20" lf="27">
           <div class="python-run-static">
-            <div class="block"><code lo="23">print(<span class="hljs-number">1.0</span>)</code>
+            <div class="block"><code lo="21">print(<span class="hljs-number">1.0</span>)</code>
               <div class="line-number">1</div>
             </div>
-            <div class="block"><code lo="24"><span class="hljs-comment"># 1.0</span></code>
+            <div class="block"><code lo="22"><span class="hljs-comment"># 1.0</span></code>
               <div class="line-number">2</div>
             </div>
-            <div class="block"><code lo="25"></code>
+            <div class="block"><code lo="23"></code>
               <div class="line-number">3</div>
             </div>
-            <div class="block"><code lo="26">z = <span class="hljs-number">2.0</span></code>
+            <div class="block"><code lo="24">z = <span class="hljs-number">2.0</span></code>
               <div class="line-number">4</div>
             </div>
-            <div class="block"><code lo="27">print(z)</code>
+            <div class="block"><code lo="25">print(z)</code>
               <div class="line-number">5</div>
             </div>
-            <div class="block"><code lo="28"><span class="hljs-comment"># 2.0</span></code>
+            <div class="block"><code lo="26"><span class="hljs-comment"># 2.0</span></code>
               <div class="line-number">6</div>
             </div>
           </div><textarea class="python-run-code" rows="6" spellcheck="false" style="display:none">print(1.0)
@@ -33796,33 +33887,33 @@
 
 z = 2.0
 print(z)
-# 2.0</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-22">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-22" readonly="" rows="3" style="display:none"></textarea>
-        <div class="block-info" style="display: none;"><span class="line-numbers">22-29</span></div>
+# 2.0</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-20">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-20" readonly="" rows="1" style="display:none"></textarea>
+        <div class="block-info" style="display: none;"><span class="line-numbers">20-27</span></div>
       </div>
       <div class="block">
-        <p padlength="0" lo="31" lf="31">Printing a <a href="notes/notes.html">list</a></p>
-        <div class="block-info" style="display: none;"><span class="line-numbers">31</span></div>
+        <p padlength="0" lo="29" lf="29">Printing a <a href="lists.html">list</a></p>
+        <div class="block-info" style="display: none;"><span class="line-numbers">29</span></div>
       </div>
       <div class="block python-run-block">
-        <div class="python-run-pre" lo="33" lf="40">
+        <div class="python-run-pre" lo="31" lf="38">
           <div class="python-run-static">
-            <div class="block"><code lo="34">print([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]) <span class="hljs-comment"># (The values 1 and 2 are stored in a list)</span></code>
+            <div class="block"><code lo="32">print([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]) <span class="hljs-comment"># (The values 1 and 2 are stored in a list)</span></code>
               <div class="line-number">1</div>
             </div>
-            <div class="block"><code lo="35"><span class="hljs-comment"># [1, 2]</span></code>
+            <div class="block"><code lo="33"><span class="hljs-comment"># [1, 2]</span></code>
               <div class="line-number">2</div>
             </div>
-            <div class="block"><code lo="36"></code>
+            <div class="block"><code lo="34"></code>
               <div class="line-number">3</div>
             </div>
-            <div class="block"><code lo="37">z = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>] <span class="hljs-comment"># (Assign the list [1, 2] to a variable named z)</span></code>
+            <div class="block"><code lo="35">z = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>] <span class="hljs-comment"># (Assign the list [1, 2] to a variable named z)</span></code>
               <div class="line-number">4</div>
             </div>
-            <div class="block"><code lo="38">print(z)</code>
+            <div class="block"><code lo="36">print(z)</code>
               <div class="line-number">5</div>
             </div>
-            <div class="block"><code lo="39"><span class="hljs-comment"># [1, 2]</span></code>
+            <div class="block"><code lo="37"><span class="hljs-comment"># [1, 2]</span></code>
               <div class="line-number">6</div>
             </div>
           </div><textarea class="python-run-code" rows="6" spellcheck="false" style="display:none">print([1, 2]) # (The values 1 and 2 are stored in a list)
@@ -33830,33 +33921,33 @@ print(z)
 
 z = [1, 2] # (Assign the list [1, 2] to a variable named z)
 print(z)
-# [1, 2]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-33">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-33" readonly="" rows="3" style="display:none"></textarea>
-        <div class="block-info" style="display: none;"><span class="line-numbers">33-40</span></div>
+# [1, 2]</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-31">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-31" readonly="" rows="1" style="display:none"></textarea>
+        <div class="block-info" style="display: none;"><span class="line-numbers">31-38</span></div>
       </div>
       <div class="block">
-        <p padlength="0" lo="42" lf="42">Printing a string using double quotes</p>
-        <div class="block-info" style="display: none;"><span class="line-numbers">42</span></div>
+        <p padlength="0" lo="40" lf="40">Printing a string using double quotes</p>
+        <div class="block-info" style="display: none;"><span class="line-numbers">40</span></div>
       </div>
       <div class="block python-run-block">
-        <div class="python-run-pre" lo="44" lf="51">
+        <div class="python-run-pre" lo="42" lf="49">
           <div class="python-run-static">
-            <div class="block"><code lo="45">print(<span class="hljs-string">"I said 'Hello'"</span>) <span class="hljs-comment"># (Print a string)</span></code>
+            <div class="block"><code lo="43">print(<span class="hljs-string">"I said 'Hello'"</span>) <span class="hljs-comment"># (Print a string)</span></code>
               <div class="line-number">1</div>
             </div>
-            <div class="block"><code lo="46"><span class="hljs-comment"># I said 'Hello'</span></code>
+            <div class="block"><code lo="44"><span class="hljs-comment"># I said 'Hello'</span></code>
               <div class="line-number">2</div>
             </div>
-            <div class="block"><code lo="47"></code>
+            <div class="block"><code lo="45"></code>
               <div class="line-number">3</div>
             </div>
-            <div class="block"><code lo="48">z = <span class="hljs-string">"I said 'Hello'"</span></code>
+            <div class="block"><code lo="46">z = <span class="hljs-string">"I said 'Hello'"</span></code>
               <div class="line-number">4</div>
             </div>
-            <div class="block"><code lo="49">print(z)</code>
+            <div class="block"><code lo="47">print(z)</code>
               <div class="line-number">5</div>
             </div>
-            <div class="block"><code lo="50"><span class="hljs-comment"># I said 'Hello'</span></code>
+            <div class="block"><code lo="48"><span class="hljs-comment"># I said 'Hello'</span></code>
               <div class="line-number">6</div>
             </div>
           </div><textarea class="python-run-code" rows="6" spellcheck="false" style="display:none">print("I said 'Hello'") # (Print a string)
@@ -33864,12 +33955,12 @@ print(z)
 
 z = "I said 'Hello'"
 print(z)
-# I said 'Hello'</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-44">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-44" readonly="" rows="3" style="display:none"></textarea>
-        <div class="block-info" style="display: none;"><span class="line-numbers">44-51</span></div>
+# I said 'Hello'</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-42">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-42" readonly="" rows="1" style="display:none"></textarea>
+        <div class="block-info" style="display: none;"><span class="line-numbers">42-49</span></div>
       </div>
       <div class="block">
-        <div class="inline-html" lo="53" lf="53">
+        <div class="inline-html" lo="51" lf="51">
           <div class="newpage">
             <div class="page-break" style="font-size:0px;page-break-after: always;">&nbsp;</div>
             <div></div>
@@ -33877,28 +33968,28 @@ print(z)
         </div>
       </div>
       <div class="block">
-        <p padlength="0" lo="55" lf="55">Printing a string using single quotes</p>
-        <div class="block-info" style="display: none;"><span class="line-numbers">55</span></div>
+        <p padlength="0" lo="53" lf="53">Printing a string using single quotes</p>
+        <div class="block-info" style="display: none;"><span class="line-numbers">53</span></div>
       </div>
       <div class="block python-run-block">
-        <div class="python-run-pre" lo="57" lf="64">
+        <div class="python-run-pre" lo="55" lf="62">
           <div class="python-run-static">
-            <div class="block"><code lo="58">print(<span class="hljs-string">'I said "Hello"'</span>) <span class="hljs-comment"># (Print a string)</span></code>
+            <div class="block"><code lo="56">print(<span class="hljs-string">'I said "Hello"'</span>) <span class="hljs-comment"># (Print a string)</span></code>
               <div class="line-number">1</div>
             </div>
-            <div class="block"><code lo="59"><span class="hljs-comment"># I said "Hello"</span></code>
+            <div class="block"><code lo="57"><span class="hljs-comment"># I said "Hello"</span></code>
               <div class="line-number">2</div>
             </div>
-            <div class="block"><code lo="60"></code>
+            <div class="block"><code lo="58"></code>
               <div class="line-number">3</div>
             </div>
-            <div class="block"><code lo="61">z = <span class="hljs-string">'I said "Hello"'</span></code>
+            <div class="block"><code lo="59">z = <span class="hljs-string">'I said "Hello"'</span></code>
               <div class="line-number">4</div>
             </div>
-            <div class="block"><code lo="62">print(z)</code>
+            <div class="block"><code lo="60">print(z)</code>
               <div class="line-number">5</div>
             </div>
-            <div class="block"><code lo="63"><span class="hljs-comment"># I said "Hello"</span></code>
+            <div class="block"><code lo="61"><span class="hljs-comment"># I said "Hello"</span></code>
               <div class="line-number">6</div>
             </div>
           </div><textarea class="python-run-code" rows="6" spellcheck="false" style="display:none">print('I said "Hello"') # (Print a string)
@@ -33906,475 +33997,475 @@ print(z)
 
 z = 'I said "Hello"'
 print(z)
-# I said "Hello"</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-57">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-57" readonly="" rows="3" style="display:none"></textarea>
-        <div class="block-info" style="display: none;"><span class="line-numbers">57-64</span></div>
+# I said "Hello"</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-55">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-55" readonly="" rows="1" style="display:none"></textarea>
+        <div class="block-info" style="display: none;"><span class="line-numbers">55-62</span></div>
       </div>
       <div class="block">
-        <p padlength="0" lo="66" lf="66">Printing multiple variables</p>
-        <div class="block-info" style="display: none;"><span class="line-numbers">66</span></div>
+        <p padlength="0" lo="64" lf="64">Printing multiple variables</p>
+        <div class="block-info" style="display: none;"><span class="line-numbers">64</span></div>
       </div>
       <div class="block python-run-block">
-        <div class="python-run-pre" lo="68" lf="74">
+        <div class="python-run-pre" lo="66" lf="72">
           <div class="python-run-static">
-            <div class="block"><code lo="69">a = <span class="hljs-number">123</span></code>
+            <div class="block"><code lo="67">a = <span class="hljs-number">123</span></code>
               <div class="line-number">1</div>
             </div>
-            <div class="block"><code lo="70">b = <span class="hljs-number">345</span></code>
+            <div class="block"><code lo="68">b = <span class="hljs-number">345</span></code>
               <div class="line-number">2</div>
             </div>
-            <div class="block"><code lo="71">c = [<span class="hljs-number">6</span>, <span class="hljs-number">7</span>]</code>
+            <div class="block"><code lo="69">c = [<span class="hljs-number">6</span>, <span class="hljs-number">7</span>]</code>
               <div class="line-number">3</div>
             </div>
-            <div class="block"><code lo="72">print(a, b, c) <span class="hljs-comment"># print() can take more than one argument</span></code>
+            <div class="block"><code lo="70">print(a, b, c) <span class="hljs-comment"># print() can take more than one argument</span></code>
               <div class="line-number">4</div>
             </div>
-            <div class="block"><code lo="73"><span class="hljs-comment"># 123 345 [6, 7]</span></code>
+            <div class="block"><code lo="71"><span class="hljs-comment"># 123 345 [6, 7]</span></code>
               <div class="line-number">5</div>
             </div>
           </div><textarea class="python-run-code" rows="5" spellcheck="false" style="display:none">a = 123
 b = 345
 c = [6, 7]
 print(a, b, c) # print() can take more than one argument
-# 123 345 [6, 7]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-68">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-68" readonly="" rows="3" style="display:none"></textarea>
-        <div class="block-info" style="display: none;"><span class="line-numbers">68-74</span></div>
+# 123 345 [6, 7]</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-66">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-66" readonly="" rows="1" style="display:none"></textarea>
+        <div class="block-info" style="display: none;"><span class="line-numbers">66-72</span></div>
       </div>
       <div class="block">
-        <p padlength="0" lo="76" lf="76">Printing a string with a <code type="md">#</code></p>
-        <div class="block-info" style="display: none;"><span class="line-numbers">76</span></div>
+        <p padlength="0" lo="74" lf="74">Printing a string with a <code type="md">#</code></p>
+        <div class="block-info" style="display: none;"><span class="line-numbers">74</span></div>
       </div>
       <div class="block python-run-block">
-        <div class="python-run-pre" lo="78" lf="81">
+        <div class="python-run-pre" lo="76" lf="79">
           <div class="python-run-static">
-            <div class="block"><code lo="79">print(<span class="hljs-string">"A # in a string"</span>)</code></div>
-            <div class="block"><code lo="80"><span class="hljs-comment"># A # in a string</span></code></div>
+            <div class="block"><code lo="77">print(<span class="hljs-string">"A # in a string"</span>)</code></div>
+            <div class="block"><code lo="78"><span class="hljs-comment"># A # in a string</span></code></div>
           </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">print("A # in a string")
-# A # in a string</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-78">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-78" readonly="" rows="3" style="display:none"></textarea>
-        <div class="block-info" style="display: none;"><span class="line-numbers">78-81</span></div>
+# A # in a string</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-76">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-76" readonly="" rows="1" style="display:none"></textarea>
+        <div class="block-info" style="display: none;"><span class="line-numbers">76-79</span></div>
       </div>
     </div>
     <div class="section">
       <div class="block">
-        <h2 lo="83" lf="83"><a name="problems" number="1.2" lo="83" raw="## Problems" class="anchor hanchor" href="#problems"><span class="hnumber">1.2</span>&nbsp;<span class="htext">Problems</span></a></h2>
-        <div class="block-info" style="display: none;"><span class="line-numbers">83</span></div>
+        <h2 lo="81" lf="81"><a name="problems" number="1.2" lo="81" raw="## Problems" class="anchor hanchor" href="#problems"><span class="hnumber">1.2</span>&nbsp;<span class="htext">Problems</span></a></h2>
+        <div class="block-info" style="display: none;"><span class="line-numbers">81</span></div>
       </div>
       <div class="block">
-        <ol lo="85" lf="97" class="loose">
-          <li markerlength="3" padlength="0" lo="85" lf="94">
+        <ol lo="83" lf="95" class="loose">
+          <li markerlength="3" padlength="0" lo="83" lf="92">
             <div class="block">
-              <p padlength="0" lo="85" lf="86">Write one or more commands that results in the following being displayed:</p>
-              <div class="block-info" style="display: none;"><span class="line-numbers">85-86</span></div>
+              <p padlength="0" lo="83" lf="84">Write one or more commands that result in the following being displayed:</p>
+              <div class="block-info" style="display: none;"><span class="line-numbers">83-84</span></div>
             </div>
             <div class="block">
-              <pre lo="87" lf="91" class="language-text"><div class="block"><code lo="88">123</code></div><div class="block"><code lo="89">Hello, world</code></div><div class="block"><code lo="90">Hello, "world"</code></div></pre>
-              <div class="block-info" style="display: none;"><span class="line-numbers">87-91</span></div>
+              <pre lo="85" lf="89" class="language-text"><div class="block"><code lo="86">123</code></div><div class="block"><code lo="87">Hello, world</code></div><div class="block"><code lo="88">Hello, "world"</code></div></pre>
+              <div class="block-info" style="display: none;"><span class="line-numbers">85-89</span></div>
             </div>
             <div class="block">
-              <div style="width:100%" lo="93" lf="93">
+              <div style="width:100%" lo="91" lf="91">
                 <div class="tex" raw="\vspace{1in}" style="height:1in"></div>
               </div>
-              <div class="block-info" style="display: none;"><span class="line-numbers">93</span></div>
+              <div class="block-info" style="display: none;"><span class="line-numbers">91</span></div>
             </div>
           </li>
-          <li markerlength="3" padlength="0" lo="95" lf="100">
+          <li markerlength="3" padlength="0" lo="93" lf="98">
             <div class="block">
-              <p padlength="0" lo="95" lf="96">Repeat 1., but do it with a different sequence of commands.</p>
-              <div class="block-info" style="display: none;"><span class="line-numbers">95-96</span></div>
+              <p padlength="0" lo="93" lf="94">Repeat 1., but do it with a different sequence of commands.</p>
+              <div class="block-info" style="display: none;"><span class="line-numbers">93-94</span></div>
             </div>
             <div class="block">
-              <div style="width:100%" lo="97" lf="97">
+              <div style="width:100%" lo="95" lf="95">
                 <div class="tex" raw="\vspace{1in}" style="height:1in"></div>
               </div>
-              <div class="block-info" style="display: none;"><span class="line-numbers">97</span></div>
+              <div class="block-info" style="display: none;"><span class="line-numbers">95</span></div>
             </div>
           </li>
         </ol>
-        <div class="block-info" style="display: none;"><span class="line-numbers">85-97</span></div>
+        <div class="block-info" style="display: none;"><span class="line-numbers">83-95</span></div>
       </div>
       <div class="block">
-        <ol start="3" lo="100" lf="128" class="loose">
-          <li markerlength="3" padlength="0" lo="100" lf="111">
+        <ol start="3" lo="98" lf="126" class="loose">
+          <li markerlength="3" padlength="0" lo="98" lf="109">
             <div class="block">
-              <p padlength="0" lo="100" lf="101">Write exactly what is displayed when this program is executed.</p>
-              <div class="block-info" style="display: none;"><span class="line-numbers">100-101</span></div>
+              <p padlength="0" lo="98" lf="99">Write exactly what is displayed when this program is executed.</p>
+              <div class="block-info" style="display: none;"><span class="line-numbers">98-99</span></div>
             </div>
             <div class="block python-run-block">
-              <div class="python-run-pre" lo="102" lf="108">
+              <div class="python-run-pre" lo="100" lf="106">
                 <div class="python-run-static">
-                  <div class="block"><code lo="103">print(<span class="hljs-number">3.0</span>)</code>
+                  <div class="block"><code lo="101">print(<span class="hljs-number">3.0</span>)</code>
                     <div class="line-number">1</div>
                   </div>
-                  <div class="block"><code lo="104">z = [<span class="hljs-number">4</span>, <span class="hljs-number">5</span>]</code>
+                  <div class="block"><code lo="102">z = [<span class="hljs-number">4</span>, <span class="hljs-number">5</span>]</code>
                     <div class="line-number">2</div>
                   </div>
-                  <div class="block"><code lo="105">print(z)</code>
+                  <div class="block"><code lo="103">print(z)</code>
                     <div class="line-number">3</div>
                   </div>
-                  <div class="block"><code lo="106">print(<span class="hljs-string">"z"</span>)</code>
+                  <div class="block"><code lo="104">print(<span class="hljs-string">"z"</span>)</code>
                     <div class="line-number">4</div>
                   </div>
-                  <div class="block"><code lo="107"><span class="hljs-comment"># print("Finished")</span></code>
+                  <div class="block"><code lo="105"><span class="hljs-comment"># print("Finished")</span></code>
                     <div class="line-number">5</div>
                   </div>
                 </div><textarea class="python-run-code" rows="5" spellcheck="false" style="display:none">print(3.0)
 z = [4, 5]
 print(z)
 print("z")
-# print("Finished")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-102">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-102" readonly="" rows="3" style="display:none"></textarea>
-              <div class="block-info" style="display: none;"><span class="line-numbers">102-108</span></div>
+# print("Finished")</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-100">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-100" readonly="" rows="1" style="display:none"></textarea>
+              <div class="block-info" style="display: none;"><span class="line-numbers">100-106</span></div>
             </div>
             <div class="block">
-              <div style="width:100%" lo="110" lf="110">
+              <div style="width:100%" lo="108" lf="108">
                 <div class="tex" raw="\vspace{1in}" style="height:1in"></div>
               </div>
-              <div class="block-info" style="display: none;"><span class="line-numbers">110</span></div>
+              <div class="block-info" style="display: none;"><span class="line-numbers">108</span></div>
             </div>
           </li>
-          <li markerlength="3" padlength="0" lo="112" lf="120">
+          <li markerlength="3" padlength="0" lo="110" lf="118">
             <div class="block">
-              <p padlength="0" lo="112" lf="113">Write one or more commands that display the following exactly. Use a variable to store the list before printing it.</p>
-              <div class="block-info" style="display: none;"><span class="line-numbers">112-113</span></div>
+              <p padlength="0" lo="110" lf="111">Write one or more commands that display the following exactly. Use a variable to store the list before printing it.</p>
+              <div class="block-info" style="display: none;"><span class="line-numbers">110-111</span></div>
             </div>
             <div class="block">
-              <pre lo="114" lf="117" class="language-text"><div class="block"><code lo="115">[2, 4]</code></div><div class="block"><code lo="116">You say goodbye and I say hello</code></div></pre>
-              <div class="block-info" style="display: none;"><span class="line-numbers">114-117</span></div>
+              <pre lo="112" lf="115" class="language-text"><div class="block"><code lo="113">[2, 4]</code></div><div class="block"><code lo="114">You say goodbye and I say hello</code></div></pre>
+              <div class="block-info" style="display: none;"><span class="line-numbers">112-115</span></div>
             </div>
             <div class="block">
-              <div style="width:100%" lo="119" lf="119">
+              <div style="width:100%" lo="117" lf="117">
                 <div class="tex" raw="\vspace{1in}" style="height:1in"></div>
               </div>
-              <div class="block-info" style="display: none;"><span class="line-numbers">119</span></div>
+              <div class="block-info" style="display: none;"><span class="line-numbers">117</span></div>
             </div>
           </li>
-          <li markerlength="3" padlength="0" lo="121" lf="131">
+          <li markerlength="3" padlength="0" lo="119" lf="129">
             <div class="block">
-              <p padlength="0" lo="121" lf="122">This program has a syntax error. Rewrite it so that it displays <code type="md">Hello, world</code>.</p>
-              <div class="block-info" style="display: none;"><span class="line-numbers">121-122</span></div>
+              <p padlength="0" lo="119" lf="120">This program has a syntax error. Rewrite it so that it displays <code type="md">Hello, world</code>.</p>
+              <div class="block-info" style="display: none;"><span class="line-numbers">119-120</span></div>
             </div>
             <div class="block python-run-block">
-              <div class="python-run-pre" lo="123" lf="126">
+              <div class="python-run-pre" lo="121" lf="124">
                 <div class="python-run-static">
-                  <div class="block"><code lo="124">message = "Hello, world</code></div>
-                  <div class="block"><code lo="125">print(message)</code></div>
+                  <div class="block"><code lo="122">message = "Hello, world</code></div>
+                  <div class="block"><code lo="123">print(message)</code></div>
                 </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">message = "Hello, world
-print(message)</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-123">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-123" readonly="" rows="3" style="display:none"></textarea>
-              <div class="block-info" style="display: none;"><span class="line-numbers">123-126</span></div>
+print(message)</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-121">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-121" readonly="" rows="1" style="display:none"></textarea>
+              <div class="block-info" style="display: none;"><span class="line-numbers">121-124</span></div>
             </div>
             <div class="block">
-              <div style="width:100%" lo="128" lf="128">
+              <div style="width:100%" lo="126" lf="126">
                 <div class="tex" raw="\vspace{1in}" style="height:1in"></div>
               </div>
-              <div class="block-info" style="display: none;"><span class="line-numbers">128</span></div>
+              <div class="block-info" style="display: none;"><span class="line-numbers">126</span></div>
             </div>
           </li>
         </ol>
-        <div class="block-info" style="display: none;"><span class="line-numbers">100-128</span></div>
+        <div class="block-info" style="display: none;"><span class="line-numbers">98-126</span></div>
       </div>
       <div class="block">
-        <ol start="6" lo="131" lf="141" class="loose">
-          <li markerlength="3" padlength="0" lo="131" lf="143">
+        <ol start="6" lo="129" lf="139" class="loose">
+          <li markerlength="3" padlength="0" lo="129" lf="141">
             <div class="block">
-              <p padlength="0" lo="131" lf="132">Write exactly what is displayed when this program is executed.</p>
-              <div class="block-info" style="display: none;"><span class="line-numbers">131-132</span></div>
+              <p padlength="0" lo="129" lf="130">Write exactly what is displayed when this program is executed.</p>
+              <div class="block-info" style="display: none;"><span class="line-numbers">129-130</span></div>
             </div>
             <div class="block python-run-block">
-              <div class="python-run-pre" lo="133" lf="139">
+              <div class="python-run-pre" lo="131" lf="137">
                 <div class="python-run-static">
-                  <div class="block"><code lo="134">u = <span class="hljs-number">67</span></code>
+                  <div class="block"><code lo="132">u = <span class="hljs-number">67</span></code>
                     <div class="line-number">1</div>
                   </div>
-                  <div class="block"><code lo="135">v = <span class="hljs-string">"is"</span></code>
+                  <div class="block"><code lo="133">v = <span class="hljs-string">"is"</span></code>
                     <div class="line-number">2</div>
                   </div>
-                  <div class="block"><code lo="136">w = <span class="hljs-string">"a"</span></code>
+                  <div class="block"><code lo="134">w = <span class="hljs-string">"a"</span></code>
                     <div class="line-number">3</div>
                   </div>
-                  <div class="block"><code lo="137">x = <span class="hljs-string">"meme"</span></code>
+                  <div class="block"><code lo="135">x = <span class="hljs-string">"meme"</span></code>
                     <div class="line-number">4</div>
                   </div>
-                  <div class="block"><code lo="138">print(u, v, w, x)</code>
+                  <div class="block"><code lo="136">print(u, v, w, x)</code>
                     <div class="line-number">5</div>
                   </div>
                 </div><textarea class="python-run-code" rows="5" spellcheck="false" style="display:none">u = 67
 v = "is"
 w = "a"
 x = "meme"
-print(u, v, w, x)</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-133">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-133" readonly="" rows="3" style="display:none"></textarea>
-              <div class="block-info" style="display: none;"><span class="line-numbers">133-139</span></div>
+print(u, v, w, x)</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-131">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-131" readonly="" rows="1" style="display:none"></textarea>
+              <div class="block-info" style="display: none;"><span class="line-numbers">131-137</span></div>
             </div>
             <div class="block">
-              <div style="width:100%" lo="141" lf="141">
+              <div style="width:100%" lo="139" lf="139">
                 <div class="tex" raw="\vspace{1in}" style="height:1in"></div>
               </div>
-              <div class="block-info" style="display: none;"><span class="line-numbers">141</span></div>
+              <div class="block-info" style="display: none;"><span class="line-numbers">139</span></div>
             </div>
           </li>
         </ol>
-        <div class="block-info" style="display: none;"><span class="line-numbers">131-141</span></div>
+        <div class="block-info" style="display: none;"><span class="line-numbers">129-139</span></div>
       </div>
       <div class="block">
-        <div class="comment" lo="143" lf="143">%\newpage</div>
+        <div class="comment" lo="141" lf="141">%\newpage</div>
       </div>
     </div>
     <div class="section">
       <div class="block">
-        <h1 lo="145" lf="145"><a name="f-strings" number="2" lo="145" raw="# f-strings" class="anchor hanchor" href="#f-strings"><span class="hnumber">2</span>&nbsp;<span class="htext">f-strings</span></a></h1>
+        <h1 lo="143" lf="143"><a name="f-strings" number="2" lo="143" raw="# f-strings" class="anchor hanchor" href="#f-strings"><span class="hnumber">2</span>&nbsp;<span class="htext">f-strings</span></a></h1>
+        <div class="block-info" style="display: none;"><span class="line-numbers">143</span></div>
+      </div>
+      <div class="block">
+        <p padlength="0" lo="145" lf="145">An f-string is a formatted string. Python evaluates expressions inside braces and inserts their values into the string.</p>
         <div class="block-info" style="display: none;"><span class="line-numbers">145</span></div>
       </div>
       <div class="block">
-        <p padlength="0" lo="147" lf="147">A f-string is a formatted string. It allows you to create a string with values that are given by a previously defined variable.</p>
+        <p padlength="0" lo="147" lf="147">References:</p>
         <div class="block-info" style="display: none;"><span class="line-numbers">147</span></div>
       </div>
       <div class="block">
-        <p padlength="0" lo="149" lf="149">References:</p>
-        <div class="block-info" style="display: none;"><span class="line-numbers">149</span></div>
-      </div>
-      <div class="block">
-        <ul lo="150" lf="151" class="compact">
-          <li markerlength="2" padlength="0" lo="150" lf="150">
+        <ul lo="148" lf="149" class="compact">
+          <li markerlength="2" padlength="0" lo="148" lf="148">
             <div class="block">
-              <p padlength="0" lo="150" lf="150"><a href="https://realpython.com/python-f-strings/">Real Python</a></p>
-              <div class="block-info" style="display: none;"><span class="line-numbers">150</span></div>
+              <p padlength="0" lo="148" lf="148"><a href="https://realpython.com/python-f-strings/">Real Python</a></p>
+              <div class="block-info" style="display: none;"><span class="line-numbers">148</span></div>
             </div>
           </li>
-          <li markerlength="2" padlength="0" lo="151" lf="151">
+          <li markerlength="2" padlength="0" lo="149" lf="149">
             <div class="block">
-              <p padlength="0" lo="151" lf="151"><a href="https://docs.python.org/3/tutorial/inputoutput.html">python.org</a></p>
-              <div class="block-info" style="display: none;"><span class="line-numbers">151</span></div>
+              <p padlength="0" lo="149" lf="149"><a href="https://docs.python.org/3/tutorial/inputoutput.html">python.org</a></p>
+              <div class="block-info" style="display: none;"><span class="line-numbers">149</span></div>
             </div>
           </li>
         </ul>
-        <div class="block-info" style="display: none;"><span class="line-numbers">150-151</span></div>
+        <div class="block-info" style="display: none;"><span class="line-numbers">148-149</span></div>
       </div>
     </div>
     <div class="section">
       <div class="block">
-        <h2 lo="152" lf="152"><a name="examples" number="2.1" lo="152" raw="## Examples" class="anchor hanchor" href="#examples"><span class="hnumber">2.1</span>&nbsp;<span class="htext">Examples</span></a></h2>
+        <h2 lo="150" lf="150"><a name="examples" number="2.1" lo="150" raw="## Examples" class="anchor hanchor" href="#examples"><span class="hnumber">2.1</span>&nbsp;<span class="htext">Examples</span></a></h2>
+        <div class="block-info" style="display: none;"><span class="line-numbers">150</span></div>
+      </div>
+      <div class="block">
+        <p padlength="0" lo="152" lf="152">Print the value of a previously assigned variable</p>
         <div class="block-info" style="display: none;"><span class="line-numbers">152</span></div>
       </div>
-      <div class="block">
-        <p padlength="0" lo="154" lf="154">Print the value of a previously assigned variable</p>
-        <div class="block-info" style="display: none;"><span class="line-numbers">154</span></div>
-      </div>
       <div class="block python-run-block">
-        <div class="python-run-pre" lo="156" lf="160">
+        <div class="python-run-pre" lo="154" lf="158">
           <div class="python-run-static">
-            <div class="block"><code lo="157">z = <span class="hljs-number">2.0</span></code></div>
-            <div class="block"><code lo="158">print(<span class="hljs-string">f"The value of z is <span class="hljs-subst">{z}</span>"</span>)</code></div>
-            <div class="block"><code lo="159"><span class="hljs-comment"># The value of z is 2.0</span></code></div>
+            <div class="block"><code lo="155">z = <span class="hljs-number">2.0</span></code></div>
+            <div class="block"><code lo="156">print(<span class="hljs-string">f"The value of z is <span class="hljs-subst">{z}</span>"</span>)</code></div>
+            <div class="block"><code lo="157"><span class="hljs-comment"># The value of z is 2.0</span></code></div>
           </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">z = 2.0
 print(f"The value of z is {z}")
-# The value of z is 2.0</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-156">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-156" readonly="" rows="3" style="display:none"></textarea>
-        <div class="block-info" style="display: none;"><span class="line-numbers">156-160</span></div>
+# The value of z is 2.0</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-154">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-154" readonly="" rows="1" style="display:none"></textarea>
+        <div class="block-info" style="display: none;"><span class="line-numbers">154-158</span></div>
       </div>
       <div class="block">
-        <p padlength="0" lo="162" lf="162">If you change the value of <code type="md">z</code> and re-run the program, you will get a different result without needed to change the print statement.</p>
+        <p padlength="0" lo="160" lf="160">If you change the value of <code type="md">z</code> and re-run the program, you will get a different result without needing to change the print statement.</p>
+        <div class="block-info" style="display: none;"><span class="line-numbers">160</span></div>
+      </div>
+      <div class="block">
+        <p padlength="0" lo="162" lf="162">Other data types such as lists can be used:</p>
         <div class="block-info" style="display: none;"><span class="line-numbers">162</span></div>
       </div>
-      <div class="block">
-        <p padlength="0" lo="164" lf="164">Other data types such as lists can be used:</p>
-        <div class="block-info" style="display: none;"><span class="line-numbers">164</span></div>
-      </div>
       <div class="block python-run-block">
-        <div class="python-run-pre" lo="166" lf="170">
+        <div class="python-run-pre" lo="164" lf="168">
           <div class="python-run-static">
-            <div class="block"><code lo="167">z = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]</code></div>
-            <div class="block"><code lo="168">print(<span class="hljs-string">f"The value of z is <span class="hljs-subst">{z}</span>"</span>)</code></div>
-            <div class="block"><code lo="169"><span class="hljs-comment"># The value of z is [1, 2]</span></code></div>
+            <div class="block"><code lo="165">z = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]</code></div>
+            <div class="block"><code lo="166">print(<span class="hljs-string">f"The value of z is <span class="hljs-subst">{z}</span>"</span>)</code></div>
+            <div class="block"><code lo="167"><span class="hljs-comment"># The value of z is [1, 2]</span></code></div>
           </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">z = [1, 2]
 print(f"The value of z is {z}")
-# The value of z is [1, 2]</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-166">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-166" readonly="" rows="3" style="display:none"></textarea>
-        <div class="block-info" style="display: none;"><span class="line-numbers">166-170</span></div>
+# The value of z is [1, 2]</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-164">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-164" readonly="" rows="1" style="display:none"></textarea>
+        <div class="block-info" style="display: none;"><span class="line-numbers">164-168</span></div>
       </div>
       <div class="block">
-        <p padlength="0" lo="172" lf="172">f-strings support “format specifiers”. In the following, the <code type="md">:.2f</code> means print the number associated with <code type="md">z</code> rounded to two decimal places.</p>
-        <div class="block-info" style="display: none;"><span class="line-numbers">172</span></div>
+        <p padlength="0" lo="170" lf="170">f-strings support “format specifiers”. In the following, the <code type="md">:.2f</code> means print the number associated with <code type="md">z</code> rounded to two decimal places.</p>
+        <div class="block-info" style="display: none;"><span class="line-numbers">170</span></div>
       </div>
       <div class="block python-run-block">
-        <div class="python-run-pre" lo="174" lf="178">
+        <div class="python-run-pre" lo="172" lf="176">
           <div class="python-run-static">
-            <div class="block"><code lo="175">z = <span class="hljs-number">3.1415926</span></code></div>
-            <div class="block"><code lo="176">print(<span class="hljs-string">f"The value of z is <span class="hljs-subst">{z:<span class="hljs-number">.2</span>f}</span>"</span>)</code></div>
-            <div class="block"><code lo="177"><span class="hljs-comment"># The value of z is 3.14</span></code></div>
+            <div class="block"><code lo="173">z = <span class="hljs-number">3.1415926</span></code></div>
+            <div class="block"><code lo="174">print(<span class="hljs-string">f"The value of z is <span class="hljs-subst">{z:<span class="hljs-number">.2</span>f}</span>"</span>)</code></div>
+            <div class="block"><code lo="175"><span class="hljs-comment"># The value of z is 3.14</span></code></div>
           </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">z = 3.1415926
 print(f"The value of z is {z:.2f}")
-# The value of z is 3.14</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-174">▶</button>
-        </div><textarea class="python-run-output" id="python-run-output-174" readonly="" rows="3" style="display:none"></textarea>
-        <div class="block-info" style="display: none;"><span class="line-numbers">174-178</span></div>
+# The value of z is 3.14</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-172">▶</button>
+        </div><textarea class="python-run-output" id="python-run-output-172" readonly="" rows="1" style="display:none"></textarea>
+        <div class="block-info" style="display: none;"><span class="line-numbers">172-176</span></div>
       </div>
     </div>
     <div class="section">
       <div class="block">
-        <h2 lo="181" lf="181"><a name="problems" number="2.2" lo="181" raw="## Problems" class="anchor hanchor" href="#problems"><span class="hnumber">2.2</span>&nbsp;<span class="htext">Problems</span></a></h2>
-        <div class="block-info" style="display: none;"><span class="line-numbers">181</span></div>
+        <h2 lo="178" lf="178"><a name="problems" number="2.2" lo="178" raw="## Problems" class="anchor hanchor" href="#problems"><span class="hnumber">2.2</span>&nbsp;<span class="htext">Problems</span></a></h2>
+        <div class="block-info" style="display: none;"><span class="line-numbers">178</span></div>
       </div>
       <div class="block">
-        <ol lo="183" lf="245" class="loose">
-          <li markerlength="3" padlength="0" lo="183" lf="193">
+        <ol lo="180" lf="242" class="loose">
+          <li markerlength="3" padlength="0" lo="180" lf="190">
             <div class="block">
-              <p padlength="0" lo="183" lf="184">Add a print statement using an f-string that prints <code type="md">q = 123</code>.</p>
-              <div class="block-info" style="display: none;"><span class="line-numbers">183-184</span></div>
+              <p padlength="0" lo="180" lf="181">Add a print statement using an f-string that prints <code type="md">q = 123</code>.</p>
+              <div class="block-info" style="display: none;"><span class="line-numbers">180-181</span></div>
             </div>
             <div class="block python-run-block">
-              <div class="python-run-pre" lo="185" lf="188">
+              <div class="python-run-pre" lo="182" lf="185">
                 <div class="python-run-static">
-                  <div class="block"><code lo="186">q = <span class="hljs-number">123</span></code></div>
-                  <div class="block"><code lo="187"><span class="hljs-comment"># Add your print statement here</span></code></div>
+                  <div class="block"><code lo="183">q = <span class="hljs-number">123</span></code></div>
+                  <div class="block"><code lo="184"><span class="hljs-comment"># Add your print statement here</span></code></div>
                 </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">q = 123
-# Add your print statement here</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-185">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-185" readonly="" rows="3" style="display:none"></textarea>
-              <div class="block-info" style="display: none;"><span class="line-numbers">185-188</span></div>
+# Add your print statement here</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-182">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-182" readonly="" rows="1" style="display:none"></textarea>
+              <div class="block-info" style="display: none;"><span class="line-numbers">182-185</span></div>
             </div>
             <div class="block">
-              <div style="width:100%" lo="190" lf="190">
+              <div style="width:100%" lo="187" lf="187">
                 <div class="tex" raw="\vspace{2em}" style="height:2em"></div>
               </div>
-              <div class="block-info" style="display: none;"><span class="line-numbers">190</span></div>
+              <div class="block-info" style="display: none;"><span class="line-numbers">187</span></div>
             </div>
             <div class="block">
-              <p padlength="0" lo="192" lf="192">If you modify the first line to be <code type="md">q = 456</code> and execute, you should see <code type="md">q = 456</code> printed without needing to modify your added print statement.</p>
-              <div class="block-info" style="display: none;"><span class="line-numbers">192</span></div>
+              <p padlength="0" lo="189" lf="189">If you modify the first line to be <code type="md">q = 456</code> and execute, you should see <code type="md">q = 456</code> printed without needing to modify your added print statement.</p>
+              <div class="block-info" style="display: none;"><span class="line-numbers">189</span></div>
             </div>
           </li>
-          <li markerlength="3" padlength="0" lo="194" lf="200">
+          <li markerlength="3" padlength="0" lo="191" lf="197">
             <div class="block">
-              <p padlength="0" lo="194" lf="195">Syntax error: Fix this program so that it prints <code type="md">The value of z is [1, 2]</code></p>
-              <div class="block-info" style="display: none;"><span class="line-numbers">194-195</span></div>
+              <p padlength="0" lo="191" lf="192">This program runs, but the prints the wrong text. Fix it so that it prints <code type="md">The value of z is [1, 2]</code>.</p>
+              <div class="block-info" style="display: none;"><span class="line-numbers">191-192</span></div>
             </div>
             <div class="block python-run-block">
-              <div class="python-run-pre" lo="196" lf="198">
+              <div class="python-run-pre" lo="193" lf="195">
                 <div class="python-run-static">
-                  <div class="block"><code lo="197">z = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]</code></div>
-                  <div class="block"><code lo="198">print(<span class="hljs-string">f"The value of z is z"</span>)</code></div>
+                  <div class="block"><code lo="194">z = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]</code></div>
+                  <div class="block"><code lo="195">print(<span class="hljs-string">f"The value of z is z"</span>)</code></div>
                 </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">z = [1, 2]
-print(f"The value of z is z")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-196">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-196" readonly="" rows="3" style="display:none"></textarea>
-              <div class="block-info" style="display: none;"><span class="line-numbers">196-198</span></div>
+print(f"The value of z is z")</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-193">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-193" readonly="" rows="1" style="display:none"></textarea>
+              <div class="block-info" style="display: none;"><span class="line-numbers">193-195</span></div>
             </div>
           </li>
-          <li markerlength="3" padlength="0" lo="201" lf="207">
+          <li markerlength="3" padlength="0" lo="198" lf="204">
             <div class="block">
-              <p padlength="0" lo="201" lf="202">Syntax error: Fix this program so that it prints <code type="md">The value of z is [1, 2]</code></p>
-              <div class="block-info" style="display: none;"><span class="line-numbers">201-202</span></div>
+              <p padlength="0" lo="198" lf="199">This program runs, but it prints the wrong text. Fix it so that it prints <code type="md">The value of z is [1, 2]</code>.</p>
+              <div class="block-info" style="display: none;"><span class="line-numbers">198-199</span></div>
             </div>
             <div class="block python-run-block">
-              <div class="python-run-pre" lo="203" lf="205">
+              <div class="python-run-pre" lo="200" lf="202">
                 <div class="python-run-static">
-                  <div class="block"><code lo="204">z = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]</code></div>
-                  <div class="block"><code lo="205">print(<span class="hljs-string">"The value of z is {z}"</span>)</code></div>
+                  <div class="block"><code lo="201">z = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]</code></div>
+                  <div class="block"><code lo="202">print(<span class="hljs-string">"The value of z is {z}"</span>)</code></div>
                 </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">z = [1, 2]
-print("The value of z is {z}")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-203">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-203" readonly="" rows="3" style="display:none"></textarea>
-              <div class="block-info" style="display: none;"><span class="line-numbers">203-205</span></div>
+print("The value of z is {z}")</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-200">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-200" readonly="" rows="1" style="display:none"></textarea>
+              <div class="block-info" style="display: none;"><span class="line-numbers">200-202</span></div>
             </div>
           </li>
-          <li markerlength="3" padlength="0" lo="208" lf="219">
+          <li markerlength="3" padlength="0" lo="205" lf="216">
             <div class="block">
-              <p padlength="0" lo="208" lf="209">Write exactly what is displayed when this program is executed.</p>
-              <div class="block-info" style="display: none;"><span class="line-numbers">208-209</span></div>
+              <p padlength="0" lo="205" lf="206">Write exactly what is displayed when this program is executed.</p>
+              <div class="block-info" style="display: none;"><span class="line-numbers">205-206</span></div>
             </div>
             <div class="block python-run-block">
-              <div class="python-run-pre" lo="210" lf="216">
+              <div class="python-run-pre" lo="207" lf="213">
                 <div class="python-run-static">
-                  <div class="block"><code lo="211">q = <span class="hljs-number">12</span></code>
+                  <div class="block"><code lo="208">q = <span class="hljs-number">12</span></code>
                     <div class="line-number">1</div>
                   </div>
-                  <div class="block"><code lo="212">print(<span class="hljs-string">f"q = <span class="hljs-subst">{q}</span>"</span>)</code>
+                  <div class="block"><code lo="209">print(<span class="hljs-string">f"q = <span class="hljs-subst">{q}</span>"</span>)</code>
                     <div class="line-number">2</div>
                   </div>
-                  <div class="block"><code lo="213">print(<span class="hljs-string">"q = {q}"</span>)</code>
+                  <div class="block"><code lo="210">print(<span class="hljs-string">"q = {q}"</span>)</code>
                     <div class="line-number">3</div>
                   </div>
-                  <div class="block"><code lo="214">q = <span class="hljs-number">7</span></code>
+                  <div class="block"><code lo="211">q = <span class="hljs-number">7</span></code>
                     <div class="line-number">4</div>
                   </div>
-                  <div class="block"><code lo="215">print(<span class="hljs-string">f"q = <span class="hljs-subst">{q}</span>"</span>)</code>
+                  <div class="block"><code lo="212">print(<span class="hljs-string">f"q = <span class="hljs-subst">{q}</span>"</span>)</code>
                     <div class="line-number">5</div>
                   </div>
                 </div><textarea class="python-run-code" rows="5" spellcheck="false" style="display:none">q = 12
 print(f"q = {q}")
 print("q = {q}")
 q = 7
-print(f"q = {q}")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-210">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-210" readonly="" rows="3" style="display:none"></textarea>
-              <div class="block-info" style="display: none;"><span class="line-numbers">210-216</span></div>
+print(f"q = {q}")</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-207">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-207" readonly="" rows="1" style="display:none"></textarea>
+              <div class="block-info" style="display: none;"><span class="line-numbers">207-213</span></div>
             </div>
             <div class="block">
-              <div style="width:100%" lo="218" lf="218">
+              <div style="width:100%" lo="215" lf="215">
                 <div class="tex" raw="\vspace{1in}" style="height:1in"></div>
               </div>
-              <div class="block-info" style="display: none;"><span class="line-numbers">218</span></div>
+              <div class="block-info" style="display: none;"><span class="line-numbers">215</span></div>
             </div>
           </li>
-          <li markerlength="3" padlength="0" lo="220" lf="228">
+          <li markerlength="3" padlength="0" lo="217" lf="225">
             <div class="block">
-              <p padlength="0" lo="220" lf="221">Add a print statement using an f-string so that the program displays <code type="md">The measurements are [3, 6]</code>. Your statement must use <code type="md">measurements</code>.</p>
-              <div class="block-info" style="display: none;"><span class="line-numbers">220-221</span></div>
+              <p padlength="0" lo="217" lf="218">Add a print statement using an f-string so that the program displays <code type="md">The measurements are [3, 6]</code>. Your statement must use <code type="md">measurements</code>.</p>
+              <div class="block-info" style="display: none;"><span class="line-numbers">217-218</span></div>
             </div>
             <div class="block python-run-block">
-              <div class="python-run-pre" lo="222" lf="225">
+              <div class="python-run-pre" lo="219" lf="222">
                 <div class="python-run-static">
-                  <div class="block"><code lo="223">measurements = [<span class="hljs-number">3</span>, <span class="hljs-number">6</span>]</code></div>
-                  <div class="block"><code lo="224"><span class="hljs-comment"># Add your print statement here</span></code></div>
+                  <div class="block"><code lo="220">measurements = [<span class="hljs-number">3</span>, <span class="hljs-number">6</span>]</code></div>
+                  <div class="block"><code lo="221"><span class="hljs-comment"># Add your print statement here</span></code></div>
                 </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">measurements = [3, 6]
-# Add your print statement here</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-222">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-222" readonly="" rows="3" style="display:none"></textarea>
-              <div class="block-info" style="display: none;"><span class="line-numbers">222-225</span></div>
+# Add your print statement here</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-219">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-219" readonly="" rows="1" style="display:none"></textarea>
+              <div class="block-info" style="display: none;"><span class="line-numbers">219-222</span></div>
             </div>
             <div class="block">
-              <div style="width:100%" lo="227" lf="227">
+              <div style="width:100%" lo="224" lf="224">
                 <div class="tex" raw="\vspace{1in}" style="height:1in"></div>
               </div>
-              <div class="block-info" style="display: none;"><span class="line-numbers">227</span></div>
+              <div class="block-info" style="display: none;"><span class="line-numbers">224</span></div>
             </div>
           </li>
-          <li markerlength="3" padlength="0" lo="229" lf="237">
+          <li markerlength="3" padlength="0" lo="226" lf="234">
             <div class="block">
-              <p padlength="0" lo="229" lf="230">This program runs, but it does not display the desired output of <code type="md">The value of z is 8.0</code>. Correct only the print statement, using an f-string that includes the value stored in <code type="md">z</code>.</p>
-              <div class="block-info" style="display: none;"><span class="line-numbers">229-230</span></div>
+              <p padlength="0" lo="226" lf="227">This program runs, but it does not display the desired output of <code type="md">The value of z is 8.0</code>. Correct only the print statement, using an f-string that includes the value stored in <code type="md">z</code>.</p>
+              <div class="block-info" style="display: none;"><span class="line-numbers">226-227</span></div>
             </div>
             <div class="block python-run-block">
-              <div class="python-run-pre" lo="231" lf="234">
+              <div class="python-run-pre" lo="228" lf="231">
                 <div class="python-run-static">
-                  <div class="block"><code lo="232">z = <span class="hljs-number">8.0</span></code></div>
-                  <div class="block"><code lo="233">print(<span class="hljs-string">"The value of z is z"</span>)</code></div>
+                  <div class="block"><code lo="229">z = <span class="hljs-number">8.0</span></code></div>
+                  <div class="block"><code lo="230">print(<span class="hljs-string">"The value of z is z"</span>)</code></div>
                 </div><textarea class="python-run-code" rows="2" spellcheck="false" style="display:none">z = 8.0
-print("The value of z is z")</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-231">▶</button>
-              </div><textarea class="python-run-output" id="python-run-output-231" readonly="" rows="3" style="display:none"></textarea>
-              <div class="block-info" style="display: none;"><span class="line-numbers">231-234</span></div>
+print("The value of z is z")</textarea><button class="python-run-button" title="Execute (or Shift+Enter)" data-target="python-run-output-228">▶</button>
+              </div><textarea class="python-run-output" id="python-run-output-228" readonly="" rows="1" style="display:none"></textarea>
+              <div class="block-info" style="display: none;"><span class="line-numbers">228-231</span></div>
             </div>
             <div class="block">
-              <div style="width:100%" lo="236" lf="236">
+              <div style="width:100%" lo="233" lf="233">
                 <div class="tex" raw="\vspace{1in}" style="height:1in"></div>
               </div>
-              <div class="block-info" style="display: none;"><span class="line-numbers">236</span></div>
+              <div class="block-info" style="display: none;"><span class="line-numbers">233</span></div>
             </div>
           </li>
-          <li markerlength="3" padlength="0" lo="238" lf="246">
+          <li markerlength="3" padlength="0" lo="235" lf="243">
             <div class="block">
-              <p padlength="0" lo="238" lf="239">In the following program, identify the function name, the function argument, the variable receiving an assignment, and the comment.</p>
-              <div class="block-info" style="display: none;"><span class="line-numbers">238-239</span></div>
+              <p padlength="0" lo="235" lf="236">In the following program, identify the function name, the function argument, the variable receiving an assignment, and the comment.</p>
+              <div class="block-info" style="display: none;"><span class="line-numbers">235-236</span></div>
             </div>
             <div class="block">
-              <pre lo="240" lf="243" class="language-python"><div class="block"><code lo="241">message = <span class="hljs-string">"Ready"</span></code></div><div class="block"><code lo="242">print(message) <span class="hljs-comment"># Display the message</span></code></div></pre>
-              <div class="block-info" style="display: none;"><span class="line-numbers">240-243</span></div>
+              <pre lo="237" lf="240" class="language-python"><div class="block"><code lo="238">message = <span class="hljs-string">"Ready"</span></code></div><div class="block"><code lo="239">print(message) <span class="hljs-comment"># Display the message</span></code></div></pre>
+              <div class="block-info" style="display: none;"><span class="line-numbers">237-240</span></div>
             </div>
             <div class="block">
-              <div style="width:100%" lo="245" lf="245">
+              <div style="width:100%" lo="242" lf="242">
                 <div class="tex" raw="\vspace{1in}" style="height:1in"></div>
               </div>
-              <div class="block-info" style="display: none;"><span class="line-numbers">245</span></div>
+              <div class="block-info" style="display: none;"><span class="line-numbers">242</span></div>
             </div>
           </li>
         </ol>
-        <div class="block-info" style="display: none;"><span class="line-numbers">183-245</span></div>
+        <div class="block-info" style="display: none;"><span class="line-numbers">180-242</span></div>
       </div>
     </div>
   </div>

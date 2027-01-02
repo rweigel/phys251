@@ -2,6 +2,7 @@
 Title: Functions
 ```
 
+# Overview
 A **function** in Python is similar to a function in mathematics. In general, it takes zero or more input **arguments** and returns an output.
 
 In the following the input to the built-in function `sum()` is a `list` and the output is a numeric [data type](data-types.html) (integer, float, etc.)
@@ -24,7 +25,7 @@ print(add_numbers(3, 4))
 # 7
 ```
 
-Functions arguments can have optional **optional arguments** (which have default values, in contrast to positional arguments, e.g., `a` and `b` in the previous example).
+A parameter with a default value is **optional**. In the function below, `a` and `b` are required, and `print_result` defaults to `False`. All three parameters can be passed by position or by name.
 
 ```python-run
 def add_numbers(a, b, print_result=False):
@@ -73,9 +74,11 @@ print_sum(5, 6)
 print_sum(7, 8)
 ```
 
+# Examples
+
 # Problems
 
-1. Write a function named `multiply_numbers` that multiplies two numbers and optionally prints the result depending on the value of a keyword argument.
+1. Write a function named `multiply_numbers` that takes two numbers and always returns their product. Add an optional parameter `print_result` that defaults to `False`. If `print_result` is `True`, also print the product.
 
    ```python-run
    ```
@@ -91,7 +94,7 @@ print_sum(7, 8)
    print_sum(3, 4, sum_word="total")
    ```
 
-3. Write a function named `sum_ends` that takes an input of a list and returns the sum of the first and last element. If the has list zero or one element, return `None`.
+3. Write a function named `sum_ends` that takes a list and returns the sum of its first and last elements. If the list has zero or one element, return `None`.
 
    ```python-run
    ```
@@ -110,7 +113,7 @@ print_sum(7, 8)
 
    a = 3
    b = 6
-   c = 2
+   c = 3
    r1 = (-b + (b**2 - 4*a*c)**0.5) / (2*a)
    r2 = (-b - (b**2 - 4*a*c)**0.5) / (2*a)
    print(f"The roots of ax^2 + bx + c = 0 are {r1:.2f} and {r2:.2f}")

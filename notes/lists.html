@@ -984,7 +984,7 @@
         <p class="title">lists</p>
       </div>
       <div class="block">
-        <p>A fundamental data structure in Python is the <strong>list</strong>. A list can store heterogeneous elements (elements with different <a href="data-types.html" target="_blank">data types</a>). In this course, lists will primarily be used for storing numbers.</p>
+        <p>A fundamental data structure in Python is the <strong>list</strong>. A list can store heterogeneous elements (elements with different <a href="https://github.com/rweigel/phys251/blob/main/notes/data-types.md">data types</a>). In this course, lists will primarily be used for storing numbers.</p>
       </div>
       <div class="block">
         <p>The syntax is</p>
@@ -1076,7 +1076,7 @@ print(a[3]) # Error. You will make this error many times</textarea><button class
         </div><textarea class="python-run-output" id="python-run-output-34" readonly="" rows="1" style="display:none"></textarea>
       </div>
       <div class="block">
-        <p>Python allows <strong>index-wrapping</strong> (negative indexing) – the last element has an index of <code>-1</code>. Larger negative numbers correspond to elements near the start of the array.</p>
+        <p>Python supports <strong>negative indexing</strong>: <code>-1</code> refers to the last element, <code>-2</code> to the second-to-last, and so on. An index below <code>-len(a)</code> is out of range and raises <code>IndexError</code>.</p>
       </div>
       <div class="block">
         <p>I don’t recommend ever using a negative index other than using <code>-1</code> as a way of accessing the last element. Reading code with negative indexing takes more effort and there is rarely a benefit.</p>
@@ -1090,7 +1090,7 @@ print(a[3]) # Error. You will make this error many times</textarea><button class
         <h3><a name="examples" class="anchor hanchor" href="#examples"><span class="hnumber">1.1.1</span>&nbsp;<span class="htext">Examples</span></a></h3>
       </div>
       <div class="block">
-        <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>]</code><div class="line-number">1</div></div><div class="block"><code>a[<span class="hljs-built_in">len</span>(a)-<span class="hljs-number">1</span>] <span class="hljs-comment"># 22 (last element in a)</span></code><div class="line-number">2</div></div><div class="block"><code>a[-<span class="hljs-number">1</span>]       <span class="hljs-comment"># 22 (more compact reference to last element)</span></code><div class="line-number">3</div></div><div class="block"><code></code><div class="line-number">4</div></div><div class="block"><code>a[<span class="hljs-built_in">len</span>(a)-<span class="hljs-number">2</span>] <span class="hljs-comment"># 11 (second-to-last element in a)</span></code><div class="line-number">5</div></div><div class="block"><code>a[-<span class="hljs-number">2</span>]       <span class="hljs-comment"># 11 (more compact reference to second-to-last element)</span></code><div class="line-number">6</div></div><div class="block"><code></code><div class="line-number">7</div></div><div class="block"><code>a[<span class="hljs-built_in">len</span>(a)-<span class="hljs-number">4</span>] <span class="hljs-comment"># 22 (same as a[-1])</span></code><div class="line-number">8</div></div><div class="block"><code>a[-<span class="hljs-number">4</span>]       <span class="hljs-comment"># Error</span></code><div class="line-number">9</div></div></pre>
+        <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>]</code><div class="line-number">1</div></div><div class="block"><code>a[<span class="hljs-built_in">len</span>(a)-<span class="hljs-number">1</span>] <span class="hljs-comment"># 22 (last element in a)</span></code><div class="line-number">2</div></div><div class="block"><code>a[-<span class="hljs-number">1</span>]       <span class="hljs-comment"># 22 (more compact reference to last element)</span></code><div class="line-number">3</div></div><div class="block"><code></code><div class="line-number">4</div></div><div class="block"><code>a[<span class="hljs-built_in">len</span>(a)-<span class="hljs-number">2</span>] <span class="hljs-comment"># 11 (second-to-last element in a)</span></code><div class="line-number">5</div></div><div class="block"><code>a[-<span class="hljs-number">2</span>]       <span class="hljs-comment"># 11 (more compact reference to second-to-last element)</span></code><div class="line-number">6</div></div><div class="block"><code></code><div class="line-number">7</div></div><div class="block"><code>a[<span class="hljs-built_in">len</span>(a)-<span class="hljs-number">4</span>] <span class="hljs-comment"># 22 because len(a)-4 evaluates to -1</span></code><div class="line-number">8</div></div><div class="block"><code>a[-<span class="hljs-number">4</span>]       <span class="hljs-comment"># IndexError: a has only three elements</span></code><div class="line-number">9</div></div></pre>
       </div>
     </div>
     <div class="section">
@@ -1376,7 +1376,7 @@ print(f"a[0:2] = {a[0:2]}")
           </li>
           <li>
             <div class="block">
-              <p>All but the last element of <code>b</code> using index slicing.</p>
+              <p>Print all but the last element of <code>b</code> using slicing.</p>
             </div>
             <div class="block python-run-block">
               <div class="python-run-pre">
@@ -1623,17 +1623,17 @@ a[0] = 99 # Error. Tuples are 'read only' (can be accessed but not modified)</te
           </li>
           <li>
             <div class="block">
-              <p>Generalize the lines marked <code>Change</code> so that if an arbitrary number of elements are added to <code>c</code>, print statement will be correct.</p>
+              <p>Generalize the lines marked <code>Change</code> so that if more elements are appended to <code>c</code>, the program still changes its last element to <code>99</code> and prints that value.</p>
             </div>
             <div class="block python-run-block">
               <div class="python-run-pre">
                 <div class="python-run-static">
                   <div class="block"><code>c = [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>] <span class="hljs-comment"># Do not change</span></code></div>
                   <div class="block"><code>c[<span class="hljs-number">2</span>] = <span class="hljs-number">99</span> <span class="hljs-comment"># Change</span></code></div>
-                  <div class="block"><code>print(<span class="hljs-string">f"The last element of c is <span class="hljs-subst">{c[<span class="hljs-number">2</span>]}</span>"</span>) <span class="hljs-comment"># Changed</span></code></div>
+                  <div class="block"><code>print(<span class="hljs-string">f"The last element of c is <span class="hljs-subst">{c[<span class="hljs-number">2</span>]}</span>"</span>) <span class="hljs-comment"># Change</span></code></div>
                 </div><textarea class="python-run-code" rows="3" spellcheck="false" style="display:none">c = [0, 1, 2] # Do not change
 c[2] = 99     # Change
-print(f"The last element of c is {c[2]}") # Changed</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-286">▶</button>
+print(f"The last element of c is {c[2]}") # Change</textarea><button class="python-run-button" title="Shift+Enter to execute" data-target="python-run-output-286">▶</button>
               </div><textarea class="python-run-output" id="python-run-output-286" readonly="" rows="1" style="display:none"></textarea>
             </div>
           </li>
@@ -1648,10 +1648,10 @@ print(f"The last element of c is {c[2]}") # Changed</textarea><button class="pyt
         <p>Multiple list values can be modified simultaneously using slicing. For example:</p>
       </div>
       <div class="block">
-        <pre class="language-python">a [<span class="hljs-number">0</span>:<span class="hljs-number">2</span>] = [-<span class="hljs-number">99</span>, -<span class="hljs-number">99</span>]</pre>
+        <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>, <span class="hljs-number">33</span>, <span class="hljs-number">44</span>]</code></div><div class="block"><code>a[<span class="hljs-number">0</span>:<span class="hljs-number">2</span>] = [-<span class="hljs-number">99</span>] * <span class="hljs-number">2</span>  <span class="hljs-comment"># Same as assigning [-99, -99]</span></code></div></pre>
       </div>
       <div class="block">
-        <p>There is not a simple syntax for setting multiple contiguous elements of a list to the same value.</p>
+        <p>A slice assignment requires an iterable on the right, such as a list. A single integer is not iterable, so Python does not repeat it to fill the slice.</p>
       </div>
       <div class="block">
         <pre class="language-python"><div class="block"><code>a = [<span class="hljs-number">0</span>, <span class="hljs-number">11</span>, <span class="hljs-number">22</span>, <span class="hljs-number">33</span>, <span class="hljs-number">44</span>]</code></div><div class="block"><code></code></div><div class="block"><code><span class="hljs-comment"># Error. Does not set first and second elements to -99</span></code></div><div class="block"><code>a[<span class="hljs-number">0</span>:<span class="hljs-number">2</span>] = -<span class="hljs-number">99</span> </code></div></pre>
@@ -1776,7 +1776,7 @@ print(a)  # [99, 11, 22]</textarea><button class="python-run-button" title="Shif
         <pre class="language-python"><div class="block"><code><span class="hljs-keyword">import</span> copy</code><div class="line-number">1</div></div><div class="block"><code>a = [<span class="hljs-number">11</span>, <span class="hljs-number">22</span>]</code><div class="line-number">2</div></div><div class="block"><code>b = copy.deepcopy(a)</code><div class="line-number">3</div></div><div class="block"><code>b[<span class="hljs-number">0</span>] = <span class="hljs-number">99</span>  <span class="hljs-comment"># Change the first element in b only</span></code><div class="line-number">4</div></div><div class="block"><code>print(a)  <span class="hljs-comment"># [11, 22]</span></code><div class="line-number">5</div></div><div class="block"><code>print(b)  <span class="hljs-comment"># [99, 22]</span></code><div class="line-number">6</div></div></pre>
       </div>
       <div class="block">
-        <p>For a list of numbers or strings, <code>b = a.copy()</code> or <code>b = a[:]</code> is enough. If you’re unsure what the list contains, stick with the general rule. See also <a href="lists-advanced.html#copy">the advanced list page</a>.</p>
+        <p>For a list of numbers or strings, <code>b = a.copy()</code> or <code>b = a[:]</code> is enough. If you’re unsure what the list contains, stick with the general rule. See also <a href="https://github.com/rweigel/phys251/blob/main/notes/lists-advanced.md#copy">the advanced list page</a>.</p>
       </div>
     </div>
     <div class="section">

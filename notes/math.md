@@ -10,13 +10,13 @@ The following list of basic operators applies to numbers or variables assigned t
 
 ```text
 a+b     Addition
-a−b     Subtraction
+a-b     Subtraction
 a*b     Multiplication
 a/b     Division
 a//b    Floor division (round towards -∞; math symbol: ⌊a/b⌋)
 a % b   Modulo (remainder after division)
-−a      Unary minus (negation)
-a**b    Exponentiation (not a^b, which we often write in text!)
+-a      Unary minus (negation)
+a**b    Exponentiation (not a^b, as often written in text!)
 ```
 
 The order of operations (operator precedence) follows PEMDAS:
@@ -26,9 +26,12 @@ The order of operations (operator precedence) follows PEMDAS:
 * MD - Multiplication and division, left to right
 * AS - Addition and subtraction, left to right
 
-Negation, `//`, and `%` have the same precedence as MD and are also evaluated left to right.
+with two additions:
 
-Not all programmers remember the order of operations. Even if they do, parentheses allow for faster interpretation of code when reading. Always use parentheses to disambiguate. I won't give problems where anything other than PEMDAS is needed.
+1. Floor division (//) and modulo (%) have the same precedence as multiplication (*) and division (/).
+2. Unary minus (negation) has a precedence below exponentiation and above multiplication and division. For example, `8 / -1 * 2` means `(8 / (-1)) * 2`, which gives `-16`. In `-2**2`, the exponentiation comes first: `-(2**2)` gives `-4`.
+
+Not all programmers remember the order of operations. Even if they do, parentheses allow for faster interpretation of code when reading. Always use parentheses to disambiguate. I won't give problems where anything other than the PEMDAS is needed.
 
 References: [Full list of operator precedence](https://docs.python.org/3/reference/expressions.html#operator-precedence); [Real Python](https://realpython.com/python-operators-expressions/); [W3 Schools](https://www.w3schools.com/python/python_operators_arithmetic.asp)
 
@@ -51,7 +54,47 @@ References: [Full list of operator precedence](https://docs.python.org/3/referen
    # z = 1*2 + 2 = 4
    ```
 
-2. Modify the `Your code here` line in
+2. What is printed by the following code?
+
+   ```python-run
+   a = 10 / 2 * 3
+   print(a)
+   ```
+
+   <details><summary>Answer</summary>
+
+   Working left to right, we first divide 10 by 2, then multiply by 3:
+
+   `10 / 2 * 3 = (10 /2) * 3 = 15.0`
+
+   </details>
+
+3. What is printed by the following code?
+
+   ```python-run
+   a = 10 // 3
+   print(a)
+   ```
+
+   <details><summary>Answer</summary>
+   `10/3 = 3.3̅`. Rounded towards -∞, we get `10 // 3 = 3`.
+   </details>
+
+4. What is printed by the following code?
+
+   ```python-run
+   a = 10 + 2**2/4
+   print(a)
+   ```
+
+   <details><summary>Answer</summary>
+
+   Exponentiation has higher precedence than multiplication, division, addition, and subtraction:
+
+   `2**2 / 4 = (2**2) / 4 = 4 / 4 = 1`
+   </details>
+
+5. Modify the `Your code here` line in
 
    ```python-run
    x = 10
@@ -64,7 +107,7 @@ References: [Full list of operator precedence](https://docs.python.org/3/referen
    x = 10; 10 mod 2 = 0
    ```
 
-   <details closed><summary>Answer</summary>
+   <details><summary>Answer</summary>
 
    Non-general solution: Our print command will only be correct when `x = 10`.
 
@@ -100,7 +143,7 @@ References: [Full list of operator precedence](https://docs.python.org/3/referen
    ```
 
    so that
-   
+
    `z = 2; z^3 = 2*2*2 = 8`
 
    is printed. If the line `z = 2` is changed to `z = 3`, it should print
@@ -154,11 +197,12 @@ round(a)  round a to nearest integer
    ```
 
    <details closed><summary>Answer</summary>
+
    ```python-run
-   a = 1.1
-   print(f"{abs(round(-1.1))}")
-   # 1.0
+   print(abs(round(-1.1)))
+   # 1
    ```
+
    </details>
 
 2. Modify the `???` so that
@@ -177,6 +221,7 @@ round(a)  round a to nearest integer
    ```
 
    <details closed><summary>Answer</summary>
+
    ```python-run
    x = 1
    y = (x + abs(x))/2
@@ -187,6 +232,7 @@ round(a)  round a to nearest integer
    y = (x + abs(x))/2
    print(f"x = {x}; y = {y}")
    ```
+
    </details>
 
 ## Problems
@@ -241,6 +287,7 @@ The meaning of `import` will be covered later. For now, think of it as a way of 
 1. Print $e$, $\pi$, and $\tau$ to three decimal places using Python.
 
    <details closed><summary>Answer</summary>
+
    ```python-run
    import math
    print(f"e = {math.e:.3f}")
@@ -250,6 +297,7 @@ The meaning of `import` will be covered later. For now, think of it as a way of 
    print(f"τ = {math.tau:.3f}")
    # τ = 6.283
    ```
+
    </details>
 
 2. Compute $\cos(45^\circ)$
@@ -273,7 +321,7 @@ The meaning of `import` will be covered later. For now, think of it as a way of 
 
    </details>
 
-2. A right triangle has sides 3, 4, and 5. Write a Python program to compute the non-90$^\circ$ angles. Print the angles to two decimal places.
+3. A right triangle has sides 3, 4, and 5. Write a Python program to compute the non-90$^\circ$ angles. Print the angles to two decimal places.
 
    <details closed><summary>Answer</summary>
 
@@ -288,8 +336,8 @@ The meaning of `import` will be covered later. For now, think of it as a way of 
    print(f"180/π = {r2d}")
    # 180/π = 57.29577951308232
 
-   a1 = math.atan(3/5)
-   a2 = math.atan(4/5)
+   a1 = math.atan(3/4)
+   a2 = math.atan(4/3)
 
    print(f"Angles are {a1:.2f} and {a2:.2f} radians")
    # Angles are 0.54 and 0.67 radians
@@ -318,6 +366,10 @@ The meaning of `import` will be covered later. For now, think of it as a way of 
 
    \vspace{1in}
 
-5. Use the quadratic equation, $\left(-b\pm \sqrt{b^2-4ac}\right)/2a$, to print the roots of $x^2 + 4x + 1=0$.
+5. Use the quadratic equation,
+
+   $$\frac{-b\pm \sqrt{b^2-4ac}}{2a},$$
+
+   to print the roots of $x^2 + 4x + 1 = 0$.
 
    \vspace{1in}

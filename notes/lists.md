@@ -2,7 +2,7 @@
 Title: lists
 ```
 
-A fundamental data structure in Python is the **list**. A list can store heterogeneous elements (elements with different [data types](data-types.md)). In this course,  lists will primarily be used for storing numbers.
+A fundamental data structure in Python is the **list**. A list can store heterogeneous elements (elements with different [data types](https://github.com/rweigel/phys251/blob/main/notes/data-types.md)). In this course,  lists will primarily be used for storing numbers.
 
 The syntax is
 
@@ -43,7 +43,7 @@ print(a[len(a)-1]) # 22 (same as a[2])
 print(a[3]) # Error. You will make this error many times
 ```
 
-Python allows **index-wrapping** (negative indexing) -- the last element has an index of `-1`.  Larger negative numbers correspond to elements near the start of the array.
+Python supports **negative indexing**: `-1` refers to the last element, `-2` to the second-to-last, and so on. An index below `-len(a)` is out of range and raises `IndexError`.
 
 I don't recommend ever using a negative index other than using `-1` as a way of accessing the last element. Reading code with negative indexing takes more effort and there is rarely a benefit.
 
@@ -64,8 +64,8 @@ a[-1]       # 22 (more compact reference to last element)
 a[len(a)-2] # 11 (second-to-last element in a)
 a[-2]       # 11 (more compact reference to second-to-last element)
 
-a[len(a)-4] # 22 (same as a[-1])
-a[-4]       # Error
+a[len(a)-4] # 22 because len(a)-4 evaluates to -1
+a[-4]       # IndexError: a has only three elements
 ```
 
 ### Problems
@@ -183,7 +183,7 @@ If the slice expression selects no elements (e.g., the start index is greater th
    b = [1, 2, 3, 4, 5]
    ```
 
-2. All but the last element of `b` using index slicing.
+2. Print all but the last element of `b` using slicing.
 
    ```python-run
    b = [1, 2, 3, 4, 5]
@@ -281,12 +281,12 @@ a[0] = 99 # Error. Tuples are 'read only' (can be accessed but not modified)
    b = [10, 9, 8, 7, 6] # Do not change
    ```
 
-2. Generalize the lines marked `Change` so that if an arbitrary number of elements are added to `c`, print statement will be correct.
+2. Generalize the lines marked `Change` so that if more elements are appended to `c`, the program still changes its last element to `99` and prints that value.
 
    ```python-run
    c = [0, 1, 2] # Do not change
    c[2] = 99     # Change
-   print(f"The last element of c is {c[2]}") # Changed
+   print(f"The last element of c is {c[2]}") # Change
    ```
 
 ## Contiguous Elements
@@ -294,10 +294,11 @@ a[0] = 99 # Error. Tuples are 'read only' (can be accessed but not modified)
 Multiple list values can be modified simultaneously using slicing. For example:
 
 ```python
-a [0:2] = [-99, -99]
+a = [0, 11, 22, 33, 44]
+a[0:2] = [-99] * 2  # Same as assigning [-99, -99]
 ```
 
-There is not a simple syntax for setting multiple contiguous elements of a list to the same value.
+A slice assignment requires an iterable on the right, such as a list. A single integer is not iterable, so Python does not repeat it to fill the slice.
 
 ```python
 a = [0, 11, 22, 33, 44]
@@ -382,7 +383,7 @@ print(a)  # [11, 22]
 print(b)  # [99, 22]
 ```
 
-For a list of numbers or strings, `b = a.copy()` or `b = a[:]` is enough. If you're unsure what the list contains, stick with the general rule. See also [the advanced list page](lists-advanced.html#copy).
+For a list of numbers or strings, `b = a.copy()` or `b = a[:]` is enough. If you're unsure what the list contains, stick with the general rule. See also [the advanced list page](https://github.com/rweigel/phys251/blob/main/notes/lists-advanced.md#copy).
 
 ## Examples
 

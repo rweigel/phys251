@@ -6,7 +6,7 @@ Besides mathematical operators, there are comparison and logical operators.
 
 # Comparison operators
 
-`x` and `y` are numeric (`int`, `float`, or `complex`).
+In this table, `x` and `y` are integers (`int`) or floating-point numbers (`float`). Complex numbers support equality (`==`) and inequality (`!=`), but not ordering with `<`, `<=`, `>`, or `>=`.
 
 | Test      | Result                                      |
 | ----------| --------------------------------------------|
@@ -17,7 +17,7 @@ Besides mathematical operators, there are comparison and logical operators.
 | `x >= y`  | `True` if `x` greater than or equal to `y`  |
 | `x != y`  | `True` if `x` not equal to `y`              |
 
-Chained comparisons are allowed in Python. For example, `x < y < z` is equivalent to `(x < y) and (y < z)`.
+Python allows chained comparisons. For example, `x < y < z` means `(x < y) and (y < z)`, except that Python evaluates `y` only once.
 
 The operators also apply to non-numeric values. For example, `"b" > "a"` is `True` and `True > False` is `True`. Such use is generally not needed in scientific programs. Also, code is usually easier to read if this use is avoided.
 
@@ -106,16 +106,19 @@ What is displayed when these logical operations are performed?
    1. (x > 0) and (y > 0): True
    2. (x > 0) and (y > 3): False
    3. (x > 0) or (y > 0): True
-   4. (x > 0) or (y > 10): {(x > 0) or (y > 10)} # Trick question! Missing "f".
+   4. (x > 0) or (y > 10): {(x > 0) or (y > 10)}
    5. not (x > 0): False
    6. not (x != 1): True
    ```
+
+   The fourth `print()` call is missing the `f` prefix, so it prints the braces and their contents literally.
 
    </details>
 
 ## Problems
 
-1. 
+1. What will the following code print?
+
    ```python
    x = -10
    y = 0
@@ -129,10 +132,10 @@ What is displayed when these logical operations are performed?
 
 # Order of Operations
 
-Conditional operators have precedence over logical operators. The precedence order, from highest to lowest, is:
+Comparison operators have precedence over logical operators. The precedence order, from highest to lowest, is:
 
-1. [mathematical operators](notes/math.html)
-2. `==`, `!=`, `<`, `<=`, `>`, `>=` (left to right)
+1. [mathematical operators](math.html)
+2. `==`, `!=`, `<`, `<=`, `>`, `>=`
 3. `not`
 4. `and`
 5. `or`
@@ -161,8 +164,7 @@ What is displayed when these logical operations are performed?
    print(f"x != False and y: {x != False and y}")
    ```
 
-   <details>
-   <summary>Answer</summary>
+   <details><summary>Answer</summary>
 
    ```text
    x != False and y: False
@@ -173,9 +175,10 @@ What is displayed when these logical operations are performed?
    </details>
 
 2. Evaluate `True and False or False or True`:
-   <details>
-   <summary>Answer</summary>
-   Logical operators are evaluated from left to right, with `and` having higher precedence than `or`. So `True and False or False or True` is evaluated as `((True and False) or False) or True`, which simplifies to `(False or False) or True`, and finally to `True`.
+   <details><summary>Answer</summary>
+
+   `and` has higher precedence than `or`, so the expression groups as `((True and False) or False) or True`. Its result is `True`. Python evaluates the left operand first and skips the right operand if the left operand determines the result: `and` skips it when the left operand is false, and `or` skips it when the left operand is true. This is called *short-circuiting*.
+
    </details>
 
 ## Problems

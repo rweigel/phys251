@@ -674,13 +674,13 @@
         <pre class="language-Python"><div class="block"><code><span class="hljs-keyword">if</span> x:</code></div><div class="block"><code>  statement <span class="hljs-number">1</span></code></div><div class="block"><code>  statement <span class="hljs-number">2</span></code></div></pre>
       </div>
       <div class="block">
-        <p>Which reads “If the variable or statement <code>x</code> is true, evaluate the indented statements”. For example, using <code>x = 2 &gt; 1</code>,</p>
+        <p>This reads: “If the condition <code>x</code> is true, run the indented statements.” For example, using <code>x = 2 &gt; 1</code>:</p>
       </div>
       <div class="block">
         <pre class="language-Python"><div class="block"><code>x = <span class="hljs-number">2</span> &gt; <span class="hljs-number">1</span> <span class="hljs-comment"># Variable x takes on the value True</span></code></div><div class="block"><code><span class="hljs-keyword">if</span> x:</code></div><div class="block"><code>  print(<span class="hljs-string">"x is True"</span>)</code></div><div class="block"><code><span class="hljs-comment"># x is True</span></code></div></pre>
       </div>
       <div class="block">
-        <pre class="language-Python"><div class="block"><code><span class="hljs-keyword">if</span> <span class="hljs-number">2</span> &gt; <span class="hljs-number">1</span>: <span class="hljs-comment"># Statement 2 &gt; 1 is True</span></code></div><div class="block"><code>  print(<span class="hljs-string">"2 &gt; 1 is True"</span>)</code></div><div class="block"><code><span class="hljs-comment"># x is True</span></code></div></pre>
+        <pre class="language-Python"><div class="block"><code><span class="hljs-keyword">if</span> <span class="hljs-number">2</span> &gt; <span class="hljs-number">1</span>: <span class="hljs-comment"># The condition 2 &gt; 1 is True</span></code></div><div class="block"><code>  print(<span class="hljs-string">"2 &gt; 1 is True"</span>)</code></div><div class="block"><code><span class="hljs-comment"># 2 &gt; 1 is True</span></code></div></pre>
       </div>
     </div>
     <div class="section">
@@ -724,14 +724,14 @@
           </li>
           <li>
             <div class="block">
-              <pre class="language-python"><div class="block"><code>a = <span class="hljs-number">1</span></code><div class="line-number">1</div></div><div class="block"><code>b = <span class="hljs-number">2</span></code><div class="line-number">2</div></div><div class="block"><code>c = b &lt; a</code><div class="line-number">3</div></div><div class="block"><code>print(<span class="hljs-string">f"a = <span class="hljs-subst">{a}</span>; b = <span class="hljs-subst">{b}</span>; c = <span class="hljs-subst">{c}</span>"</span>)</code><div class="line-number">4</div></div><div class="block"><code><span class="hljs-keyword">if</span> c == <span class="hljs-literal">True</span>: <span class="hljs-comment"># Omitting the `== True` is optional</span></code><div class="line-number">5</div></div><div class="block"><code>   print(<span class="hljs-string">f"b &lt; a"</span>)</code><div class="line-number">6</div></div></pre>
+              <pre class="language-python"><div class="block"><code>a = <span class="hljs-number">1</span></code><div class="line-number">1</div></div><div class="block"><code>b = <span class="hljs-number">2</span></code><div class="line-number">2</div></div><div class="block"><code>c = b &lt; a</code><div class="line-number">3</div></div><div class="block"><code>print(<span class="hljs-string">f"a = <span class="hljs-subst">{a}</span>; b = <span class="hljs-subst">{b}</span>; c = <span class="hljs-subst">{c}</span>"</span>)</code><div class="line-number">4</div></div><div class="block"><code><span class="hljs-keyword">if</span> c:</code><div class="line-number">5</div></div><div class="block"><code>   print(<span class="hljs-string">f"b &lt; a"</span>)</code><div class="line-number">6</div></div></pre>
             </div>
             <div class="block">
               <div class="inline-html">
                 <details closed="">
                   <summary>Answer</summary>
                   <div class="block">
-                    <pre class="language-text">    a = 1; b = 2; c = False</pre>
+                    <pre class="language-text">a = 1; b = 2; c = False</pre>
                   </div>
                 </details>
               </div>
@@ -773,7 +773,7 @@
                 <details closed="">
                   <summary>Answer</summary>
                   <div class="block">
-                    <pre class="language-text"><div class="block"><code>a = 1</code></div><div class="block"><code>a = 1 &gt; 0</code></div></pre>
+                    <pre class="language-text"><div class="block"><code>a = 1</code></div><div class="block"><code>1 &gt; 0</code></div></pre>
                   </div>
                 </details>
               </div>
@@ -844,7 +844,7 @@
         <pre class="language-Python"><div class="block"><code><span class="hljs-keyword">if</span> testA:</code><div class="line-number">1</div></div><div class="block"><code>  <span class="hljs-comment"># Evaluated if testA is True</span></code><div class="line-number">2</div></div><div class="block"><code><span class="hljs-keyword">elif</span> testB:</code><div class="line-number">3</div></div><div class="block"><code>  <span class="hljs-comment"># Evaluated if testA is False and TestB is true</span></code><div class="line-number">4</div></div><div class="block"><code><span class="hljs-keyword">elif</span> testC:</code><div class="line-number">5</div></div><div class="block"><code>  <span class="hljs-comment"># Evaluated if testA and testB are both False and TestC is true</span></code><div class="line-number">6</div></div><div class="block"><code>...</code><div class="line-number">7</div></div><div class="block"><code><span class="hljs-keyword">else</span>:</code><div class="line-number">8</div></div><div class="block"><code>  <span class="hljs-comment"># Evaluated if none of the tests were true</span></code><div class="line-number">9</div></div></pre>
       </div>
       <div class="block">
-        <p>The statements associated with the <code>else</code> are called “fall-through” statements.</p>
+        <p>Python checks the conditions from top to bottom. It runs the first branch whose condition is true and skips the rest of the chain. If no condition is true, it runs the <code>else</code> branch, if one is present.</p>
       </div>
       <div class="block">
         <p>For example, when the following is executed</p>
@@ -945,7 +945,7 @@
           </li>
           <li>
             <div class="block">
-              <p>Write and <code>if/elif/else</code> statement that prints <code>Divisible by 7</code> if a variable <code>x</code> is divisible by 7, <code>Divisible by 5 but not by 7</code> if it is divisible by 5 and not by 7, and <code>Not divisible by 7 or 5</code> otherwise.</p>
+              <p>Write an <code>if/elif/else</code> statement that prints <code>Divisible by 7</code> if a variable <code>x</code> is divisible by 7, <code>Divisible by 5 but not by 7</code> if it is divisible by 5 and not by 7, and <code>Not divisible by 7 or 5</code> otherwise.</p>
             </div>
           </li>
         </ol>
